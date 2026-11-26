@@ -545,6 +545,7 @@ def test_with_no_start_on_record_what_is_there_asks(box):
         os.unlink(file)
 
 
+@pytest.mark.tries_on                          # D231: this test is about Toolsmith trying apps
 def test_a_real_try_records_its_start_and_its_own_tmp_file_gets_no_card(tmp_path, state):
     from test_d61_allowlist import HELLO, _checked
     from toolsmith_fakes import World

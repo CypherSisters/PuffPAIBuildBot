@@ -1,5 +1,6 @@
 """Steward: ports, placeholders, environment, start, stop, start again after a Core restart."""
 
+import subprocess
 import sys
 import os
 import json
@@ -95,6 +96,8 @@ def test_docker_needs_the_wall(installed, state, key):
     # as if she said Yes to this manifest (an update): a changed file is refused before the wall (part D)
     installed.registry.update("hello-tool", manifest_sha=manifest_sha(folder))
     pins.record(state, "hello-tool", folder)          # and its start record, as an update refreshes it (D196)
+    # A stand-in Docker that answers and holds nothing, so the name is free and the wall is what refuses (D217).
+    installed.steward.docker_runner = lambda argv, **kw: subprocess.CompletedProcess(argv, 0, "", "")
     with pytest.raises(StewardError) as e:
         installed.steward.start("hello-tool")
     assert "Docker wall" in str(e.value)
