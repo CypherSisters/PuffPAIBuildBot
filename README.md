@@ -24,7 +24,7 @@ Under it is a small Core every bot shares: three zones (Vault, Brain, Bridge) an
 Git copies the code; the installer does the rest:
 
 ```bash
-git clone https://github.com/CypherSisters/BuildBotv2
+git clone https://github.com/CypherSisters/PuffPAIBuildBot BuildBotv2
 cd BuildBotv2
 ```
 
@@ -193,7 +193,7 @@ AI assistants: start with [AGENTS.md](AGENTS.md). To work on the code itself: [c
 
 ## v1
 
-v1 lives on at [CypherSisters/PuffPAIBuildBot](https://github.com/CypherSisters/PuffPAIBuildBot).
+v1's code is in this repository's history, up to commit [`cb0c9e33`](https://github.com/CypherSisters/PuffPAIBuildBot/tree/cb0c9e339a9b44a275bf28d1c95d8a46a3e02d1f).
 
 ## License
 
