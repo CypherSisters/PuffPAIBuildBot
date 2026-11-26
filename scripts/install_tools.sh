@@ -1,8 +1,9 @@
 # shellcheck shell=bash
+# Harvested from PuffPAIBuildBot (bb-next):scripts/install_tools.sh (as it was, launcher names changed).
 # Pinned downloads for install.sh (Linux and macOS): Python, Node.js and, on a
 # Mac, Ollama, for a computer that has none of them ("green").
 #
-# Sourced by install.sh; tests/test_install_tools_sh.py sources it on its own.
+# Sourced by install.sh; tests/test_d132_install_sh.py checks it.
 #
 # The rules every download here follows:
 #   * one fixed version, from the project's own release address, over https
@@ -12,9 +13,8 @@
 #     a Mac must also carry Ollama's own Apple signature (team below);
 #   * unpacked into a new, empty folder inside the tools folder, never with
 #     sudo, never into a system folder;
-#   * the tools folder is OUTSIDE BuildBot's install, private-files and apps
-#     folders, because security.host_programs refuses a node program inside
-#     those (a folder BuildBot itself writes to could swap it);
+#   * the tools folder is OUTSIDE BuildBot's install and every bot's folder
+#     (a folder BuildBot itself writes to could swap a program in it);
 #   * on a Mac, the "downloaded from the internet" mark (com.apple.quarantine)
 #     is removed only from the folders unpacked here, after the checks pass.
 #
@@ -373,8 +373,8 @@ tools_install_ollama() {
 # and the bash launcher, so there is nothing in them to keep up to date.
 tools_write_mac_launchers() {
     printf -v _wl_repo '%q' "$1"
-    for _wl_pair in "Start BuildBot.command:start-bot.sh:start" \
-                    "Stop BuildBot.command:stop-bot.sh:stop"; do
+    for _wl_pair in "Start BuildBot.command:start-buildbot.sh:start" \
+                    "Stop BuildBot.command:stop-buildbot.sh:stop"; do
         _wl_file="$2/${_wl_pair%%:*}"
         _wl_rest="${_wl_pair#*:}"
         _wl_target="${_wl_rest%%:*}"

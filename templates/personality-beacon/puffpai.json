@@ -1,0 +1,12 @@
+{
+  "schema": "puffpai-package/1",
+  "id": "beacon",
+  "kind": "personality",
+  "name": "Beacon",
+  "version": "1.0.0",
+  "description": "Beacon: a calm ship's-computer voice. Clear, steady and brief.",
+  "author": "Cypher Sisters",
+  "license": "MIT",
+  "icon": "icon.svg",
+  "consent": "It runs nothing and adds no tools. It only changes how your bot talks and looks: its name, how it talks, how it says hello, its character, its look and its avatar."
+}

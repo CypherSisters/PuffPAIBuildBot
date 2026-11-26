@@ -1,0 +1,4 @@
+# Places to flag, one per line. A place covers its sub-hosts (doubleclick.net covers ad.doubleclick.net).
+# Until you let this provider block, it only counts what it would have blocked.
+doubleclick.net
+googlesyndication.com

@@ -1,0 +1,598 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"
+      xmlns:dc="http://purl.org/dc/terms/"
+      xmlns:opds="https://specs.opds.io/opds-1.2"
+      xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/">
+  <id>4808a290-acef-300d-d998-67f5dcb8a482</id>
+
+  <link rel="self"
+        href="/catalog/v2/entries?tag=preppers&amp;lang=eng&amp;count=40"
+        type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+  <link rel="start"
+        href="/catalog/v2/root.xml"
+        type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link rel="up"
+        href="/catalog/v2/root.xml"
+        type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+
+  <title>Filtered Entries (tag=preppers&amp;lang=eng&amp;count=40)</title>
+  <updated>2026-11-16T15:44:13Z</updated>
+  <totalResults>23</totalResults>
+  <startIndex>0</startIndex>
+  <itemsPerPage>23</itemsPerPage>
+  <entry>
+    <id>urn:uuid:55128623-2226-c4e3-a9b7-e136695deb9a</id>
+    <title>True prepper</title>
+    <updated>2026-05-04T00:00:00Z</updated>
+    <summary>Prepping Your Way</summary>
+    <language>eng</language>
+    <name>trueprepper.com_en_all</name>
+    <flavour></flavour>
+    <category>other</category>
+    <tags>_ftindex:yes;_category:other;preppers;_pictures:yes;_videos:yes;_details:yes</tags>
+    <articleCount>399</articleCount>
+    <mediaCount>17739</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/55128623-2226-c4e3-a9b7-e136695deb9a/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/trueprepper.com_en_all_2026-05" />
+    <author>
+      <name>-</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-05-04T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/other/trueprepper.com_en_all_2026-05.zim.meta4" length="1423585280" />
+  </entry>
+  <entry>
+    <id>urn:uuid:4a893d4b-9de3-6860-64a1-8faa5312349c</id>
+    <title>Urban Prepper</title>
+    <updated>2026-08-27T00:00:00Z</updated>
+    <summary>Emergency preparedness topics</summary>
+    <language>eng</language>
+    <name>urban-prepper_en_all</name>
+    <flavour></flavour>
+    <category></category>
+    <tags>preppers;_videos:yes;_ftindex:no;_pictures:yes;_details:yes</tags>
+    <articleCount>130</articleCount>
+    <mediaCount>256</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/4a893d4b-9de3-6860-64a1-8faa5312349c/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/urban-prepper_en_all_2026-08" />
+    <author>
+      <name>Youtube Channel “TheUrbanPrepper”</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-08-27T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/videos/urban-prepper_en_all_2026-08.zim.meta4" length="2245235712" />
+  </entry>
+  <entry>
+    <id>urn:uuid:f460d103-a009-01d5-a3cf-26af7061aabb</id>
+    <title>Rabbit waves</title>
+    <updated>2026-09-07T00:00:00Z</updated>
+    <summary>Useful knowledge as comics</summary>
+    <language>eng</language>
+    <name>rabbitwaves.ca_en_all</name>
+    <flavour></flavour>
+    <category>other</category>
+    <tags>preppers;_category:other;_ftindex:yes;_pictures:yes;_videos:yes;_details:yes</tags>
+    <articleCount>18</articleCount>
+    <mediaCount>196</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/f460d103-a009-01d5-a3cf-26af7061aabb/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/rabbitwaves.ca_en_all_2026-09" />
+    <author>
+      <name>-</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-07T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/zimit/rabbitwaves.ca_en_all_2026-09.zim.meta4" length="71122944" />
+  </entry>
+  <entry>
+    <id>urn:uuid:cce1a7df-94b4-e04b-bb06-f2d2cef0d474</id>
+    <title>The OpSec Bible</title>
+    <updated>2026-09-14T00:00:00Z</updated>
+    <summary>Privacy, Anonymity and Deniability</summary>
+    <language>eng</language>
+    <name>privacydefence.org_en_opsecbible</name>
+    <flavour></flavour>
+    <category>other</category>
+    <tags>preppers;_ftindex:yes;_category:other;_pictures:yes;_videos:yes;_details:yes</tags>
+    <articleCount>469</articleCount>
+    <mediaCount>4555</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/cce1a7df-94b4-e04b-bb06-f2d2cef0d474/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/privacydefence.org_en_opsecbible_2026-09" />
+    <author>
+      <name>-</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-14T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/zimit/privacydefence.org_en_opsecbible_2026-09.zim.meta4" length="173583360" />
+  </entry>
+  <entry>
+    <id>urn:uuid:2e17beb8-4d08-4734-75d4-6f56f73f3610</id>
+    <title>Water Treatment Library</title>
+    <updated>2024-08-29T00:00:00Z</updated>
+    <summary>Resources about water collection and purification</summary>
+    <language>eng</language>
+    <name>zimgit-water_en</name>
+    <flavour></flavour>
+    <category></category>
+    <tags>preppers;_ftindex:no;_pictures:yes;_videos:yes;_details:yes</tags>
+    <articleCount>1</articleCount>
+    <mediaCount>369</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/2e17beb8-4d08-4734-75d4-6f56f73f3610/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/zimgit-water_en_2024-08" />
+    <author>
+      <name>Various</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2024-08-29T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/other/zimgit-water_en_2024-08.zim.meta4" length="20925440" />
+  </entry>
+  <entry>
+    <id>urn:uuid:4b0384a5-3ab0-251c-ff9c-ad1223d84a61</id>
+    <title>WikiCiv</title>
+    <updated>2025-11-07T00:00:00Z</updated>
+    <summary>The wiki manual for building civilization from scratch</summary>
+    <language>eng</language>
+    <name>wikiciv_en_all</name>
+    <flavour>maxi</flavour>
+    <category></category>
+    <tags>preppers;wikiciv;_pictures:yes;_videos:no;_details:yes;_ftindex:yes</tags>
+    <articleCount>441</articleCount>
+    <mediaCount>317</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/4b0384a5-3ab0-251c-ff9c-ad1223d84a61/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/wikiciv_en_all_maxi_2025-11" />
+    <author>
+      <name>Wikiciv</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2025-11-07T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/other/wikiciv_en_all_maxi_2025-11.zim.meta4" length="4632576" />
+  </entry>
+  <entry>
+    <id>urn:uuid:f9a43fc7-02be-d3de-7fce-9dc28f8b70c5</id>
+    <title>Post Disaster Resource Library</title>
+    <updated>2024-05-25T00:00:00Z</updated>
+    <summary>A collection of post-disaster resources.</summary>
+    <language>eng</language>
+    <name>zimgit-post-disaster_en</name>
+    <flavour></flavour>
+    <category></category>
+    <tags>preppers;_ftindex:no;_pictures:yes;_videos:yes;_details:yes</tags>
+    <articleCount>1</articleCount>
+    <mediaCount>369</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/f9a43fc7-02be-d3de-7fce-9dc28f8b70c5/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/zimgit-post-disaster_en_2024-05" />
+    <author>
+      <name>Zimgit</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2024-05-25T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/other/zimgit-post-disaster_en_2024-05.zim.meta4" length="644666368" />
+  </entry>
+  <entry>
+    <id>urn:uuid:626d037c-5690-80ac-1eff-a00e795df014</id>
+    <title>Survivor Library</title>
+    <updated>2026-09-08T00:00:00Z</updated>
+    <summary>How to survive when the technology does not</summary>
+    <language>eng</language>
+    <name>survivorlibrary.com_en_all</name>
+    <flavour></flavour>
+    <category>other</category>
+    <tags>preppers;_category:other;_ftindex:yes;_pictures:yes;_videos:yes;_details:yes</tags>
+    <articleCount>11784</articleCount>
+    <mediaCount>4</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/626d037c-5690-80ac-1eff-a00e795df014/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/survivorlibrary.com_en_all_2026-09" />
+    <author>
+      <name>-</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-08T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/zimit/survivorlibrary.com_en_all_2026-09.zim.meta4" length="220347600896" />
+  </entry>
+  <entry>
+    <id>urn:uuid:f432fb56-2daf-0cd0-c306-db4954e93cb0</id>
+    <title>Restarters</title>
+    <updated>2026-10-22T00:00:00Z</updated>
+    <summary>How things work and how to fix them</summary>
+    <language>eng</language>
+    <name>restarters_en_all</name>
+    <flavour>maxi</flavour>
+    <category></category>
+    <tags>preppers;restarters;_pictures:yes;_videos:no;_details:yes;_ftindex:yes</tags>
+    <articleCount>1013</articleCount>
+    <mediaCount>459</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/f432fb56-2daf-0cd0-c306-db4954e93cb0/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/restarters_en_all_maxi_2026-10" />
+    <author>
+      <name>Restarters</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-10-22T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/other/restarters_en_all_maxi_2026-10.zim.meta4" length="17045504" />
+  </entry>
+  <entry>
+    <id>urn:uuid:54994706-f4a6-d611-a2e7-22d3acc3d5f1</id>
+    <title>Canadian prepper</title>
+    <updated>2026-08-26T00:00:00Z</updated>
+    <summary>Winter Prepping: Prepare for winter survival and emergencies</summary>
+    <language>eng</language>
+    <name>canadian-prepper_en_winterprepping</name>
+    <flavour></flavour>
+    <category></category>
+    <tags>preppers;_videos:yes;_ftindex:no;_pictures:yes;_details:yes</tags>
+    <articleCount>54</articleCount>
+    <mediaCount>110</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/54994706-f4a6-d611-a2e7-22d3acc3d5f1/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/canadian-prepper_en_winterprepping_2026-08" />
+    <author>
+      <name>Youtube Channel “Canadian Prepper”</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-08-26T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/videos/canadian-prepper_en_winterprepping_2026-08.zim.meta4" length="1341548544" />
+  </entry>
+  <entry>
+    <id>urn:uuid:deed0a66-b108-0799-1abf-7195d852c822</id>
+    <title>Incognito cat</title>
+    <updated>2025-09-30T00:00:00Z</updated>
+    <summary>Tools and techniques to safeguard your digital well-being</summary>
+    <language>eng</language>
+    <name>incognitocat.me_en_all</name>
+    <flavour></flavour>
+    <category>other</category>
+    <tags>_ftindex:yes;_category:other;preppers;privacy;_pictures:yes;_videos:yes;_details:yes</tags>
+    <articleCount>79</articleCount>
+    <mediaCount>157</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/deed0a66-b108-0799-1abf-7195d852c822/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/incognitocat.me_en_all_2025-09" />
+    <author>
+      <name>-</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2025-09-30T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/zimit/incognitocat.me_en_all_2025-09.zim.meta4" length="9281536" />
+  </entry>
+  <entry>
+    <id>urn:uuid:d3610d7f-0266-5b50-3047-71d5458c57e2</id>
+    <title>CD3WD Project</title>
+    <updated>2026-11-07T00:00:00Z</updated>
+    <summary>Over 900 technical documents covering topics related to sustainable development.</summary>
+    <language>eng</language>
+    <name>cd3wdproject.org_en_all</name>
+    <flavour></flavour>
+    <category>other</category>
+    <tags>_ftindex:yes;preppers;_category:other;_pictures:yes;_videos:yes;_details:yes</tags>
+    <articleCount>12816</articleCount>
+    <mediaCount>46077</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/d3610d7f-0266-5b50-3047-71d5458c57e2/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/cd3wdproject.org_en_all_2026-11" />
+    <author>
+      <name>-</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-11-07T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/zimit/cd3wdproject.org_en_all_2026-11.zim.meta4" length="572638208" />
+  </entry>
+  <entry>
+    <id>urn:uuid:1490860c-e63e-73a9-1851-ab78a712c00a</id>
+    <title>Food for Preppers</title>
+    <updated>2025-04-11T00:00:00Z</updated>
+    <summary>A collection of recipes and techniques for preparing food.</summary>
+    <language>eng</language>
+    <name>zimgit-food-preparation_en</name>
+    <flavour></flavour>
+    <category></category>
+    <tags>preppers;_ftindex:no;_pictures:yes;_videos:yes;_details:yes</tags>
+    <articleCount>1</articleCount>
+    <mediaCount>369</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/1490860c-e63e-73a9-1851-ab78a712c00a/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/zimgit-food-preparation_en_2025-04" />
+    <author>
+      <name>Various</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2025-04-11T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/other/zimgit-food-preparation_en_2025-04.zim.meta4" length="97822720" />
+  </entry>
+  <entry>
+    <id>urn:uuid:80d8dddf-1ecc-e528-0f08-3193044c6413</id>
+    <title>Medical Library</title>
+    <updated>2024-08-29T00:00:00Z</updated>
+    <summary>A collection of books pertaining to field and emergency medicine.</summary>
+    <language>eng</language>
+    <name>zimgit-medicine_en</name>
+    <flavour></flavour>
+    <category></category>
+    <tags>preppers;medical;_ftindex:no;_pictures:yes;_videos:yes;_details:yes</tags>
+    <articleCount>1</articleCount>
+    <mediaCount>369</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/80d8dddf-1ecc-e528-0f08-3193044c6413/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/zimgit-medicine_en_2024-08" />
+    <author>
+      <name>Various</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2024-08-29T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/other/zimgit-medicine_en_2024-08.zim.meta4" length="70179840" />
+  </entry>
+  <entry>
+    <id>urn:uuid:0c206d10-183a-74ac-e27b-fc898e613661</id>
+    <title>Hundred Rabbits</title>
+    <updated>2026-08-31T00:00:00Z</updated>
+    <summary>100R is researching and testing low-tech solutions, and documenting findings</summary>
+    <language>eng</language>
+    <name>100r.co_en_all</name>
+    <flavour></flavour>
+    <category>other</category>
+    <tags>_ftindex:yes;_category:other;preppers;_pictures:yes;_videos:yes;_details:yes</tags>
+    <articleCount>328</articleCount>
+    <mediaCount>1791</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/0c206d10-183a-74ac-e27b-fc898e613661/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/100r.co_en_all_2026-08" />
+    <author>
+      <name>-</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-08-31T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/zimit/100r.co_en_all_2026-08.zim.meta4" length="177187840" />
+  </entry>
+  <entry>
+    <id>urn:uuid:c34d791c-effe-097f-7925-cc16e5c67ee2</id>
+    <title>Canadian prepper</title>
+    <updated>2026-10-21T00:00:00Z</updated>
+    <summary>Prepping Food: Long-term food storage and survival meals</summary>
+    <language>eng</language>
+    <name>canadian-prepper_en_preppingfood</name>
+    <flavour></flavour>
+    <category></category>
+    <tags>preppers;_videos:yes;_ftindex:no;_pictures:yes;_details:yes</tags>
+    <articleCount>93</articleCount>
+    <mediaCount>189</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/c34d791c-effe-097f-7925-cc16e5c67ee2/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/canadian-prepper_en_preppingfood_2026-10" />
+    <author>
+      <name>Youtube Channel “Canadian Prepper”</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-10-21T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/videos/canadian-prepper_en_preppingfood_2026-10.zim.meta4" length="2194586624" />
+  </entry>
+  <entry>
+    <id>urn:uuid:b31f5c56-df17-17e4-2499-95d293c85b7b</id>
+    <title>Ready.gov</title>
+    <updated>2026-10-14T00:00:00Z</updated>
+    <summary>Plan ahead for disasters (Weather, Fire, Makings plans, Building kits, etc.)</summary>
+    <language>eng</language>
+    <name>ready.gov_en_all</name>
+    <flavour></flavour>
+    <category>other</category>
+    <tags>preppers;_ftindex:yes;_category:other;_pictures:yes;_videos:yes;_details:yes</tags>
+    <articleCount>2503</articleCount>
+    <mediaCount>3967</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/b31f5c56-df17-17e4-2499-95d293c85b7b/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ready.gov_en_all_2026-10" />
+    <author>
+      <name>-</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-10-14T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/zimit/ready.gov_en_all_2026-10.zim.meta4" length="2063895552" />
+  </entry>
+  <entry>
+    <id>urn:uuid:a11e22c9-91bb-2438-a863-606d1a6249d3</id>
+    <title>S2 Underground</title>
+    <updated>2026-10-12T00:00:00Z</updated>
+    <summary>Intelligence Tradecraft and Communications doctrine for the hard times ahead</summary>
+    <language>eng</language>
+    <name>s2underground_en_all</name>
+    <flavour></flavour>
+    <category></category>
+    <tags>preppers;_videos:yes;_ftindex:no;_pictures:yes;_details:yes</tags>
+    <articleCount>241</articleCount>
+    <mediaCount>458</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/a11e22c9-91bb-2438-a863-606d1a6249d3/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/s2underground_en_all_2026-10" />
+    <author>
+      <name>Youtube Channel “S2 Underground”</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-10-12T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/videos/s2underground_en_all_2026-10.zim.meta4" length="5492854784" />
+  </entry>
+  <entry>
+    <id>urn:uuid:d96d70af-e997-af90-1660-e22e462777f0</id>
+    <title>A Library of Knots</title>
+    <updated>2024-08-29T00:00:00Z</updated>
+    <summary>Illustrated resources on all types of knots, ladders, sutures, etc. </summary>
+    <language>eng</language>
+    <name>zimgit-knots_en</name>
+    <flavour></flavour>
+    <category></category>
+    <tags>preppers;_ftindex:no;_pictures:yes;_videos:yes;_details:yes</tags>
+    <articleCount>1</articleCount>
+    <mediaCount>369</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/d96d70af-e997-af90-1660-e22e462777f0/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/zimgit-knots_en_2024-08" />
+    <author>
+      <name>Various</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2024-08-29T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/other/zimgit-knots_en_2024-08.zim.meta4" length="27945984" />
+  </entry>
+  <entry>
+    <id>urn:uuid:e9ac19b9-b4f2-3ecd-f1ba-7e373baadbee</id>
+    <title>Canadian prepper</title>
+    <updated>2026-08-26T00:00:00Z</updated>
+    <summary>Bug Out Concepts: Strategies and tips for effective bug-out plans</summary>
+    <language>eng</language>
+    <name>canadian-prepper_en_bugoutconcepts</name>
+    <flavour></flavour>
+    <category></category>
+    <tags>preppers;_videos:yes;_ftindex:no;_pictures:yes;_details:yes</tags>
+    <articleCount>144</articleCount>
+    <mediaCount>292</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/e9ac19b9-b4f2-3ecd-f1ba-7e373baadbee/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/canadian-prepper_en_bugoutconcepts_2026-08" />
+    <author>
+      <name>Youtube Channel “Canadian Prepper”</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-08-26T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/videos/canadian-prepper_en_bugoutconcepts_2026-08.zim.meta4" length="2886220800" />
+  </entry>
+  <entry>
+    <id>urn:uuid:3e6e1c67-0657-9752-820c-eee39fc86e11</id>
+    <title>Canadian Prepper</title>
+    <updated>2026-10-21T00:00:00Z</updated>
+    <summary>Bug Out Roll: Essential gear for your ultimate bug-out bag</summary>
+    <language>eng</language>
+    <name>canadian-prepper_en_bugoutroll</name>
+    <flavour></flavour>
+    <category></category>
+    <tags>preppers;_videos:yes;_ftindex:no;_pictures:yes;_details:yes</tags>
+    <articleCount>41</articleCount>
+    <mediaCount>93</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/3e6e1c67-0657-9752-820c-eee39fc86e11/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/canadian-prepper_en_bugoutroll_2026-10" />
+    <author>
+      <name>Youtube Channel “Canadian Prepper”</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-10-21T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/videos/canadian-prepper_en_bugoutroll_2026-10.zim.meta4" length="879090688" />
+  </entry>
+  <entry>
+    <id>urn:uuid:fa87aa2e-a1c0-f5ab-0479-3759f5bbd02a</id>
+    <title>The Guide to Online Anonymity</title>
+    <updated>2026-05-08T00:00:00Z</updated>
+    <summary>A guide to tracking, ID verification, and anonymous online identities</summary>
+    <language>eng</language>
+    <name>anonymousplanet.org_en_all</name>
+    <flavour></flavour>
+    <category>other</category>
+    <tags>_ftindex:yes;preppers;_category:other;_pictures:yes;_videos:yes;_details:yes</tags>
+    <articleCount>11</articleCount>
+    <mediaCount>63</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/fa87aa2e-a1c0-f5ab-0479-3759f5bbd02a/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/anonymousplanet.org_en_all_2026-05" />
+    <author>
+      <name>-</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-05-08T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/zimit/anonymousplanet.org_en_all_2026-05.zim.meta4" length="27886592" />
+  </entry>
+  <entry>
+    <id>urn:uuid:75c85518-998b-ffae-7f9b-ee36b66bf989</id>
+    <title>USDA Guide to Home Canning</title>
+    <updated>2025-04-11T00:00:00Z</updated>
+    <summary>Research-based recommendations for canning safer and better quality food at home</summary>
+    <language>eng</language>
+    <name>usda-2015_en</name>
+    <flavour></flavour>
+    <category></category>
+    <tags>preppers;_ftindex:no;_pictures:yes;_videos:yes;_details:yes</tags>
+    <articleCount>1</articleCount>
+    <mediaCount>369</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/75c85518-998b-ffae-7f9b-ee36b66bf989/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/usda-2015_en_2025-04" />
+    <author>
+      <name>Various</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2025-04-11T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/other/usda-2015_en_2025-04.zim.meta4" length="19787776" />
+  </entry>
+</feed>

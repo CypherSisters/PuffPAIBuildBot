@@ -1,0 +1,8 @@
+A first page
+
+Replace this page with something worth knowing about your subject. A good page is short and says one thing well:
+a fact, a how-to, a list of terms with what they mean.
+
+Your bot finds a page by its words, so use the words people ask with.
+
+License: CC0-1.0 (no rights reserved). Written by you.

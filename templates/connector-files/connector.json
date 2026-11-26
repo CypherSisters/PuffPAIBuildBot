@@ -1,0 +1,6 @@
+{
+  "folder": "",
+  "types": [".txt", ".md"],
+  "max_kb": 256,
+  "write": false
+}

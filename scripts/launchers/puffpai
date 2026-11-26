@@ -1,0 +1,5 @@
+#!/bin/sh
+# Runs this folder's own puffpai command (the one in .venv), so ./puffpai works here with no PATH change.
+# install.sh copies this file next to the code (D172).
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd) || exit 1
+exec "$here/.venv/bin/puffpai" "$@"

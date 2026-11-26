@@ -1,0 +1,11 @@
+{
+  "about": "D221. Whole PuffPAI bots (this product and its sibling personas, each a full bot on the same Core), never an app a bot installs. A found project whose GitHub owner/name is on this list (any case) is left out of every plan, try and look row, with no word to the owner; her own pasted address still counts as hers. Real apps from the same owner (the store's puffpai-packages) are not on it. 'checked': how each name was confirmed.",
+  "bots": [
+    "CypherSisters/BuildBotv2",
+    "CypherSisters/PuffPAIBuildBot",
+    "CypherSisters/HomeBotBuild",
+    "CypherSisters/HomeBotFounders",
+    "CypherSisters/WritersBotFounders"
+  ],
+  "checked": "11-14: BuildBotv2 and PuffPAIBuildBot from this repo's README (lines 27, 159) and docs/06_HARVEST_MAP.md; HomeBotBuild, HomeBotFounders and WritersBotFounders from GitHub's public search (org:CypherSisters), whose descriptions say each is a whole bot (a home AI, a PuffPAI bot). Not listed: HomeBot's old staging repo, named only 'PuffPAI' in docs/06_HARVEST_MAP.md with no owner, so its owner/name could not be confirmed."
+}

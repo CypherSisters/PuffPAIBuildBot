@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"
+      xmlns:dc="http://purl.org/dc/terms/"
+      xmlns:opds="https://specs.opds.io/opds-1.2"
+      xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/">
+  <id>7c029845-22ad-efd2-61ac-d0bcec0b2b06</id>
+
+  <link rel="self"
+        href="/catalog/v2/entries?q=disaster&amp;lang=eng&amp;count=10"
+        type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+  <link rel="start"
+        href="/catalog/v2/root.xml"
+        type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link rel="up"
+        href="/catalog/v2/root.xml"
+        type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+
+  <title>Filtered Entries (q=disaster&amp;lang=eng&amp;count=10)</title>
+  <updated>2026-11-16T15:44:03Z</updated>
+  <totalResults>3</totalResults>
+  <startIndex>0</startIndex>
+  <itemsPerPage>3</itemsPerPage>
+  <entry>
+    <id>urn:uuid:19d641e8-d5a2-a7d1-f011-9832be7664a8</id>
+    <title>TED natural disaster</title>
+    <updated>2026-09-14T00:00:00Z</updated>
+    <summary>A collection of TED videos about natural disaster</summary>
+    <language>eng,ara,spa,zho,fra,vie,ita,por,heb,kor,rus,tur,jpn,ron,pol,ind,deu,fas,hun</language>
+    <name>ted_mul_natural-disaster</name>
+    <flavour></flavour>
+    <category>ted</category>
+    <tags>_category:ted;ted;_videos:yes;_ftindex:yes;_pictures:yes;_details:yes</tags>
+    <articleCount>69</articleCount>
+    <mediaCount>186</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/19d641e8-d5a2-a7d1-f011-9832be7664a8/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ted_mul_natural-disaster_2026-09" />
+    <author>
+      <name>TED</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-14T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/ted/ted_mul_natural-disaster_2026-09.zim.meta4" length="715849728" />
+  </entry>
+  <entry>
+    <id>urn:uuid:f9a43fc7-02be-d3de-7fce-9dc28f8b70c5</id>
+    <title>Post Disaster Resource Library</title>
+    <updated>2024-05-25T00:00:00Z</updated>
+    <summary>A collection of post-disaster resources.</summary>
+    <language>eng</language>
+    <name>zimgit-post-disaster_en</name>
+    <flavour></flavour>
+    <category></category>
+    <tags>preppers;_ftindex:no;_pictures:yes;_videos:yes;_details:yes</tags>
+    <articleCount>1</articleCount>
+    <mediaCount>369</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/f9a43fc7-02be-d3de-7fce-9dc28f8b70c5/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/zimgit-post-disaster_en_2024-05" />
+    <author>
+      <name>Zimgit</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2024-05-25T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/other/zimgit-post-disaster_en_2024-05.zim.meta4" length="644666368" />
+  </entry>
+  <entry>
+    <id>urn:uuid:b31f5c56-df17-17e4-2499-95d293c85b7b</id>
+    <title>Ready.gov</title>
+    <updated>2026-10-14T00:00:00Z</updated>
+    <summary>Plan ahead for disasters (Weather, Fire, Makings plans, Building kits, etc.)</summary>
+    <language>eng</language>
+    <name>ready.gov_en_all</name>
+    <flavour></flavour>
+    <category>other</category>
+    <tags>preppers;_ftindex:yes;_category:other;_pictures:yes;_videos:yes;_details:yes</tags>
+    <articleCount>2503</articleCount>
+    <mediaCount>3967</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/b31f5c56-df17-17e4-2499-95d293c85b7b/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ready.gov_en_all_2026-10" />
+    <author>
+      <name>-</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-10-14T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/zimit/ready.gov_en_all_2026-10.zim.meta4" length="2063895552" />
+  </entry>
+</feed>

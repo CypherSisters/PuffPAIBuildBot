@@ -1,0 +1,100 @@
+{
+ "responseHeader": {
+  "status": 0,
+  "QTime": 63,
+  "params": {
+   "query": "(title:(solar eclipse) OR subject:(solar eclipse)) AND mediatype:texts AND possible-copyright-status:NOT_IN_COPYRIGHT AND year:[1500 TO 1930] AND language:(eng OR English)",
+   "qin": "(title:(solar eclipse) OR subject:(solar eclipse)) AND mediatype:texts AND possible-copyright-status:NOT_IN_COPYRIGHT AND year:[1500 TO 1930] AND language:(eng OR English)",
+   "fields": "identifier,title,year,mediatype,possible-copyright-status,subject",
+   "wt": "json",
+   "sort": "downloads desc",
+   "rows": 5,
+   "start": 0
+  }
+ },
+ "response": {
+  "numFound": 41,
+  "start": 0,
+  "docs": [
+   {
+    "identifier": "alistworksonnor00trelgoog",
+    "mediatype": "texts",
+    "possible-copyright-status": "NOT_IN_COPYRIGHT",
+    "subject": [
+     "dante",
+     "del",
+     "divina",
+     "della",
+     "harvard",
+     "commedia",
+     "von",
+     "vita",
+     "und",
+     "zani",
+     "della divina",
+     "divina commedia",
+     "harvard college",
+     "dante alighieri",
+     "harvard university",
+     "north american",
+     "annual report",
+     "vita nuova",
+     "solar eclipse",
+     "assistant professor"
+    ],
+    "title": "A List of Works on North American Fungi",
+    "year": 1888
+   },
+   {
+    "identifier": "indianeclipserep00britrich",
+    "mediatype": "texts",
+    "possible-copyright-status": "NOT_IN_COPYRIGHT",
+    "subject": [
+     "British Astronomical Association",
+     "Solar eclipses -- 1898",
+     "Scientific expeditions -- India",
+     "Astronomy -- Research India"
+    ],
+    "title": "The Indian eclipse, 1898 : report of the expeditions organized by the British Astronomical Association to observe the total solar eclipse of 1898 January 22",
+    "year": 1899
+   },
+   {
+    "identifier": "eclipstotalsolar00britrich",
+    "mediatype": "texts",
+    "possible-copyright-status": "NOT_IN_COPYRIGHT",
+    "subject": "Solar eclipses -- 1900",
+    "title": "The total solar eclipse, 1900; report of the expeditions organized by the British astronomical association to observe the total solar eclipse of 1900, May 28",
+    "year": 1901
+   },
+   {
+    "identifier": "ahandbookdescri01goog",
+    "mediatype": "texts",
+    "possible-copyright-status": "NOT_IN_COPYRIGHT",
+    "subject": [
+     "stars",
+     "star",
+     "observations",
+     "planet",
+     "catalogue",
+     "nebula",
+     "constellation",
+     "harvard",
+     "observes",
+     "starry",
+     "meridional centre",
+     "naked eye",
+     "solar eclipse",
+     "fiery red",
+     "chief stars",
+     "north south",
+     "great comet",
+     "shooting stars",
+     "great nebula",
+     "globular cluster"
+    ],
+    "title": "A Handbook of Descriptive and Practical Astronomy",
+    "year": 1890
+   }
+  ]
+ }
+}

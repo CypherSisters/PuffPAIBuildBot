@@ -1,321 +1,164 @@
-"""Tests for the REST API server (puffpai.api_server).
+import re
 
-Runs entirely against the Flask test client with no live services: the
-inference backend, RAG, and vault are either injected as isolated instances or
-monkeypatched. On-disk state (vault, consent ledger, activity log) is redirected
-to a temp directory via PUFFPAI_DATA_DIR before the app is imported.
-"""
+import pytest
+import yaml
 
-import os
-import tempfile
+from conftest import REPO
+from puffpai_core.api import create_app
+from puffpai_core.registry import row_from_manifest
 
-# Isolate all on-disk state BEFORE importing the app (module-level singletons
-# resolve their paths at import time).
-_TMP_DATA_DIR = tempfile.mkdtemp(prefix="puffpai_api_test_")
-os.environ["PUFFPAI_DATA_DIR"] = _TMP_DATA_DIR
-
-import pytest  # noqa: E402
-
-from puffpai import api_server  # noqa: E402
-from puffpai.security.vault import Vault  # noqa: E402
-
-API_KEY = api_server._API_KEY
-
-
-def _auth(extra=None):
-    headers = {"Authorization": f"Bearer {API_KEY}"}
-    if extra:
-        headers.update(extra)
-    return headers
+OPENAPI = yaml.safe_load((REPO / "contracts" / "openapi.yaml").read_text(encoding="utf-8"))
+METHODS = {"get", "post", "put", "delete", "patch"}
+BUILT_LANES = {"L0", "L5"}
 
 
 @pytest.fixture
-def client():
-    api_server.app.config.update(TESTING=True)
-    return api_server.app.test_client()
+def app(state):
+    return create_app(state)
 
 
-# ── Auth ────────────────────────────────────────────────────────────────────
-
-def test_requires_api_key_on_protected_endpoint(client):
-    """Non-public endpoints reject requests with no API key."""
-    resp = client.get("/system/status")
-    assert resp.status_code == 401
+@pytest.fixture
+def core(app):
+    return app.extensions["puffpai"]
 
 
-def test_health_is_public_and_ok(client):
-    resp = client.get("/health")
-    assert resp.status_code == 200
-    assert resp.get_json()["status"] == "ok"
+@pytest.fixture
+def client(app):
+    return app.test_client()
 
 
-# ── Ingest + app-data routes are NOT public (require the API key) ────────────
-
-@pytest.mark.parametrize("method,path,kwargs", [
-    ("post", "/ingest/upload", {}),
-    ("get", "/ingest/search?q=x", {}),
-    ("delete", "/ingest/document/nope", {}),
-    ("post", "/ingest/reindex", {}),
-    ("get", "/ingest/stats", {}),
-    ("get", "/ingest/list", {}),
-    ("put", "/apps/calendar/data", {"json": {"x": 1}}),
-    ("get", "/apps/calendar/data", {}),
-])
-def test_ingest_and_apps_require_api_key(client, method, path, kwargs):
-    """These used to be reachable with no key — they must 401 without it."""
-    resp = getattr(client, method)(path, **kwargs)  # no auth header
-    assert resp.status_code == 401
+def bearer(token):
+    return {"Authorization": f"Bearer {token}"}
 
 
-def test_ingest_and_apps_reachable_with_key(client, monkeypatch):
-    monkeypatch.setattr("puffpai.ingestion.search_indexed_docs", lambda q: [])
-    monkeypatch.setattr("puffpai.ingestion.delete_ingested_doc",
-                        lambda doc_id: False)
-
-    # Search: auth passes → 200 with (empty) results.
-    resp = client.get("/ingest/search?q=test", headers=_auth())
-    assert resp.status_code == 200
-    assert resp.get_json()["results"] == []
-
-    # Delete unknown: auth passes → 200, success False.
-    resp = client.delete("/ingest/document/does-not-exist", headers=_auth())
-    assert resp.status_code == 200
-    assert resp.get_json()["success"] is False
-
-    # Upload with key but no file: auth passes → 400 (a validation error, not 401).
-    resp = client.post("/ingest/upload", headers=_auth())
-    assert resp.status_code == 400
-
-    # App-data PUT with key: auth passes → 200.
-    resp = client.put("/apps/calendar/data", json={"events": []},
-                      headers=_auth())
-    assert resp.status_code == 200
-    assert resp.get_json()["success"] is True
+@pytest.fixture
+def owner(core):
+    return bearer(core.tokens.issue_owner_key())
 
 
-# ── Excluded (network-edge) route groups are gone ───────────────────────────
-
-@pytest.mark.parametrize("path", [
-    "/firewall/status",
-    "/firewall/rules",
-    "/zone3/policy",
-    "/zone3/status",
-    "/network/scan",
-    "/network/connections",
-    "/sentinel/scan",
-    "/sentinel/alerts",
-])
-def test_excluded_routes_are_404(client, path):
-    """Firewall / zone3 / network / device-sentinel routes were dropped."""
-    resp = client.get(path, headers=_auth())
-    assert resp.status_code == 404
+@pytest.fixture
+def device(core):
+    return bearer(core.tokens.issue_device("Sam's laptop"))
 
 
-# ── Vault: lock / unlock / store / retrieve ─────────────────────────────────
-
-def test_vault_flow(client, monkeypatch, tmp_path):
-    vault = Vault(vault_dir=str(tmp_path / "vault"))
-    monkeypatch.setattr(api_server, "_vault_instance", vault)
-    api_server._vault_sessions.clear()
-
-    # Storing before unlock is refused.
-    resp = client.post("/vault/store", json={"key": "k", "value": "v"},
-                       headers=_auth())
-    assert resp.status_code == 403
-
-    # First-time unlock initializes the vault and returns a session token.
-    resp = client.post("/vault/unlock",
-                       # The Vault page's create route holds to the PIN
-                       # rules (no spaces).
-                       json={"password": "Tulip-9-Harbor", "initialize": True},
-                       headers=_auth())
-    assert resp.status_code == 200
-    body = resp.get_json()
-    token = body["session_token"]
-    vault_headers = _auth({"X-Vault-Token": token})
-
-    # Initialization also issues a recovery code, returned exactly once. A vault
-    # created without one has no second way in, so this is part of the
-    # first-time contract rather than an optional follow-up step. The previously
-    # asserted fields are unchanged; these are additions.
-    assert body["message"] == "Vault unlocked"
-    assert body["mfa_enabled"] is False
-    assert body["recovery_issued"] is True
-    assert body["recovery_code"]
-    assert "write this code down" in body["recovery_code_notice"].lower()
-
-    # Store an item.
-    resp = client.post("/vault/store",
-                       json={"key": "secret1", "value": "hunter2",
-                             "type": "password"},
-                       headers=vault_headers)
-    assert resp.status_code == 200
-
-    # It shows up in contents.
-    resp = client.get("/vault/contents", headers=vault_headers)
-    assert resp.status_code == 200
-    keys = [item["key"] for item in resp.get_json()["items"]]
-    assert "secret1" in keys
-
-    # And round-trips on read.
-    resp = client.get("/vault/item/secret1", headers=vault_headers)
-    assert resp.status_code == 200
-    assert resp.get_json()["content"] == "hunter2"
-
-    # Lock invalidates the session.
-    resp = client.post("/vault/lock", headers=_auth())
-    assert resp.status_code == 200
-    resp = client.get("/vault/contents", headers=vault_headers)
-    assert resp.status_code == 403
+@pytest.fixture
+def installed(core, freshtable):
+    core.registry.add(row_from_manifest(freshtable, "made"))
+    core.registry.add({"id": "weather", "kind": "tool", "name": "Weather", "origin": "made",
+                       "status": "stopped", "health": {"ok": False, "checked_at": None, "reason": "Not checked yet."}})
 
 
-# ── Knowledge search on an empty / unavailable index ────────────────────────
-
-def test_knowledge_search_empty_is_clean(client, monkeypatch):
-    monkeypatch.setattr(api_server, "_get_rag_context", lambda *a, **k: None)
-    resp = client.get("/knowledge/search?q=anything", headers=_auth())
-    assert resp.status_code == 200
-    body = resp.get_json()
-    assert body["success"] is True
-    assert body["results"] == []
+def test_health_is_public(client):
+    r = client.get("/v1/health")
+    assert r.status_code == 200 and r.json["ok"] is True and r.json["api"] == "v1"
 
 
-# ── Agents ──────────────────────────────────────────────────────────────────
-
-def test_agents_status(client):
-    resp = client.get("/agents/status", headers=_auth())
-    assert resp.status_code == 200
-    body = resp.get_json()
-    assert body["success"] is True
-    assert "team" in body
-    assert "bus" in body
+def test_registry_needs_a_credential(client, installed):
+    r = client.get("/v1/registry")
+    assert r.status_code == 401 and "Sign in first" in r.json["error"]
+    assert client.get("/v1/registry", headers=bearer("ppk_made-up")).status_code == 401
 
 
-# ── Chat send with a mocked inference backend ───────────────────────────────
-
-def test_chat_send_with_mocked_backend(client, monkeypatch):
-    monkeypatch.setattr(
-        api_server, "_process_chat_query",
-        lambda message, history=None: {
-            "response": "hi there", "sources": [], "suggestions": []})
-    # Don't touch disk for chat history in this test.
-    monkeypatch.setattr(api_server, "_save_conversation", lambda conv: None)
-
-    resp = client.post("/chat/send", json={"message": "hello"}, headers=_auth())
-    assert resp.status_code == 200
-    body = resp.get_json()
-    assert body["success"] is True
-    assert body["response"] == "hi there"
-    assert body["conversation_id"]
+def test_registry_for_the_owner(client, owner, installed):
+    rows = client.get("/v1/registry", headers=owner).json
+    assert [r["id"] for r in rows] == ["freshtable", "weather"]
+    assert [r["id"] for r in client.get("/v1/registry?kind=tool", headers=owner).json] == ["weather"]
+    assert client.get("/v1/registry/freshtable", headers={"X-PuffPAI-Key": owner["Authorization"][7:]}).json["name"] == "FreshTable"
+    r = client.get("/v1/registry/nope", headers=owner)
+    assert r.status_code == 404 and "nope" in r.json["error"]
 
 
-# ── Consent pending / approve flow ──────────────────────────────────────────
-
-def test_consent_pending_and_approve(client):
-    from puffpai.security import consent_requests as creq
-    from puffpai.security import consent_gate
-
-    entity = "light.consent_test_room"
-    creq.create_request(entity, "Consent Test Light", "test_action",
-                        "unit test request")
-
-    # It appears in the open list.
-    resp = client.get("/sentinel/consent/requests", headers=_auth())
-    assert resp.status_code == 200
-    open_ids = [r["entity_id"] for r in resp.get_json()["requests"]]
-    assert entity in open_ids
-
-    # Approving it succeeds and records the verdict in the consent ledger.
-    resp = client.post(f"/sentinel/consent/requests/{entity}",
-                       json={"approve": True}, headers=_auth())
-    assert resp.status_code == 200
-    assert resp.get_json()["ok"] is True
-    assert consent_gate.get_ledger().status(entity) == "approved"
+def test_package_token_scope(client, core, installed):
+    tok = bearer(core.tokens.issue_package_token("freshtable"))
+    assert client.get("/v1/registry/freshtable", headers=tok).status_code == 200
+    for path in ("/v1/registry/weather", "/v1/registry"):
+        r = client.get(path, headers=tok)
+        assert r.status_code == 403 and "A package token can call only" in r.json["error"]
+    assert client.post("/v1/chat", headers=tok).status_code == 403
+    assert client.post("/v1/vault/lock", headers=tok).status_code == 403
+    for method, path in (("post", "/v1/notify"), ("get", "/v1/theme"),
+                         ("get", "/v1/checklist"), ("get", "/v1/events?timeout=0")):
+        assert getattr(client, method)(path, headers=tok).status_code not in (401, 403), path
+    assert client.post("/v1/brain/chat", headers=tok, json={}).status_code == 400   # allowed in, body checked
 
 
-# ── Home Assistant: not-connected endpoints return a clean envelope ─────────
-
-@pytest.mark.parametrize("path,method_name", [
-    ("/ha/entities", "get_all_states"),
-    ("/ha/scenes", "get_scenes"),
-    ("/ha/automations", "get_automations"),
-    ("/ha/devices/overview", "get_all_states"),
-])
-def test_ha_endpoints_not_connected_return_clean_503(client, monkeypatch,
-                                                     path, method_name):
-    """With HA unreachable (the default for a fresh install), HA routes must
-    return a clean {success:false, connected:false} envelope with 503 — NOT a
-    500 NameError from a missing error helper."""
-    from puffpai import ha_bridge as _hab
-
-    bridge = api_server._get_ha_bridge()
-
-    def _boom(*a, **k):
-        raise _hab.HABridgeError("Cannot connect to Home Assistant")
-
-    monkeypatch.setattr(bridge, method_name, _boom)
-    resp = client.get(path, headers=_auth())
-    assert resp.status_code == 503, resp.get_data(as_text=True)
-    body = resp.get_json()
-    assert body["success"] is False
-    assert body["connected"] is False
-    assert "message" in body
+def test_new_package_token_replaces_the_old(client, core, installed):
+    old = core.tokens.issue_package_token("freshtable")
+    new = core.tokens.issue_package_token("freshtable")
+    assert client.get("/v1/registry/freshtable", headers=bearer(old)).status_code == 401
+    assert client.get("/v1/registry/freshtable", headers=bearer(new)).status_code == 200
 
 
-# ── Profile: AI personality settings are readable (GET) ─────────────────────
-
-def test_profile_ai_get_returns_settings(client):
-    """GET /profile/ai returns the current AI identity/personality config.
-
-    Previously only PUT was defined, so the Profile page saw 405 Method Not
-    Allowed."""
-    resp = client.get("/profile/ai", headers=_auth())
-    assert resp.status_code == 200
-    body = resp.get_json()
-    assert body["success"] is True
-    assert isinstance(body.get("settings"), dict)
-    # Defaults are surfaced on a fresh install.
-    assert "ai_name" in body["settings"]
+def test_cookie_is_for_paired_devices_only(core, installed):
+    from desktop_kit import desktop_client
+    client = desktop_client(core.app)                    # D79: the cookie counts at puffpai.localhost only
+    client.sign_in(core.tokens.issue_package_token("freshtable"))
+    assert client.get("/v1/registry/freshtable").status_code == 401
+    client.sign_in(core.tokens.issue_device("kiosk"))
+    assert client.get("/v1/registry").status_code == 200
 
 
-# ── Fitness: workout program falls back to the packaged default library ─────
-
-def test_workout_library_packaged_default_loads():
-    """The generic default library ships as package data and loads even with no
-    data-dir override present."""
-    lib = api_server._load_workout_library()
-    programs = lib.get("programs") or {}
-    assert "beginner_general" in programs
-    assert programs["beginner_general"]["sessions"]
+def test_owner_device_and_core_routes(client, owner, device):
+    r = client.post("/v1/vault/unlock", headers=owner)
+    assert r.status_code == 403 and "paired device" in r.json["error"]
+    assert client.post("/v1/vault/unlock", headers=device).status_code == 409   # built (L3): no vault yet
+    assert client.post("/v1/vault/hold", headers=device).status_code == 403
 
 
-def test_fitness_program_returns_200_with_default(client, monkeypatch):
-    """GET /fitness/program returns 200 with the packaged default program — not
-    a 500 from a missing workout_library.json."""
-    monkeypatch.setattr(
-        api_server, "_load_json_file",
-        lambda path, default=None: (
-            {"profiles": [{"id": "u1", "display_name": "Alex",
-                           "preferences": {"workout_level": "beginner"}}],
-             "last_active_profile": "u1"}
-            if "profile" in str(path).lower() else (default if default is not None else {})
-        ),
-    )
-    resp = client.get("/fitness/program", headers=_auth())
-    assert resp.status_code == 200, resp.get_data(as_text=True)
-    body = resp.get_json()
-    assert body["program"]
-    assert body["session"]
-    assert body["session"]["exercises"]
+def test_tokens_are_stored_hashed(core, state):
+    token = core.tokens.issue_owner_key()
+    assert token.encode() not in (state / "tokens.db").read_bytes()
 
 
-def test_apikey_cli_prints_active_key(tmp_path):
-    """`puffpai apikey` exits 0 and prints the 64-hex active app API key."""
-    import subprocess as _sp, sys as _sys, re as _re, puffpai as _p
-    src_dir = os.path.dirname(os.path.dirname(os.path.abspath(_p.__file__)))
-    env = {**os.environ, "PUFFPAI_DATA_DIR": str(tmp_path),
-           "PYTHONPATH": src_dir + os.pathsep + os.environ.get("PYTHONPATH", "")}
-    r = _sp.run([_sys.executable, "-m", "puffpai", "apikey"],
-                capture_output=True, text=True, env=env)
-    assert r.returncode == 0, r.stderr
-    assert _re.fullmatch(r"[0-9a-f]{64}", r.stdout.strip()), r.stdout
+def test_unknown_route_is_plain(client, owner):
+    r = client.get("/v1/nothing", headers=owner)
+    assert r.status_code == 404 and "openapi.yaml" in r.json["error"]
+
+
+def _flask_routes(app):
+    out = {}
+    for rule in app.url_map.iter_rules():
+        if rule.endpoint == "static":
+            continue
+        path = re.sub(r"<(?:[a-z]+:)?([a-z_]+)>", r"{\1}", rule.rule)
+        view = app.view_functions[rule.endpoint]
+        for m in rule.methods - {"HEAD", "OPTIONS"}:
+            out[(m.lower(), path)] = (view.puffpai_access, getattr(view, "puffpai_lane", None),
+                                      getattr(view, "puffpai_built_by", "L0"))
+    return out
+
+
+def _openapi_routes():
+    out = {}
+    for path, item in OPENAPI["paths"].items():
+        for m, op in item.items():
+            if m in METHODS:
+                out[(m, path)] = (op["x-access"], op["x-lane"])
+    return out
+
+
+def test_routes_match_openapi(app):
+    flask, spec = _flask_routes(app), _openapi_routes()
+    assert set(flask) == set(spec)
+    for key, (access, lane, built_by) in flask.items():
+        assert access == spec[key][0], key
+        if lane is not None:                       # a stub: its lane must be the one in the contract
+            assert lane == spec[key][1], key
+        else:                                      # built (any lane): the contract documents a real answer, not 501 only
+            path, method = key[1], key[0]
+            codes = set(OPENAPI["paths"][path][method]["responses"])
+            assert codes - {"501"}, key
+
+
+def test_every_stub_answers_501_with_its_lane(app, client, device):
+    for (method, path), (access, lane, _built) in _flask_routes(app).items():
+        if lane is None or access == "core":
+            continue
+        url = re.sub(r"\{[a-z_]+\}", "x", path)
+        if path.startswith("/pkg/"):                 # pages live on the pages address only (D49)
+            assert getattr(client, method)(url, headers=device).status_code == 404
+            r = getattr(client, method)(url, environ_base={"puffpai.listener": "pages"})
+        else:
+            r = getattr(client, method)(url, headers=device)
+        assert r.status_code == 501, (method, url, r.status_code)
+        assert r.json == {"error": "not built yet", "lane": lane}

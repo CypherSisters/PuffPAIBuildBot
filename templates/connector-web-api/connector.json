@@ -1,0 +1,8 @@
+{
+  "base": "http://127.0.0.1:8765",
+  "health": { "method": "GET", "path": "/" },
+  "abilities": [
+    { "name": "status", "does": "Says whether __NAME__ is running and what it reports.", "changes": false,
+      "method": "GET", "path": "/", "args": {} }
+  ]
+}

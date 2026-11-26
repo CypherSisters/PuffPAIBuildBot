@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"
+      xmlns:dc="http://purl.org/dc/terms/"
+      xmlns:opds="https://specs.opds.io/opds-1.2"
+      xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/">
+  <id>45b99bd4-86dc-8cd5-04bb-d2a21a834f0a</id>
+
+  <link rel="self"
+        href="/catalog/v2/entries?q=survival&amp;lang=eng&amp;count=10"
+        type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+  <link rel="start"
+        href="/catalog/v2/root.xml"
+        type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link rel="up"
+        href="/catalog/v2/root.xml"
+        type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+
+  <title>Filtered Entries (q=survival&amp;lang=eng&amp;count=10)</title>
+  <updated>2026-11-16T15:43:59Z</updated>
+  <totalResults>3</totalResults>
+  <startIndex>0</startIndex>
+  <itemsPerPage>3</itemsPerPage>
+  <entry>
+    <id>urn:uuid:54994706-f4a6-d611-a2e7-22d3acc3d5f1</id>
+    <title>Canadian prepper</title>
+    <updated>2026-08-26T00:00:00Z</updated>
+    <summary>Winter Prepping: Prepare for winter survival and emergencies</summary>
+    <language>eng</language>
+    <name>canadian-prepper_en_winterprepping</name>
+    <flavour></flavour>
+    <category></category>
+    <tags>preppers;_videos:yes;_ftindex:no;_pictures:yes;_details:yes</tags>
+    <articleCount>54</articleCount>
+    <mediaCount>110</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/54994706-f4a6-d611-a2e7-22d3acc3d5f1/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/canadian-prepper_en_winterprepping_2026-08" />
+    <author>
+      <name>Youtube Channel “Canadian Prepper”</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-08-26T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/videos/canadian-prepper_en_winterprepping_2026-08.zim.meta4" length="1341548544" />
+  </entry>
+  <entry>
+    <id>urn:uuid:c34d791c-effe-097f-7925-cc16e5c67ee2</id>
+    <title>Canadian prepper</title>
+    <updated>2026-10-21T00:00:00Z</updated>
+    <summary>Prepping Food: Long-term food storage and survival meals</summary>
+    <language>eng</language>
+    <name>canadian-prepper_en_preppingfood</name>
+    <flavour></flavour>
+    <category></category>
+    <tags>preppers;_videos:yes;_ftindex:no;_pictures:yes;_details:yes</tags>
+    <articleCount>93</articleCount>
+    <mediaCount>189</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/c34d791c-effe-097f-7925-cc16e5c67ee2/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/canadian-prepper_en_preppingfood_2026-10" />
+    <author>
+      <name>Youtube Channel “Canadian Prepper”</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-10-21T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/videos/canadian-prepper_en_preppingfood_2026-10.zim.meta4" length="2194586624" />
+  </entry>
+  <entry>
+    <id>urn:uuid:743c0726-7dbc-ed3f-992d-603bc10eb71b</id>
+    <title>Learning Self-Reliance</title>
+    <updated>2026-09-26T00:00:00Z</updated>
+    <summary>A Youtube channel about prepping, survival, and bee keeping</summary>
+    <language>eng</language>
+    <name>lrnselfreliance_en_all</name>
+    <flavour></flavour>
+    <category></category>
+    <tags>youtube;_videos:yes;_ftindex:no;_pictures:yes;_details:yes</tags>
+    <articleCount>179</articleCount>
+    <mediaCount>314</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/743c0726-7dbc-ed3f-992d-603bc10eb71b/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/lrnselfreliance_en_all_2026-09" />
+    <author>
+      <name>Youtube Channel “Learning Self-Reliance”</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-26T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/videos/lrnselfreliance_en_all_2026-09.zim.meta4" length="3974044672" />
+  </entry>
+</feed>

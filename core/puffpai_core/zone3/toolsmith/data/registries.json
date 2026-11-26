@@ -1,0 +1,60 @@
+{
+  "about": "D183, D217 (round ten). What Docker reaches to download an app's parts, per registry. 'downloads': every place Docker itself downloads from (Docker Desktop does this outside the Bridge; the card names them): the registry host, its sign-in host and the storage host its blobs redirect to, exact hosts only. 'token': the sign-in host the docker program on this computer asks through the Bridge while an app builds (the realm its /v2/ names); granted only while a try or an install of an app whose own files name that registry runs, and only when the card shows it. 'checked': how each was confirmed. Checked live on 11-14 from this computer: /v2/ for the realm, an anonymous token, a manifest and one blob of a small public image (following redirects host by host), and a forced-pull build (buildx --pull, metadata only) through a logging proxy to see what the docker program itself asks for. A registry not in this table is listed on the card by its own name and granted nothing.",
+  "aliases": {
+    "index.docker.io": "docker.io",
+    "registry-1.docker.io": "docker.io",
+    "registry.hub.docker.com": "docker.io"
+  },
+  "registries": {
+    "docker.io": {
+      "name": "Docker Hub",
+      "downloads": ["registry-1.docker.io", "auth.docker.io", "production.cloudfront.docker.com",
+                    "production.cloudflare.docker.com"],
+      "token": ["auth.docker.io"],
+      "checked": "library/busybox: realm auth.docker.io; blob 307 to production.cloudfront.docker.com (production.cloudflare.docker.com is Docker's documented blob host, kept); the build asked auth.docker.io through the proxy."
+    },
+    "ghcr.io": {
+      "name": "GitHub's container registry",
+      "downloads": ["ghcr.io", "pkg-containers.githubusercontent.com"],
+      "token": ["ghcr.io"],
+      "checked": "containerd/busybox:1.36: realm ghcr.io; blob 307 to pkg-containers.githubusercontent.com; the build asked ghcr.io through the proxy."
+    },
+    "quay.io": {
+      "name": "Quay",
+      "downloads": ["quay.io", "cdn01.quay.io", "cdn.quay.io", "cdn02.quay.io", "cdn03.quay.io"],
+      "token": ["quay.io"],
+      "checked": "prometheus/busybox: realm quay.io; blob 302 to cdn01.quay.io (cdn, cdn02 and cdn03 are Quay's other documented CDN hosts, kept); the build asked nothing through the proxy (quay.io is granted as its own realm)."
+    },
+    "lscr.io": {
+      "name": "LinuxServer's registry",
+      "downloads": ["lscr.io", "ghcr.io", "pkg-containers.githubusercontent.com"],
+      "token": ["ghcr.io"],
+      "checked": "linuxserver/baseimage-alpine:3.20: realm ghcr.io (lscr.io signs in through GitHub); blob 307 to pkg-containers.githubusercontent.com; the build asked ghcr.io through the proxy."
+    },
+    "gcr.io": {
+      "name": "Google's container registry",
+      "downloads": ["gcr.io"],
+      "token": ["gcr.io"],
+      "checked": "distroless/static: realm gcr.io; the blob served by gcr.io itself (no redirect); the build asked nothing through the proxy (gcr.io is granted as its own realm)."
+    },
+    "mcr.microsoft.com": {
+      "name": "Microsoft's container registry",
+      "downloads": ["mcr.microsoft.com", "westcentralus.data.mcr.microsoft.com"],
+      "token": [],
+      "checked": "oss/kubernetes/pause:3.6: no sign-in (/v2/ answers 200); blob 307 to westcentralus.data.mcr.microsoft.com (the region MCR chose for this computer; another region's host is not listed); the build asked nothing through the proxy."
+    },
+    "registry.gitlab.com": {
+      "name": "GitLab's container registry",
+      "downloads": ["registry.gitlab.com", "gitlab.com", "cdn.registry.gitlab-static.net"],
+      "token": ["gitlab.com"],
+      "checked": "gitlab-org/gitlab-runner/alpine-no-root: realm gitlab.com; blob 307 to cdn.registry.gitlab-static.net; the build asked gitlab.com through the proxy."
+    },
+    "public.ecr.aws": {
+      "name": "Amazon's public container registry",
+      "downloads": ["public.ecr.aws", "d2glxqk2uabbnd.cloudfront.net"],
+      "token": ["public.ecr.aws"],
+      "checked": "docker/library/busybox: realm public.ecr.aws; blob 307 to d2glxqk2uabbnd.cloudfront.net; the build asked public.ecr.aws through the proxy."
+    }
+  },
+  "gate": "docker.io"
+}

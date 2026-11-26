@@ -1,0 +1,12 @@
+{
+  "schema": "puffpai-package/1",
+  "id": "__ID__",
+  "kind": "personality",
+  "name": "__NAME__",
+  "version": "1.0.0",
+  "description": "__NAME__: a personality for your bot. Its name, how it talks, how it says hello and its character.",
+  "author": "you",
+  "license": "MIT",
+  "icon": "icon.svg",
+  "consent": "It runs nothing and adds no tools. It only changes how your bot talks and looks: its name, how it talks, how it says hello, its character, its look and its avatar."
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "puffpai-package/1",
+  "id": "__ID__",
+  "kind": "tool",
+  "name": "__NAME__",
+  "version": "0.1.0",
+  "description": "Lets your bot use the program __NAME__ on this computer.",
+  "author": "you",
+  "license": "MIT",
+  "icon": "icons/icon.svg",
+  "run": {
+    "default": { "type": "command", "start": ["{python}", "server.py", "--port", "{port}"] }
+  },
+  "health": { "url": "http://127.0.0.1:{port}/health", "expect": 200, "every_s": 60 },
+  "abilities": {
+    "mcp": { "transport": "http", "url": "http://127.0.0.1:{port}/mcp" },
+    "changes": [],
+    "tools": { "version": "Says which version of __NAME__ is on this computer." },
+    "examples": { "version": ["which version of __NAME__ do I have?"] }
+  },
+  "reach": { "way": "command", "what": "__NAME__", "address": "__ID__" },
+  "needs": { "hosts": [], "keys": [] },
+  "consent": "__NAME__ connector runs the program __ID__ on this computer, as you, with only the words its abilities list. It does not use the internet."
+}

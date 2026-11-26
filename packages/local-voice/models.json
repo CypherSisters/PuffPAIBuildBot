@@ -1,0 +1,23 @@
+{
+  "about": "The two model files voice downloads once, each pinned by sha256 and size. hosts is every place a download may come from (a redirect included); it must equal the model hosts in puffpai.json needs.install_hosts.",
+  "hosts": ["alphacephei.com", "huggingface.co", "us.aws.cdn.hf.co"],
+  "files": [
+    {
+      "name": "vosk-model-small-en-us-0.15.zip",
+      "what": "the speech to text model (Vosk, small US English)",
+      "url": "https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip",
+      "sha256": "30f26242c4eb449f948e42cb302dd7a686cb29a3423a8367f99ff41780942498",
+      "size": 41205931,
+      "unzip": "vosk-model-small-en-us-0.15",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "en_US-ljspeech-medium.onnx",
+      "what": "the voice it speaks with (Piper, LJ Speech, US English)",
+      "url": "https://huggingface.co/rhasspy/piper-voices/resolve/ae9d8352b73c1b1750748843e753a504b00e05b0/en/en_US/ljspeech/medium/en_US-ljspeech-medium.onnx",
+      "sha256": "6f52a751e2349abe7a76735eb09dc1875298c77ea2342ffd2fef79ff81b87f22",
+      "size": 63531379,
+      "license": "MIT (rhasspy/piper-voices); the LJ Speech recordings it was trained on are public domain"
+    }
+  ]
+}

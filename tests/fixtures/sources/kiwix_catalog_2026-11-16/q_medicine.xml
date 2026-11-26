@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"
+      xmlns:dc="http://purl.org/dc/terms/"
+      xmlns:opds="https://specs.opds.io/opds-1.2"
+      xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/">
+  <id>819a30fd-6171-b226-d8f8-68cc33f35292</id>
+
+  <link rel="self"
+        href="/catalog/v2/entries?q=medicine&amp;lang=eng&amp;count=10"
+        type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+  <link rel="start"
+        href="/catalog/v2/root.xml"
+        type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link rel="up"
+        href="/catalog/v2/root.xml"
+        type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+
+  <title>Filtered Entries (q=medicine&amp;lang=eng&amp;count=10)</title>
+  <updated>2026-11-16T15:44:00Z</updated>
+  <totalResults>9</totalResults>
+  <startIndex>0</startIndex>
+  <itemsPerPage>9</itemsPerPage>
+  <entry>
+    <id>urn:uuid:bfa1e3b6-1ede-5d20-d4a8-c3a331c1b7e7</id>
+    <title>Medicine LibreTexts</title>
+    <updated>2025-01-16T00:00:00Z</updated>
+    <summary>Medicine courses and bookshelves from LibreTexts.org</summary>
+    <language>eng</language>
+    <name>libretexts.org_en_med</name>
+    <flavour></flavour>
+    <category></category>
+    <tags>medicine;_ftindex:no;_pictures:yes;_videos:yes;_details:yes</tags>
+    <articleCount>23171</articleCount>
+    <mediaCount>30785</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/bfa1e3b6-1ede-5d20-d4a8-c3a331c1b7e7/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/libretexts.org_en_med_2025-01" />
+    <author>
+      <name>LibreTexts</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2025-01-16T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/libretexts/libretexts.org_en_med_2025-01.zim.meta4" length="1192567808" />
+  </entry>
+  <entry>
+    <id>urn:uuid:bad35b1c-b3fe-be7b-3f41-e9fa2282fe80</id>
+    <title>TED medicine</title>
+    <updated>2026-09-14T00:00:00Z</updated>
+    <summary>A collection of TED videos about medicine</summary>
+    <language>eng,spa,ara,zho,fra,kor,ita,por,vie,tur,rus,jpn,heb,fas,ron,hun,pol,deu,ind,ell,nld</language>
+    <name>ted_mul_medicine</name>
+    <flavour></flavour>
+    <category>ted</category>
+    <tags>medical;_category:ted;ted;_videos:yes;_ftindex:yes;_pictures:yes;_details:yes</tags>
+    <articleCount>321</articleCount>
+    <mediaCount>886</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/bad35b1c-b3fe-be7b-3f41-e9fa2282fe80/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ted_mul_medicine_2026-09" />
+    <author>
+      <name>TED</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-14T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/ted/ted_mul_medicine_2026-09.zim.meta4" length="3607249920" />
+  </entry>
+  <entry>
+    <id>urn:uuid:1ef7b3c2-d36f-c9f2-1b6c-79c0358dfd39</id>
+    <title>Military Medicine</title>
+    <updated>2026-10-31T00:00:00Z</updated>
+    <summary>Doctrinal and Instructional manuals</summary>
+    <language>eng</language>
+    <name>irp.fas.org_en_military-medicine</name>
+    <flavour></flavour>
+    <category>other</category>
+    <tags>medical;_category:other;_ftindex:yes;_pictures:yes;_videos:yes;_details:yes</tags>
+    <articleCount>26</articleCount>
+    <mediaCount>2</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/1ef7b3c2-d36f-c9f2-1b6c-79c0358dfd39/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/irp.fas.org_en_military-medicine_2026-10" />
+    <author>
+      <name>-</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-10-31T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/zimit/irp.fas.org_en_military-medicine_2026-10.zim.meta4" length="64986112" />
+  </entry>
+  <entry>
+    <id>urn:uuid:ca384326-2a17-4fe5-cefb-0efa9e63d186</id>
+    <title>WikiVet</title>
+    <updated>2026-07-09T00:00:00Z</updated>
+    <summary>The free veterinary medicine encyclopedia</summary>
+    <language>eng</language>
+    <name>wikivet.net_en_all</name>
+    <flavour>maxi</flavour>
+    <category></category>
+    <tags>wikivet;_pictures:yes;_videos:no;_details:yes;_ftindex:yes</tags>
+    <articleCount>9481</articleCount>
+    <mediaCount>4786</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/ca384326-2a17-4fe5-cefb-0efa9e63d186/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/wikivet.net_en_all_maxi_2026-07a" />
+    <author>
+      <name>Wikivet</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-07-09T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/other/wikivet.net_en_all_maxi_2026-07a.zim.meta4" length="56980480" />
+  </entry>
+  <entry>
+    <id>urn:uuid:f3f4567f-0061-7e0e-3d31-e491fd4efc55</id>
+    <title>Surviving Residency</title>
+    <updated>2026-06-29T00:00:00Z</updated>
+    <summary>Quick guides for medicine.</summary>
+    <language>eng</language>
+    <name>quickguidesformedicine_en_all</name>
+    <flavour></flavour>
+    <category></category>
+    <tags>youtube;_videos:yes;_ftindex:no;_pictures:yes;_details:yes</tags>
+    <articleCount>70</articleCount>
+    <mediaCount>115</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/f3f4567f-0061-7e0e-3d31-e491fd4efc55/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/quickguidesformedicine_en_all_2026-06" />
+    <author>
+      <name>Youtube Channel “QuickGuidesForMedicine”</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-06-29T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/videos/quickguidesformedicine_en_all_2026-06.zim.meta4" length="527712256" />
+  </entry>
+  <entry>
+    <id>urn:uuid:573dcd3f-e5bd-9eec-599f-379216e32a46</id>
+    <title>Project Gutenberg Library</title>
+    <updated>2026-03-06T00:00:00Z</updated>
+    <summary>Project Gutenberg books: Medicine</summary>
+    <language>eng</language>
+    <name>gutenberg_en_lcc-r</name>
+    <flavour></flavour>
+    <category>gutenberg</category>
+    <tags>_category:gutenberg;gutenberg;_ftindex:no;_pictures:yes;_videos:yes;_details:yes</tags>
+    <articleCount>1094</articleCount>
+    <mediaCount>13894</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/573dcd3f-e5bd-9eec-599f-379216e32a46/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/gutenberg_en_lcc-r_2026-03" />
+    <author>
+      <name>gutenberg.org</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-03-06T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/gutenberg/gutenberg_en_lcc-r_2026-03.zim.meta4" length="2019298304" />
+  </entry>
+  <entry>
+    <id>urn:uuid:80d8dddf-1ecc-e528-0f08-3193044c6413</id>
+    <title>Medical Library</title>
+    <updated>2024-08-29T00:00:00Z</updated>
+    <summary>A collection of books pertaining to field and emergency medicine.</summary>
+    <language>eng</language>
+    <name>zimgit-medicine_en</name>
+    <flavour></flavour>
+    <category></category>
+    <tags>preppers;medical;_ftindex:no;_pictures:yes;_videos:yes;_details:yes</tags>
+    <articleCount>1</articleCount>
+    <mediaCount>369</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/80d8dddf-1ecc-e528-0f08-3193044c6413/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/zimgit-medicine_en_2024-08" />
+    <author>
+      <name>Various</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2024-08-29T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/other/zimgit-medicine_en_2024-08.zim.meta4" length="70179840" />
+  </entry>
+  <entry>
+    <id>urn:uuid:2f760ea4-f61e-962c-0e85-f62f6aa46552</id>
+    <title>Medical Sciences Q&amp;A</title>
+    <updated>2026-10-20T00:00:00Z</updated>
+    <summary>Stack Exchange Q&amp;A for everything related to medicine and healthcare sciences</summary>
+    <language>eng</language>
+    <name>medicalsciences.stackexchange.com_en_all</name>
+    <flavour></flavour>
+    <category>stack_exchange</category>
+    <tags>_details:no;_category:stack_exchange;medical;stack_exchange;_videos:no;_ftindex:yes;_pictures:yes</tags>
+    <articleCount>15164</articleCount>
+    <mediaCount>1723</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/2f760ea4-f61e-962c-0e85-f62f6aa46552/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/medicalsciences.stackexchange.com_en_all_2026-10" />
+    <author>
+      <name>Stack Exchange</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-10-20T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/stack_exchange/medicalsciences.stackexchange.com_en_all_2026-10.zim.meta4" length="60660736" />
+  </entry>
+  <entry>
+    <id>urn:uuid:1e2f2cb1-4301-93d4-4776-b59649de340f</id>
+    <title>NHS&apos; Medicines A to Z</title>
+    <updated>2026-09-18T00:00:00Z</updated>
+    <summary>How medicines work, how and when to take them</summary>
+    <language>eng</language>
+    <name>nhs.uk_en_medicines</name>
+    <flavour></flavour>
+    <category>other</category>
+    <tags>_category:other;_ftindex:yes;medical;_pictures:yes;_videos:yes;_details:yes</tags>
+    <articleCount>1347</articleCount>
+    <mediaCount>32</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/1e2f2cb1-4301-93d4-4776-b59649de340f/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/nhs.uk_en_medicines_2026-09b" />
+    <author>
+      <name>-</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-18T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/zimit/nhs.uk_en_medicines_2026-09b.zim.meta4" length="15323136" />
+  </entry>
+</feed>

@@ -1,0 +1,7 @@
+{
+  "program": "__ID__",
+  "abilities": [
+    { "name": "version", "does": "Says which version of __NAME__ is on this computer.", "changes": false,
+      "run": ["--version"], "args": {} }
+  ]
+}

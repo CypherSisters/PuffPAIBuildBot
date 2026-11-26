@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"
+      xmlns:dc="http://purl.org/dc/terms/"
+      xmlns:opds="https://specs.opds.io/opds-1.2"
+      xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/">
+  <id>024eb4d8-3351-15ed-49bc-964787e08543</id>
+
+  <link rel="self"
+        href="/catalog/v2/entries?q=first%20aid&amp;lang=eng&amp;count=10"
+        type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+  <link rel="start"
+        href="/catalog/v2/root.xml"
+        type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link rel="up"
+        href="/catalog/v2/root.xml"
+        type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+
+  <title>Filtered Entries (q=first%20aid&amp;lang=eng&amp;count=10)</title>
+  <updated>2026-11-16T15:44:01Z</updated>
+  <totalResults>0</totalResults>
+  <startIndex>0</startIndex>
+  <itemsPerPage>0</itemsPerPage>
+</feed>

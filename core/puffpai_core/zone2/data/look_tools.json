@@ -1,0 +1,5 @@
+{
+  "_how_to_add": "Well-known command line tools that Look at this computer (D208, zone2/programs.py look) checks for by name on PATH, the same way the Developer page finds a name she types. The look only lists them; nothing here is ever run. To add one, put its plain name (letters, digits and . _ + -, no path, no .exe) in tools. Keep the list short and well known: the look shows each one found, and she ticks what her bot may use.",
+  "tools": ["7z", "curl", "docker", "exiftool", "ffmpeg", "gh", "git", "magick", "node", "pandoc", "python", "python3",
+            "rclone", "sqlite3", "tesseract", "yt-dlp"]
+}

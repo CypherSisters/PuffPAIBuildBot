@@ -1,0 +1,5 @@
+# Words and phrases to keep private, one per line. Case does not matter.
+# BuildBot marks each one as private ("custom.watch_words"), so it is held in your vault
+# and never leaves without your Yes. Change this list to your own.
+Project Bluebird
+Blue Harbor

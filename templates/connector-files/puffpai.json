@@ -1,0 +1,27 @@
+{
+  "schema": "puffpai-package/1",
+  "id": "__ID__",
+  "kind": "tool",
+  "name": "__NAME__",
+  "version": "0.1.0",
+  "description": "Lets your bot list and read the text files of __NAME__, in a folder of yours.",
+  "author": "you",
+  "license": "MIT",
+  "icon": "icons/icon.svg",
+  "run": {
+    "default": { "type": "command", "start": ["{python}", "server.py", "--port", "{port}"] }
+  },
+  "health": { "url": "http://127.0.0.1:{port}/health", "expect": 200, "every_s": 60 },
+  "abilities": {
+    "mcp": { "transport": "http", "url": "http://127.0.0.1:{port}/mcp" },
+    "changes": [],
+    "tools": {
+      "list": "Lists the text files in __NAME__.",
+      "read": "Reads one text file from __NAME__."
+    },
+    "examples": { "list": ["which notes do I have in __NAME__?"], "read": ["read my shopping list note from __NAME__"] }
+  },
+  "reach": { "way": "files", "what": "__NAME__" },
+  "needs": { "hosts": [], "keys": [], "owner_files": "read" },
+  "consent": "__NAME__ connector lists and reads text files in one folder of yours, only files BuildBot says are yours. It does not use the internet."
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "puffpai-package/1",
+  "id": "example-blocklist",
+  "kind": "provider",
+  "name": "My block list (an example bridge provider)",
+  "version": "0.1.0",
+  "description": "An example Zone 3 bridge provider: it flags connections to the places in blocklist.txt. It only watches until you let it block. Off until you turn it on.",
+  "author": "Cypher Sisters",
+  "license": "Apache-2.0",
+  "provides": [ { "slot": "zone3.net-monitor", "contract": 1 } ],
+  "reads": "none",
+  "monitor": { "command": ["{python}", "-I", "blocklist.py"] },
+  "needs": { "hosts": [], "keys": [] },
+  "consent": "Is told which places your apps and BuildBot are about to reach (never what is sent) and says which are on its block list. It has no internet."
+}

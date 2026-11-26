@@ -1,0 +1,36 @@
+{
+  "base": "http://127.0.0.1:8188",
+  "health": { "method": "GET", "path": "/system_stats" },
+  "abilities": [
+    { "name": "system_stats", "does": "Says whether ComfyUI is running and which computer parts it sees: the system and each graphics card with its memory.",
+      "changes": false, "method": "GET", "path": "/system_stats", "args": {},
+      "returns": { "keep": ["system", "devices"] } },
+    { "name": "queue_status", "does": "Says what ComfyUI is working on now and what waits in its queue.",
+      "changes": false, "method": "GET", "path": "/queue", "args": {},
+      "returns": { "keep": ["queue_running", "queue_pending"] } },
+    { "name": "list_models", "does": "Lists the checkpoint models ComfyUI has, by file name. make_picture needs one of these names.",
+      "changes": false, "method": "GET", "path": "/models/checkpoints", "args": {} },
+    { "name": "recent_results", "does": "Shows ComfyUI's last three finished jobs: how each went and the picture files it made.",
+      "changes": false, "method": "GET", "path": "/history?max_items=3", "args": {} },
+    { "name": "job_result", "does": "Shows how one ComfyUI job went and the picture files it made, by the job id make_picture gave.",
+      "changes": false, "method": "GET", "path": "/history/{prompt_id}",
+      "args": { "prompt_id": { "type": "string", "does": "The job id make_picture gave.", "in": "path" } } },
+    { "name": "make_picture", "does": "Asks ComfyUI to make one 512 by 512 picture from words, with ComfyUI's own default workflow and one of its checkpoint models. The picture goes in ComfyUI's output folder.",
+      "changes": true, "method": "POST", "path": "/prompt",
+      "args": {
+        "words": { "type": "string", "does": "What the picture shows, in words.", "in": "json" },
+        "checkpoint": { "type": "string", "does": "A checkpoint file name exactly as list_models gives it.", "in": "json" }
+      },
+      "body": { "prompt": {
+        "3": { "class_type": "KSampler", "inputs": { "cfg": 8, "denoise": 1, "latent_image": ["5", 0], "model": ["4", 0],
+               "negative": ["7", 0], "positive": ["6", 0], "sampler_name": "euler", "scheduler": "normal", "seed": 8566257, "steps": 20 } },
+        "4": { "class_type": "CheckpointLoaderSimple", "inputs": { "ckpt_name": "{checkpoint}" } },
+        "5": { "class_type": "EmptyLatentImage", "inputs": { "batch_size": 1, "height": 512, "width": 512 } },
+        "6": { "class_type": "CLIPTextEncode", "inputs": { "clip": ["4", 1], "text": "{words}" } },
+        "7": { "class_type": "CLIPTextEncode", "inputs": { "clip": ["4", 1], "text": "blurry, low quality" } },
+        "8": { "class_type": "VAEDecode", "inputs": { "samples": ["3", 0], "vae": ["4", 2] } },
+        "9": { "class_type": "SaveImage", "inputs": { "filename_prefix": "BuildBot", "images": ["8", 0] } }
+      } },
+      "returns": { "keep": ["prompt_id", "number", "node_errors"] } }
+  ]
+}

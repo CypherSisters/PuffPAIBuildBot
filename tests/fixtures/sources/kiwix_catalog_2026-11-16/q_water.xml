@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"
+      xmlns:dc="http://purl.org/dc/terms/"
+      xmlns:opds="https://specs.opds.io/opds-1.2"
+      xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/">
+  <id>e6bf36a4-0621-9a64-e739-dc8812807b8f</id>
+
+  <link rel="self"
+        href="/catalog/v2/entries?q=water&amp;lang=eng&amp;count=10"
+        type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+  <link rel="start"
+        href="/catalog/v2/root.xml"
+        type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link rel="up"
+        href="/catalog/v2/root.xml"
+        type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+
+  <title>Filtered Entries (q=water&amp;lang=eng&amp;count=10)</title>
+  <updated>2026-11-16T15:44:04Z</updated>
+  <totalResults>2</totalResults>
+  <startIndex>0</startIndex>
+  <itemsPerPage>2</itemsPerPage>
+  <entry>
+    <id>urn:uuid:aa2c0fd1-de11-8806-392e-8bf09d47fd6a</id>
+    <title>TED water</title>
+    <updated>2026-09-15T00:00:00Z</updated>
+    <summary>A collection of TED videos about water</summary>
+    <language>eng,spa,ara,zho,fra,kor,ita,tur,vie,rus,por,jpn,heb,fas,hun,pol,ron,deu,nld,ind,tha</language>
+    <name>ted_mul_water</name>
+    <flavour></flavour>
+    <category>ted</category>
+    <tags>_category:ted;ted;_videos:yes;_ftindex:yes;_pictures:yes;_details:yes</tags>
+    <articleCount>94</articleCount>
+    <mediaCount>261</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/aa2c0fd1-de11-8806-392e-8bf09d47fd6a/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ted_mul_water_2026-09" />
+    <author>
+      <name>TED</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-09-15T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/ted/ted_mul_water_2026-09.zim.meta4" length="871896064" />
+  </entry>
+  <entry>
+    <id>urn:uuid:2e17beb8-4d08-4734-75d4-6f56f73f3610</id>
+    <title>Water Treatment Library</title>
+    <updated>2024-08-29T00:00:00Z</updated>
+    <summary>Resources about water collection and purification</summary>
+    <language>eng</language>
+    <name>zimgit-water_en</name>
+    <flavour></flavour>
+    <category></category>
+    <tags>preppers;_ftindex:no;_pictures:yes;_videos:yes;_details:yes</tags>
+    <articleCount>1</articleCount>
+    <mediaCount>369</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/2e17beb8-4d08-4734-75d4-6f56f73f3610/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/zimgit-water_en_2024-08" />
+    <author>
+      <name>Various</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2024-08-29T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/other/zimgit-water_en_2024-08.zim.meta4" length="20925440" />
+  </entry>
+</feed>

@@ -1,0 +1,224 @@
+{
+ "_note": "Real answers from the live check of 11-11 (lane t11-find3), trimmed: npm for 'space briefing', skills.sh for 'space photo', Data.gov for 'celestial'. Public search results only.",
+ "npm_space_briefing": {
+  "objects": [
+   {
+    "package": {
+     "name": "space-separated-tokens",
+     "description": "Parse and stringify space separated tokens",
+     "links": {
+      "homepage": "https://github.com/wooorm/space-separated-tokens#readme",
+      "repository": "git+https://github.com/wooorm/space-separated-tokens.git",
+      "bugs": "https://github.com/wooorm/space-separated-tokens/issues",
+      "npm": "https://www.npmjs.com/package/space-separated-tokens"
+     },
+     "version": "2.0.2"
+    }
+   },
+   {
+    "package": {
+     "name": "micromark-factory-space",
+     "description": "micromark factory to parse markdown space (found in lots of places)",
+     "links": {
+      "homepage": "https://github.com/micromark/micromark/tree/main#readme",
+      "repository": "git+https://github.com/micromark/micromark.git#main",
+      "bugs": "https://github.com/micromark/micromark/issues",
+      "npm": "https://www.npmjs.com/package/micromark-factory-space"
+     },
+     "version": "2.1.0"
+    }
+   },
+   {
+    "package": {
+     "name": "collapse-white-space",
+     "description": "Collapse white space",
+     "links": {
+      "homepage": "https://github.com/wooorm/collapse-white-space#readme",
+      "repository": "git+https://github.com/wooorm/collapse-white-space.git",
+      "bugs": "https://github.com/wooorm/collapse-white-space/issues",
+      "npm": "https://www.npmjs.com/package/collapse-white-space"
+     },
+     "version": "2.1.0"
+    }
+   },
+   {
+    "package": {
+     "name": "check-disk-space",
+     "description": "Light multi-platform disk space checker without third party for Node.js",
+     "links": {
+      "homepage": "https://github.com/Alex-D/check-disk-space#readme",
+      "repository": "git+https://github.com/Alex-D/check-disk-space.git",
+      "bugs": "https://github.com/Alex-D/check-disk-space/issues",
+      "npm": "https://www.npmjs.com/package/check-disk-space"
+     },
+     "version": "4.0.0"
+    }
+   },
+   {
+    "package": {
+     "name": "color-space",
+     "description": "Open collection of color spaces",
+     "links": {
+      "homepage": "https://color-space.io/",
+      "repository": "git+https://github.com/colorjs/color-space.git",
+      "bugs": "https://github.com/colorjs/color-space/issues",
+      "npm": "https://www.npmjs.com/package/color-space"
+     },
+     "version": "3.6.0"
+    }
+   },
+   {
+    "package": {
+     "name": "@fontsource/space-grotesk",
+     "description": "Self-host the Space Grotesk font in a neatly bundled NPM package.",
+     "links": {
+      "homepage": "https://fontsource.org/fonts/space-grotesk",
+      "repository": "git+https://github.com/fontsource/font-files.git",
+      "bugs": "https://github.com/fontsource/font-files/issues",
+      "npm": "https://www.npmjs.com/package/@fontsource/space-grotesk"
+     },
+     "version": "5.3.0"
+    }
+   }
+  ]
+ },
+ "skills_space_photo": {
+  "skills": [
+   {
+    "id": "mage-space/skills/mage-product-photoshoot",
+    "source": "mage-space/skills",
+    "skillId": "mage-product-photoshoot",
+    "name": "mage-product-photoshoot",
+    "installs": 39
+   },
+   {
+    "id": "forcedotcom/sf-skills/mobile-platform-native-capabilities-integrate",
+    "source": "forcedotcom/sf-skills",
+    "skillId": "mobile-platform-native-capabilities-integrate",
+    "name": "mobile-platform-native-capabilities-integrate",
+    "installs": 4746
+   },
+   {
+    "id": "forcedotcom/sf-skills/using-mobile-native-capabilities",
+    "source": "forcedotcom/sf-skills",
+    "skillId": "using-mobile-native-capabilities",
+    "name": "using-mobile-native-capabilities",
+    "installs": 1478
+   },
+   {
+    "id": "zeejay0/gathered-scenes-zine-skill/scenes-gathered-zine-v1-3",
+    "source": "zeejay0/gathered-scenes-zine-skill",
+    "skillId": "scenes-gathered-zine-v1-3",
+    "name": "scenes-gathered-zine-v1-3",
+    "installs": 821
+   },
+   {
+    "id": "liamgvchi/gc-minimal-zine-poster/gc-minimal-zine-poster-v0-1",
+    "source": "liamgvchi/gc-minimal-zine-poster",
+    "skillId": "gc-minimal-zine-poster-v0-1",
+    "name": "gc-minimal-zine-poster-v0-1",
+    "installs": 521
+   },
+   {
+    "id": "liamgvchi/gc-minimal-zine-poster/gc-minimal-zine-poster-v0-3",
+    "source": "liamgvchi/gc-minimal-zine-poster",
+    "skillId": "gc-minimal-zine-poster-v0-3",
+    "name": "gc-minimal-zine-poster-v0-3",
+    "installs": 390
+   }
+  ]
+ },
+ "datagov_celestial": {
+  "results": [
+   {
+    "slug": "aquarius-celestial-sky-microwave-emission-map-ancillary-dataset-v1-0",
+    "publisher": "NASA/JPL/AQUARIUS;NASA/JPL/PODAAC",
+    "dcat": {
+     "accessLevel": "public",
+     "title": "Aquarius Celestial Sky Microwave Emission Map Ancillary Dataset V1.0",
+     "description": "This datasets contains three maps of L-band (wavelength = 21 cm) brightness temperature of the celestial sky (\"Galaxy\") used in the processing of the NASA Aquarius instrument data. The maps report Sky brightness temperatures in Kelvin gridded on the Earth Centered Inertial (ECI) reference frame epoch J2000. They are sampled over 721 Declinations between -90 degrees and +90 degrees and 1441 Right Ascensions between 0 degrees and 360 degrees, all evenly spaced at 0.25 degrees intervals. The brightness temperatures are assumed temporally invariant and polarization has been neglected.  They include microwave continuum and atomic hydrogen line (HI) emissions. The maps differ only in how the strong radio source Cassiopeia A has been included into the whole sky background surveys: 1/ TB_no_Cas_A does not include Cassiopeia A and reports only the whole Sky surveys. 2/ TB_Cas_A_1cell spread Cas A total flux homogeneously over 1 map grid cell (i.e. 9.8572E-6 sr). 3/ TB_Cas_A_beam spreads Cas A over surrounding grid cells using a convolution by a Gaussian beam with HPBW of 35 arcmin (equivalent to the instrument used for the Sky surveys). Cassiopeia A  is a supernova remnant (SNR) in the constellation Cassiopeia and the brightest extra-solar radio source in the sky at frequencies above 1.",
+     "license": "https://www.usa.gov/government-works",
+     "distribution": [
+      {
+       "downloadURL": "https://cmr.earthdata.nasa.gov/search/concepts/C2617176761-POCLOUD.iso19115",
+       "mediaType": "text/xml",
+       "format": "ISO",
+       "title": "Original Metadata"
+      },
+      {
+       "downloadURL": "https://aquarius.oceansciences.org/",
+       "mediaType": "application/octet-stream",
+       "format": "BIN"
+      },
+      {
+       "downloadURL": "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-docs/aquarius/open/docs/v5/EDinnat_etal_Paper_SkyTBMap_Lband.pdf",
+       "mediaType": "application/pdf",
+       "format": "PDF"
+      }
+     ]
+    }
+   },
+   {
+    "slug": "very-long-baseline-interferometry-vlbi-celestial-reference-frame-crf-solution-products-fro",
+    "publisher": "CDDIS",
+    "dcat": {
+     "accessLevel": "public",
+     "title": "Very Long Baseline Interferometry (VLBI) Celestial Reference Frame (CRF) solution products from NASA CDDIS",
+     "description": "Celestial Reference Frame (CRF) product derived from analysis of Very Long Baseline Interferometry (VLBI) data. These products are the generated by analysis centers in support of the International VLBI Service for Geodesy and Astrometry (IVS) and combined by the IVS analysis coordinator to form the official IVS CRF product.",
+     "license": "https://www.usa.gov/government-works",
+     "distribution": [
+      {
+       "downloadURL": "https://cmr.earthdata.nasa.gov/search/concepts/C1000000026-CDDIS.iso19115",
+       "mediaType": "text/xml",
+       "format": "ISO",
+       "title": "Original Metadata"
+      },
+      {
+       "downloadURL": "https://cddis.nasa.gov/archive/vlbi/ivsproducts/crf",
+       "mediaType": "application/octet-stream",
+       "format": "BIN"
+      },
+      {
+       "downloadURL": "https://doi.org/10.5067/VLBI/VLBI_global_soln_crf_001",
+       "mediaType": "text/html",
+       "format": "HTML"
+      }
+     ]
+    }
+   },
+   {
+    "slug": "north-celestial-pole-region-radio-sources-detected-by-the-21cm-array",
+    "publisher": "High Energy Astrophysics Science Archive Research Center",
+    "dcat": {
+     "accessLevel": "public",
+     "title": "North Celestial Pole Region Radio Sources Detected by the 21cm Array",
+     "description": "This table contains the catalog of 624 radio sources detected around the North Celestial Pole (NCP) with the 21 Centimeter Array (21CMA), a radio interferometer dedicated to the statistical measurement of the epoch of reionization (EoR). The data are taken from a 12-hr observation made on 2013 April 13, with a frequency coverage from 75 to 175 MHz and an angular resolution of ~4 arcminutes. The catalog includes flux densities at eight sub-bands across the 21CMA bandwidth and provides the in-band spectral indices for the detected sources. To reduce the complexity of interferometric imaging from the so-called &quot;w&quot; term and ionospheric effects, the present analysis is restricted to the east-west baselines within 1500 m only. 624 radio sources are found within 5 degrees around the NCP down to ~0.1 Jy (100 mJy). These source counts are compared, and also exhibit a good agreement, with deep low-frequency observations made recently with the GMRT and MWA. In particular, for fainter radio sources below ~1 Jy, the authors find a flattening trend of source counts toward lower frequencies. While the thermal noise (~0.4 mJy) is well controlled to below the confusion limit, the dynamical range (~10&lt;sup&gt;4&lt;/sup&gt;) and sensitivity of current 21CMA imaging are largely limited by calibration and deconvolution errors, especially the grating lobes of very bright sources, such as 3C061.1, in the NCP field, which result from the regular spacings of the 21CMA. The authors note that particular attention should be paid to the extended sources, and their modeling and removal may constitute a large technical challenge for current EoR experiments. Their analysis may serve as a useful guide to the design of next generation low-frequency interferometers like the Square Kilometre Array (SKA). The 21CMA is a ground-based radio interferometer dedicated to the detection of the EoR. The array, sited in the Ulastai valley of western China, consists of 81 pods or stations, and a total of 10,287 log-periodic antennas are deployed in two perpendicular arms along the east-west (6.1 km) (see Figure 1 in the reference paper) and north-south (4 km) directions, respectively. The spacing of these 81 pods is chosen such that a sufficiently large number of redundant baselines and a good uniform UV coverage can both be guaranteed. Each antenna element has 16 pairs of dipoles with lengths varying from 0.242 to 0.829 m, optimized to cover a frequency range of 50-200 MHz, which gives rise to an angular resolution of 3 arcminutes at 200 MHz. All of the antennas are fixed on the ground and point at the NCP for the sake of simplicity and economy. In the current work, the radio point sources observed with the 40 pods of the 21 Centimeter Array (21CMA) E-W baselines in an integration of 12 hours made on 2013 April 13 centered on the North Celestial Pole (NCP) are presented. An extra deep sample with a higher sensitivity from a longer integration time of up to years will be published later. The authors have detected a total of 624 radio sources over the central field within 3 degrees in a frequency range of 75-175 MHz band and in the outer annulus from 3-5 degrees in the 75-125 MHz band. By performing a Monte-Carlo simulation, the authors estimate a completeness of 50% at a flux density of ~0.2 Jy. This table was created by the HEASARC in May 2017 based upon the &lt;a href=\"https://cdsarc.cds.unistra.fr/ftp/cats/J/ApJ/832/190\"&gt;CDS Catalog J/ApJ/832/190&lt;/a&gt; file table3.dat. Some of the values for the name parameter in the HEASARC&#39;s implementation of this table were corrected in April 2018. This is a service provided by NASA HEASARC .",
+     "license": "https://www.usa.gov/government-works",
+     "distribution": [
+      {
+       "downloadURL": "https://heasarc.gsfc.nasa.gov/W3Browse/all/ncp21cma.html",
+       "mediaType": "text/html",
+       "format": "HTML"
+      },
+      {
+       "downloadURL": "https://heasarc.gsfc.nasa.gov/xamin/vo/cone?showoffsets&table=ncp21cma&",
+       "mediaType": "application/octet-stream",
+       "format": "BIN"
+      }
+     ]
+    }
+   },
+   {
+    "slug": "uly-jupiter-interstellar-neutral-gas-experiment-sky-maps-adaaf",
+    "publisher": "planetary plasma interactions",
+    "dcat": {
+     "accessLevel": "public",
+     "title": "ULY JUPITER INTERSTELLAR NEUTRAL-GAS                                        EXPERIMENT SKY MAPS",
+     "description": "Ulysses interstellar neutral gas (GAS)                                      experiment sky maps of the count rates                                      of interstellar helium particles (in                                      the NG-mode) or from celestial                                      UV-intensities (UV-mode).",
+     "license": "https://www.usa.gov/government-works",
+     "distribution": []
+    }
+   }
+  ]
+ }
+}

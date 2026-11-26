@@ -1,0 +1,20 @@
+{
+  "schema": "puffpai-package/1",
+  "id": "example-labels",
+  "kind": "provider",
+  "name": "Words I keep private (an example labels provider)",
+  "version": "0.1.0",
+  "description": "An example Zone 1 labels provider: it marks every word or phrase in words.txt as private. Off until you turn it on.",
+  "author": "Cypher Sisters",
+  "license": "Apache-2.0",
+  "provides": [ { "slot": "zone1.detector", "contract": 1 } ],
+  "reads": "raw",
+  "detector": {
+    "form": "process",
+    "emits": ["custom.watch_words"],
+    "paths": ["chat", "files", "package_data", "outbound"],
+    "command": ["{python}", "-I", "labels.py"]
+  },
+  "needs": { "hosts": [], "keys": [] },
+  "consent": "Reads the text BuildBot checks for private details, on this computer, and marks the words on its list as private. It has no internet."
+}

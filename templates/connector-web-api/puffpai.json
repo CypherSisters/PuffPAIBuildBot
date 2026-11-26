@@ -1,0 +1,28 @@
+{
+  "schema": "puffpai-package/1",
+  "id": "__ID__",
+  "kind": "tool",
+  "name": "__NAME__",
+  "version": "0.1.0",
+  "description": "Lets your bot use __NAME__, which answers at an address on this computer.",
+  "author": "you",
+  "license": "MIT",
+  "icon": "icons/icon.svg",
+  "run": {
+    "default": { "type": "command", "start": ["{python}", "server.py", "--port", "{port}"] }
+  },
+  "health": { "url": "http://127.0.0.1:{port}/health", "expect": 200, "every_s": 60 },
+  "abilities": {
+    "mcp": { "transport": "http", "url": "http://127.0.0.1:{port}/mcp" },
+    "changes": [],
+    "tools": { "status": "Says whether __NAME__ is running and what it reports." },
+    "examples": { "status": ["is __NAME__ running?"] }
+  },
+  "reach": { "way": "web_api", "what": "__NAME__", "address": "http://127.0.0.1:8765" },
+  "needs": {
+    "hosts": [],
+    "keys": [],
+    "local_services": [ { "name": "__NAME__", "port": 8765 } ]
+  },
+  "consent": "__NAME__ connector talks to __NAME__ on this computer, at port 8765. It does not use the internet."
+}

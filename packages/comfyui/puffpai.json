@@ -1,0 +1,41 @@
+{
+  "schema": "puffpai-package/1",
+  "id": "comfyui",
+  "kind": "tool",
+  "name": "ComfyUI",
+  "version": "0.1.0",
+  "description": "Lets your bot use the ComfyUI already running on this computer: see what it is doing, which models it has and its last pictures, and ask it for a new picture.",
+  "author": "Cypher Sisters",
+  "license": "Apache-2.0",
+  "icon": "icons/icon.svg",
+  "run": {
+    "default": { "type": "command", "start": ["{python}", "server.py", "--port", "{port}"] }
+  },
+  "health": { "url": "http://127.0.0.1:{port}/health", "expect": 200, "every_s": 60 },
+  "abilities": {
+    "mcp": { "transport": "http", "url": "http://127.0.0.1:{port}/mcp" },
+    "changes": ["make_picture"],
+    "tools": {
+      "system_stats": "Says whether ComfyUI is running and which computer parts it sees: the system and each graphics card with its memory.",
+      "queue_status": "Says what ComfyUI is working on now and what waits in its queue.",
+      "list_models": "Lists the checkpoint models ComfyUI has, by file name. make_picture needs one of these names.",
+      "recent_results": "Shows ComfyUI's last three finished jobs: how each went and the picture files it made.",
+      "job_result": "Shows how one ComfyUI job went and the picture files it made, by the job id make_picture gave.",
+      "make_picture": "Asks ComfyUI to make one 512 by 512 picture from words, with ComfyUI's own default workflow and one of its checkpoint models. The picture goes in ComfyUI's output folder."
+    },
+    "examples": {
+      "system_stats": ["is ComfyUI running?", "how much graphics memory does ComfyUI see?"],
+      "queue_status": ["what is ComfyUI working on?"],
+      "list_models": ["which models does ComfyUI have?"],
+      "recent_results": ["what were my last ComfyUI pictures?"],
+      "make_picture": ["make a picture of a red fox in the snow with ComfyUI"]
+    }
+  },
+  "reach": { "way": "web_api", "what": "ComfyUI", "address": "http://127.0.0.1:8188" },
+  "needs": {
+    "hosts": [],
+    "keys": [],
+    "local_services": [ { "name": "ComfyUI", "port": 8188 } ]
+  },
+  "consent": "ComfyUI connector talks to the ComfyUI on this computer, at port 8188: it reads what ComfyUI is doing and has, and asks it to make pictures. It does not use the internet."
+}

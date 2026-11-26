@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PuffPAI Window Mockup</title>
+<!-- PROPOSED design mockup for docs/12_CLI_FIRST_STUDY.md. Sample data only; nothing here is wired to a Core. -->
+<style>
+:root{
+  /* The dashboard's own token names (packages/desktop/web/desktop.css), so every look package
+     (look-clean, look-paper, look-contrast, look-slate, and any added later) applies here too.
+     Defaults are Puff at night; the Look menu swaps in a look's tokens. */
+  --bg:#0B0714; --bg2:#150C24; --card:rgba(255,255,255,.055); --line:rgba(255,255,255,.10);
+  --text:#F7EEF8; --text2:rgba(247,238,248,.68); --railBg:rgba(255,255,255,.03); --chip:rgba(255,255,255,.07);
+  --pink:#F06FD0; --magenta:#C64BD8; --mint:#6EE7B7; --red:#f08585; --lemon:#FCD97A;
+  --accent:linear-gradient(140deg,var(--pink),var(--magenta)); --acc:var(--pink); --on-primary:#fff;
+  --round:1; --display:"Fredoka","Nunito",sans-serif; --body:"Nunito",system-ui,sans-serif; --text-size:15px;
+  --term-bg:#0b0714; --term-fg:#f7eef8;
+  --radius:calc(var(--round) * 8px); --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,var(--bg),var(--bg2,var(--bg)));color:var(--text);font:var(--text-size)/1.5 var(--body);min-height:100vh}
+h1,h3,h5,.bot{font-family:var(--display)}
+button{font:inherit;color:inherit;cursor:pointer}
+.top{display:flex;align-items:center;gap:12px;padding:8px 16px;border-bottom:1px solid var(--line);background:var(--railBg)}
+.top h1{font-size:14px;margin:0;font-weight:600}
+.top .note{color:var(--text2);font-size:12px;flex:1}
+.seg{display:flex;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.seg button{border:0;background:transparent;padding:4px 12px}
+.seg button.on{background:var(--card);font-weight:600}
+.win{display:grid;grid-template-columns:230px minmax(0,1fr) minmax(0,1.05fr);height:calc(100vh - 45px);min-height:480px}
+.win.nopane{grid-template-columns:230px minmax(0,1fr) 0}
+/* left rail */
+.rail{background:var(--railBg);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:12px 8px;gap:2px;overflow:auto}
+.bot{display:flex;align-items:center;gap:8px;padding:4px 8px 12px;font-weight:600}
+.bot .dot{width:22px;height:22px;border-radius:50%;background:color-mix(in srgb,var(--acc) 18%,transparent);display:grid;place-items:center;font-size:12px}
+.rail .new{border:1px solid var(--line);background:var(--card);border-radius:var(--radius);padding:6px 8px;text-align:left;margin-bottom:10px}
+.rail h4{margin:10px 8px 2px;font-size:11px;color:var(--text2);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.rail .item{border:0;background:transparent;text-align:left;padding:5px 8px;border-radius:var(--radius);display:flex;gap:6px;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rail .item:hover,.rail .item.on{background:var(--card)}
+.rail .grow{flex:1}
+.status{border-top:1px solid var(--line);padding:8px;display:grid;gap:4px;font-size:12px}
+.status button{border:0;background:transparent;text-align:left;padding:2px 0}
+.pill{display:inline-block;padding:0 6px;border-radius:4px;font-size:11px;font-weight:600}
+.pill.ok{background:color-mix(in srgb,var(--mint) 18%,transparent);color:var(--mint)} .pill.open{background:color-mix(in srgb,var(--red) 18%,transparent);color:var(--red)} .pill.dim{background:var(--chip);color:var(--text2)}
+.spin{display:inline-block;width:10px;height:10px;border:2px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:s 0.9s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+/* chat */
+.chat{display:flex;flex-direction:column;min-width:0;min-height:0;border-right:1px solid var(--line)}
+.msgs{flex:1;min-height:0;overflow:auto;padding:20px 28px;display:flex;flex-direction:column;gap:14px}
+.msg{max-width:680px}
+.msg.you{align-self:flex-end;background:var(--chip);padding:8px 12px;border-radius:var(--radius)}
+.msg .who{font-size:12px;color:var(--text2);margin-bottom:2px}
+.changed{font-size:12px;color:var(--text2);font-family:var(--mono);margin-top:4px}
+.chip{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:var(--radius);padding:3px 8px;margin:6px 6px 0 0;font-size:13px}
+.chip:hover{border-color:var(--acc)}
+.card{border:1px solid var(--line);background:var(--card);border-radius:var(--radius);padding:12px 14px;margin-top:8px}
+.card h5{margin:0 0 6px;font-size:13px;display:flex;justify-content:space-between}
+.card h5 span{font-weight:400;color:var(--text2);font-family:var(--mono);font-size:12px}
+.card ul{margin:0;padding-left:18px}
+.card .fine{color:var(--text2);font-size:12px;margin-top:6px}
+.btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:var(--radius);padding:5px 12px}
+.btn.primary{background:var(--accent);border-color:var(--acc);color:#fff;font-weight:600}
+.btn:disabled{opacity:.5;cursor:default}
+.composer{padding:12px 28px 18px;position:relative}
+.box{border:1px solid var(--line);background:var(--card);border-radius:var(--radius);display:flex;align-items:center;padding:8px 10px;gap:8px}
+.box input{flex:1;border:0;outline:0;background:transparent;font:inherit;color:inherit}
+.hint{font-size:12px;color:var(--text2);margin-top:6px}
+kbd{font-family:var(--mono);font-size:11px;background:var(--chip);border:1px solid var(--line);border-radius:3px;padding:0 4px}
+.palette{position:absolute;left:28px;right:28px;bottom:76px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 6px 24px rgba(0,0,0,.12);max-height:320px;overflow:auto;display:none}
+.palette.show{display:block}
+.palette .row{display:grid;grid-template-columns:170px 1fr auto;gap:10px;padding:6px 12px;cursor:pointer;align-items:baseline}
+.palette .row:hover,.palette .row.sel{background:color-mix(in srgb,var(--acc) 18%,transparent)}
+.palette .cmd{font-family:var(--mono);font-size:13px}
+.palette .desc{color:var(--text2);font-size:13px}
+.palette .from{font-size:11px;color:var(--text2)}
+.palette .head{padding:6px 12px;font-size:11px;color:var(--text2);border-bottom:1px solid var(--line)}
+/* side pane */
+.pane{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--card);overflow:hidden}
+.tabs{display:flex;align-items:center;border-bottom:1px solid var(--line);padding:0 8px;gap:2px;min-height:40px}
+.tab{border:0;background:transparent;padding:9px 10px;border-bottom:2px solid transparent;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.tab.on{border-bottom-color:var(--acc);font-weight:600}
+.tab .x{color:var(--text2);font-size:12px}
+.tabs .grow{flex:1}
+.tool{border:0;background:transparent;padding:4px 8px;border-radius:var(--radius);color:var(--text2);font-size:12px}
+.tool:hover{background:var(--chip);color:var(--text)}
+.addr{display:flex;gap:8px;align-items:center;padding:6px 12px;border-bottom:1px solid var(--line);font-size:12px;color:var(--text2)}
+.addr code{font-family:var(--mono);background:var(--chip);padding:1px 6px;border-radius:4px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.view{flex:1;overflow:auto;padding:18px}
+.app{border:1px solid var(--line);border-radius:var(--radius);padding:16px;background:var(--chip)}
+.app h3{margin:0 0 10px;font-size:16px}
+.app li{list-style:none;padding:6px 0;border-bottom:1px solid var(--line);display:flex;gap:8px}
+.app ul{padding:0;margin:0}
+table{border-collapse:collapse;width:100%}
+td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);font-size:13px}
+.steps div{padding:4px 0;font-family:var(--mono);font-size:13px}
+.steps .ok{color:var(--mint)} .steps .run{color:var(--acc)} .steps .wait{color:var(--text2)}
+.turn{border:1px solid var(--line);border-radius:var(--radius);padding:12px;margin-bottom:10px}
+.turn pre{background:var(--chip);padding:6px 8px;border-radius:4px;font-family:var(--mono);font-size:12px;margin:8px 0;white-space:pre-wrap}
+.empty{color:var(--text2);text-align:center;margin-top:40px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--term-bg);padding:8px 14px;border-radius:var(--radius);font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+.toast.show{opacity:1}
+.set h4{margin:18px 0 6px;font-family:var(--display)} .set h4:first-child{margin-top:0}
+.looks{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.look{border:1px solid var(--line);border-radius:var(--radius);padding:8px;background:var(--chip);text-align:left}
+.look.on{outline:2px solid var(--acc)}
+.sw{display:flex;gap:3px;margin-bottom:6px}.sw i{width:18px;height:18px;border-radius:3px;border:1px solid rgba(128,128,128,.3)}
+.row2{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.row2 .fine{color:var(--text2);font-size:12px}
+.field{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:var(--radius);padding:5px 8px;font:inherit;min-width:0;flex:1}
+/* terminal view */
+.term{display:none;height:calc(100vh - 45px);padding:16px}
+.term pre{margin:0;color:var(--term-fg);font:13px/1.45 var(--mono);white-space:pre-wrap;height:100%;overflow:auto;background:var(--term-bg);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.t-dim{color:#8c877e}.t-acc{color:#f07d97}.t-ok{color:#6cc497}.t-warn{color:#e6a35a}.t-b{color:#fff;font-weight:600}
+@media (max-width:900px){
+  .win,.win.nopane{grid-template-columns:1fr;height:auto}
+  .rail{display:none}
+  .chat{border-right:0;min-height:70vh}
+  .pane{border-top:1px solid var(--line);min-height:60vh}
+  .msgs{padding:16px}
+  .composer{padding:12px 16px 16px}
+  .palette{left:16px;right:16px}
+  .palette .row{grid-template-columns:1fr;gap:0}
+  .top .note{display:none}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>PuffPAI window (mockup)</h1>
+  <span class="note">PROPOSED. Sample data. Type <kbd>/</kbd> in the chat box, or try "show me freshtable".</span>
+  <div class="seg" role="tablist">
+    <button class="on" data-mode="term">Terminal</button>
+    <button data-mode="win">Window</button>
+  </div>
+  <label class="tool">Look <select id="lookSel" class="field" style="flex:0;padding:2px 4px"></select></label>
+  <button class="tool" id="themeBtn" title="Day or night">Day / night</button>
+</div>
+
+<div class="win" id="win" style="display:none">
+  <!-- LEFT RAIL -->
+  <nav class="rail">
+    <div class="bot"><span class="dot">☁</span>SpaceBot</div>
+    <button class="new">+ New chat</button>
+    <h4>Chats</h4>
+    <button class="item on">Groceries and the ISS</button>
+    <button class="item">Morning briefing</button>
+    <h4>Builds</h4>
+    <button class="item" data-show="building" id="railBuild"><span class="dim">b-0412</span> track the ISS <span class="grow"></span><span id="railSpin"></span></button>
+    <h4>Apps</h4>
+    <div id="railApps">
+      <button class="item" data-show="freshtable">FreshTable</button>
+      <button class="item" data-show="calendar">Calendar</button>
+      <button class="item" data-show="worldmonitor">WorldMonitor <span class="grow"></span><span class="pill dim">opens in browser</span></button>
+    </div>
+    <button class="item" data-show="turn">Your turn <span class="grow"></span><span class="pill open" id="turnCount">1</span></button>
+    <button class="item" data-show="settings">Settings <span class="grow"></span><span class="pill dim">keys, GitHub, looks</span></button>
+    <div class="grow"></div>
+    <div class="status">
+      <button id="vaultBtn">Vault <span class="pill ok" id="vaultPill">open</span></button>
+      <button id="bridgeBtn">Bridge <span class="pill ok" id="bridgePill">closed</span></button>
+      <span class="dim">Brain qwen3:8b, on this computer</span>
+      <button id="dashBtn2">Open full dashboard ↗</button>
+    </div>
+  </nav>
+
+  <!-- CHAT -->
+  <section class="chat">
+    <div class="msgs" id="msgs">
+      <div class="msg you">what's on the shopping list?</div>
+      <div class="msg"><div class="who">SpaceBot</div>
+        FreshTable has 4 items: eggs, oat milk, coffee, lemons.
+        <div><button class="chip" data-show="freshtable">▣ Show FreshTable</button></div>
+      </div>
+      <div class="msg you">add basil</div>
+      <div class="msg"><div class="who">SpaceBot</div>
+        Added basil to the shopping list.
+        <div class="changed">Changed: freshtable.add_shopping (1 item)</div>
+      </div>
+      <div class="msg you">track the ISS and tell me when it passes over my town</div>
+      <div class="msg" id="planMsg"><div class="who">SpaceBot</div>
+        Toolsmith searched GitHub (the Bridge was open for that search only) and made a plan.
+        <div class="card">
+          <h5>Plan for "track the ISS" <span>card 7f3a</span></h5>
+          <ul>
+            <li><b>Adopt</b> open-notify-tracker, a native Python app. Runs as you.</li>
+            <li>Reaches <code>api.open-notify.org</code>, <code>celestrak.org</code></li>
+            <li>Setup: <code>python -m pip install -r requirements.txt</code> (in its own folder)</li>
+            <li><label><input type="checkbox"> Also use AlarmFlow for the "tell me" part</label></li>
+          </ul>
+          <div class="fine">Drawbridge checked 212 files, 0 held. No keys needed. Nothing leaves your computer without your consent.</div>
+          <div class="btns">
+            <button class="btn primary" id="yesBtn">Build this plan</button>
+            <button class="btn" id="noBtn">Not now</button>
+            <button class="btn" id="whyBtn">What does this mean?</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="composer">
+      <div class="palette" id="palette"></div>
+      <div class="box">
+        <input id="input" placeholder="Ask SpaceBot, or type / for commands" autocomplete="off">
+        <button class="btn" id="sendBtn">Send</button>
+      </div>
+      <div class="hint"><kbd>/</kbd> commands, searchable by any word (try <kbd>/password</kbd>) &nbsp; "show me ..." opens it in the side pane</div>
+    </div>
+  </section>
+
+  <!-- SIDE PANE -->
+  <aside class="pane" id="pane">
+    <div class="tabs" id="tabs"></div>
+    <div class="addr" id="addr"></div>
+    <div class="view" id="view"></div>
+  </aside>
+</div>
+
+<div class="term" id="term" style="display:block"><pre id="termPre"></pre></div>
+<div class="toast" id="toast"></div>
+
+<script>
+// Sample data only. In a real build every list here comes from the Core API (Registry, consent, checklist, events).
+const $ = s => document.querySelector(s);
+const APPS = {
+  freshtable:{title:"FreshTable", addr:"http://freshtable.localhost:8422/", kind:"page", body:() => `
+    <div class="app"><h3>Shopping list</h3><ul>
+      ${["eggs","oat milk","coffee","lemons","basil"].map(i=>`<li><input type="checkbox"> ${i}</li>`).join("")}
+    </ul><p class="dim" style="font-size:12px;margin:10px 0 0">FreshTable's own page, shown in the side pane (its own origin, D53).</p></div>`},
+  calendar:{title:"Calendar", addr:"http://calendar.localhost:8422/", kind:"page", body:() => `
+    <div class="app"><h3>This week</h3><table>
+      <tr><th>Day</th><th>What</th></tr><tr><td>Thu</td><td>Swim practice 6:00 pm</td></tr>
+      <tr><td>Sat</td><td>Farmers market 9:00 am</td></tr></table></div>`},
+  iss:{title:"ISS tracker", addr:"http://127.0.0.1:51734/", kind:"outside", read:`
+    <div class="app" style="text-align:left;margin-top:16px"><div class="dim" style="font-size:12px;margin-bottom:6px">SpaceBot read its page just now (read_app):</div>
+    <table><tr><th>Date</th><th>Rises</th><th>Visible</th></tr>
+      <tr><td>Oct 29</td><td>7:41 pm NW</td><td>5 min</td></tr>
+      <tr><td>Oct 30</td><td>6:52 pm WNW</td><td>6 min</td></tr></table></div>`},
+  worldmonitor:{title:"WorldMonitor", addr:"http://127.0.0.1:3000/", kind:"outside"},
+  building:{title:"Building", addr:"build b-0412", kind:"core"},
+  turn:{title:"Your turn", addr:"1 step waiting on you", kind:"core"},
+  settings:{title:"Settings", addr:"Settings: the same Core routes as the dashboard and the terminal", kind:"core"},
+};
+let tabs = ["freshtable","building"], active = "freshtable", built = false, building = false;
+const STEPS = ["fetched open-notify-tracker (1.8 MB) through the Bridge","Drawbridge check: pass",
+  "made its own Python folder, 14 packages installed","started, listening on 127.0.0.1:51734",
+  "page answers: \"ISS Pass Times\"","proving: next pass over your town","proved. open-notify-tracker is installed and running"];
+let stepAt = -1;
+
+function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove("show"),3200); }
+
+function renderPane(){
+  const win=$("#win");
+  if(!tabs.length){ win.classList.add("nopane"); return; } win.classList.remove("nopane");
+  $("#tabs").innerHTML = tabs.map(id=>`<button class="tab ${id===active?"on":""}" data-tab="${id}">${APPS[id].title}${id==="building"&&building?' <span class="spin"></span>':""} <span class="x" data-close="${id}">✕</span></button>`).join("")
+    + `<span class="grow"></span><button class="tool" id="dashBtn">Open full dashboard ↗</button>`;
+  const a=APPS[active];
+  const canOpen = a.kind!=="core";
+  const inDash = a.kind!=="outside" && a.kind!=="adopted";
+  $("#addr").innerHTML = `<code>${a.addr}</code>`
+    + (inDash?`<button class="tool" data-toast="Opens ${a.title} in the full dashboard, in your browser (mock).">Open in dashboard ↗</button>`:"")
+    + (canOpen?`<button class="tool" data-browser="${active}">Open in browser ↗</button>`:"");
+  let html="";
+  if(active==="building") html = buildingView();
+  else if(active==="turn") html = turnView();
+  else if(active==="settings") html = settingsView();
+  else if(a.kind==="outside") html = `<div class="empty">${a.title} is an outside app, so it opens in your real browser, in a new tab (D83). Ask me anything about it: I can read it.<div class="btns" style="justify-content:center"><button class="btn primary" data-browser="${active}">Open in browser ↗</button></div></div>${a.read||""}`;
+  else html = a.body();
+  $("#view").innerHTML = html;
+  $("#railSpin").innerHTML = building?'<span class="spin"></span>':(built?'<span class="pill ok">done</span>':'<span class="pill dim">waiting on you</span>');
+}
+function buildingView(){
+  if(stepAt<0) return `<div class="empty">Build b-0412 "track the ISS" is waiting for your Yes on the plan card.</div>`;
+  return `<div class="steps"><div class="dim" style="font-family:var(--body);margin-bottom:6px">Build b-0412 "track the ISS", started 10:42</div>`
+    + STEPS.map((s,i)=> i<stepAt||built ? `<div class="ok">✓ ${s}</div>` : i===stepAt ? `<div class="run"><span class="spin"></span> ${s}</div>` : `<div class="wait">· ${s}</div>`).join("")
+    + (built?`<div class="btns"><button class="btn primary" data-browser="iss">Open ISS tracker in browser ↗</button></div>`:"")+`</div>`;
+}
+function turnView(){
+  return `<div class="turn"><b>Install Docker Desktop</b> <span class="dim">(WorldMonitor needs it)</span>
+    <div class="dim" style="font-size:12px">Toolsmith never installs programs for the whole computer. Run this yourself in PowerShell:</div>
+    <pre>winget install -e --id Docker.DockerDesktop</pre>
+    <div class="btns"><button class="btn" data-toast="Copied.">Copy</button><button class="btn primary" data-toast="Checking: docker version ... (mock)">Done, check it</button><button class="btn" data-toast="Skipped WorldMonitor.">Skip</button></div></div>`;
+}
+function settingsView(){
+  return `<div class="set">
+  <h4>Look</h4>
+  <div class="looks">${Object.entries(LOOKS).map(([id,l])=>`<button class="look ${id===look?"on":""}" data-look="${id}">
+    <div class="sw">${["--bg","--card","--accent","--text"].map(k=>`<i style="background:${(l[mode]&&l[mode][k])||l.night[k]}"></i>`).join("")}</div>
+    <b>${l.name}</b><div style="font-size:11px;color:var(--text2)">${l.from}</div></button>`).join("")}
+    <button class="look" data-toast="Opens the store's Looks shelf (mock). A look package changes the window, the dashboard and the terminal colors together."><b>+ Add a look</b><div style="font-size:11px;color:var(--text2)">from the store, or your own package</div></button>
+  </div>
+  <h4>Keys and APIs</h4>
+  <div class="row2"><div><b>Toolsmith's cloud model</b><div class="fine">Off. Builds use the brain on this computer.</div></div><select class="field" style="flex:0"><option>This computer</option><option>Anthropic</option><option>OpenAI</option><option>Google</option></select></div>
+  <div class="row2"><div><b>NEWS_API_KEY</b><div class="fine">WorldMonitor asks for it. Goes into the vault, never into chat.</div></div><button class="btn" data-toast="Opens a vault field: paste the key, it is sealed in the vault (mock).">Add key</button></div>
+  <div class="row2"><div><b>Cost cap</b><div class="fine">For a cloud model, per build</div></div><input class="field" style="flex:0;width:80px" value="$5"></div>
+  <h4>GitHub</h4>
+  <div class="row2"><div><b>GitHub</b><div class="fine">Not linked. Linking lets Toolsmith read your repos.</div></div><button class="btn" data-toast="Opens a vault field for a GitHub token (mock).">Link GitHub</button></div>
+  <div class="row2"><input class="field" placeholder="Paste a GitHub address to add its code"><button class="btn primary" data-toast="Toolsmith plans it; you get one Yes card (mock).">Add</button></div>
+  <h4>Also here</h4>
+  <div class="row2"><div class="fine">Brain, vault, the Bridge, people, which view opens first. Same in the terminal: /keys, /github, /look, /settings.</div><button class="btn" data-toast="Opens Settings in the full dashboard (mock).">Open in dashboard ↗</button></div>
+  </div>`;
+}
+function show(id){ if(!APPS[id]) return; if(!tabs.includes(id)) tabs.push(id); active=id; renderPane(); }
+
+function addMsg(html, you){ const d=document.createElement("div"); d.className="msg"+(you?" you":""); d.innerHTML=html; $("#msgs").appendChild(d); $("#msgs").scrollTop=1e9; }
+
+function startBuild(){
+  if(building||built) return;
+  $("#yesBtn").disabled=true; $("#noBtn").disabled=true;
+  addMsg(`<div class="who">SpaceBot</div>Yes recorded (card 7f3a). Building. You can follow it in the side pane and keep chatting.`);
+  building=true; stepAt=0; show("building");
+  const tick=setInterval(()=>{ stepAt++; if(stepAt>=STEPS.length){ clearInterval(tick); building=false; built=true;
+      $("#railApps").insertAdjacentHTML("afterbegin",`<button class="item" data-show="iss">ISS tracker <span class="grow"></span><span class="pill dim">opens in browser</span></button>`);
+      addMsg(`<div class="who">SpaceBot</div>Done in 3m 12s. open-notify-tracker is installed and proved. The Bridge is closed again.<div><button class="chip" data-browser="iss">Open in browser ↗</button></div>Try asking "when does the ISS pass next?" I read the app to answer.`);
+    } renderPane(); }, 1100);
+}
+
+// The looks lane's packages (main, packages/look-*/puffpai.json), night and day tokens, plus Puff (desktop.css).
+const LOOKS={
+  puff:{name:"Puff",from:"built in, the default",
+    night:{"--bg":"#0B0714","--bg2":"#150C24","--card":"rgba(255,255,255,.055)","--line":"rgba(255,255,255,.10)","--text":"#F7EEF8","--text2":"rgba(247,238,248,.68)","--railBg":"rgba(255,255,255,.03)","--chip":"rgba(255,255,255,.07)","--pink":"#F06FD0","--magenta":"#C64BD8","--mint":"#6EE7B7","--red":"#f08585","--acc":"#F06FD0","--accent":"linear-gradient(140deg,#F06FD0,#C64BD8)","--on-primary":"#fff","--round":"1","--display":"\"Fredoka\",\"Nunito\",sans-serif","--body":"\"Nunito\",system-ui,sans-serif","--text-size":"15px","--term-bg":"#0b0714","--term-fg":"#f7eef8"},
+    day:{"--bg":"#CFE9F9","--bg2":"#FBDDEE","--card":"rgba(255,255,255,.72)","--line":"rgba(90,60,110,.12)","--text":"#2E2140","--text2":"rgba(46,33,64,.64)","--railBg":"rgba(255,255,255,.66)","--chip":"rgba(90,60,110,.07)","--mint":"#149375","--red":"#d94f4f","--acc":"#C93FA8","--accent":"linear-gradient(140deg,#C93FA8,#8E2AA8)","--term-bg":"#2E2140","--term-fg":"#F7EEF8"}},
+  clean:{name:"Clean",from:"look-clean",
+    night:{"--bg":"#0F1115","--card":"#14171C","--line":"#262B33","--text":"#E6E8EB","--text2":"#A0A7B0","--railBg":"#0C0E11","--chip":"#1C2027","--accent":"#2F6FEB","--on-primary":"#FFFFFF","--round":"0","--display":"\"JetBrains Mono\",ui-monospace,Consolas,monospace","--body":"\"Segoe UI\",system-ui,sans-serif","--text-size":"14px","--term-bg":"#0B0D10","--term-fg":"#E6E8EB","--mint":"#3FB27F","--red":"#E5534B"},
+    day:{"--bg":"#FAFAF9","--card":"#FFFFFF","--line":"#DADAD6","--text":"#16181C","--text2":"#555B64","--railBg":"#F2F2F0","--chip":"#ECECE9","--accent":"#1F5FD6","--term-bg":"#16181C","--term-fg":"#FAFAF9","--mint":"#1E7F55","--red":"#C4362C"}},
+  paper:{name:"Paper",from:"look-paper",
+    night:{"--bg":"#1D1915","--card":"#25201B","--line":"#3A332B","--text":"#EFE6D6","--text2":"#BFB4A2","--railBg":"#1A1612","--chip":"#2C261F","--accent":"#C9644C","--on-primary":"#FFFFFF","--round":"0.2","--display":"\"Iowan Old Style\",\"Palatino Linotype\",Georgia,serif","--body":"\"Segoe UI\",system-ui,sans-serif","--text-size":"15px","--term-bg":"#171310","--term-fg":"#EFE6D6","--mint":"#8DBF8E","--red":"#E9776C"},
+    day:{"--bg":"#F5EFE3","--card":"#FBF7EE","--line":"#D6CCB8","--text":"#1F1C1A","--text2":"#5A534C","--railBg":"#EFE7D8","--chip":"#ECE4D3","--accent":"#C2553D","--term-bg":"#1F1C1A","--term-fg":"#F5EFE3","--mint":"#3F7A52","--red":"#B3402F"}},
+  contrast:{name:"High contrast",from:"look-contrast",
+    night:{"--bg":"#000000","--card":"#000000","--line":"#FFFFFF","--text":"#FFFFFF","--text2":"#EDEDED","--railBg":"#000000","--chip":"#1A1A1A","--accent":"#FFD400","--on-primary":"#000000","--round":"0","--display":"\"Segoe UI\",system-ui,sans-serif","--body":"\"Segoe UI\",system-ui,sans-serif","--text-size":"16px","--term-bg":"#000000","--term-fg":"#FFFFFF","--mint":"#5CFF9D","--red":"#FF7A7A"},
+    day:{"--bg":"#FFFFFF","--card":"#FFFFFF","--line":"#000000","--text":"#000000","--text2":"#1A1A1A","--railBg":"#FFFFFF","--chip":"#E6E6E6","--accent":"#0033CC","--on-primary":"#FFFFFF","--term-bg":"#000000","--term-fg":"#FFFFFF","--mint":"#006B2E","--red":"#B00020"}},
+  slate:{name:"Slate",from:"look-slate",
+    night:{"--bg":"#1B2027","--card":"#222831","--line":"#323A45","--text":"#E4E8ED","--text2":"#A9B2BD","--railBg":"#181C22","--chip":"#2A313B","--accent":"#2A9D8F","--on-primary":"#FFFFFF","--round":"0.35","--display":"\"Nunito\",system-ui,sans-serif","--body":"\"Nunito\",system-ui,sans-serif","--text-size":"15px","--term-bg":"#161A20","--term-fg":"#E4E8ED","--mint":"#6CCB8B","--red":"#E8736C"},
+    day:{"--bg":"#EEF1F4","--card":"#FFFFFF","--line":"#D3D9E0","--text":"#1E252D","--text2":"#56606B","--railBg":"#E6EAEE","--chip":"#E4E8EC","--accent":"#1F8577","--term-bg":"#1E252D","--term-fg":"#EEF1F4","--mint":"#24804A","--red":"#C0392B"}},
+};
+let look="puff", mode="night";
+function applyLook(){
+  const l=LOOKS[look], t={...l.night,...(mode==="day"?l.day:{})};
+  if(look!=="puff"){ t["--acc"]=t["--accent"]; t["--bg2"]=t["--bg"]; }
+  const st=document.documentElement.style; Object.entries(t).forEach(([k,v])=>st.setProperty(k,v));
+  $("#lookSel").value=look; if(active==="settings") renderPane();
+}
+$("#lookSel").innerHTML=Object.entries(LOOKS).map(([id,l])=>`<option value="${id}">${l.name}</option>`).join("");
+$("#lookSel").addEventListener("change",e=>{ look=e.target.value; applyLook(); });
+
+// Commands. "words" are extra search terms so a developer (or anyone) finds a command by what it does.
+const CMDS = [
+  ["/show <app|build|file>","Show it in the side pane","show me view preview open side pane","Core"],
+  ["/build <goal>","Ask Toolsmith for something new","make new app find github toolsmith","Core"],
+  ["/plan","See the plan card again","plan card yes","Core"],
+  ["/yes  /no","Answer the waiting Yes card","consent approve accept card","Core"],
+  ["/watch","Follow a build live","progress building status","Core"],
+  ["/turn","Your turn steps: copy, done, skip","checklist todo step manual","Core"],
+  ["/apps","Installed apps and the store","store list installed packages","Core"],
+  ["/add <folder|url|id>","Add an app, a folder of your code, or a GitHub repo","install package repo github link folder","Core"],
+  ["/open <app>","Open an app in your browser","browser tab launch","Core"],
+  ["/dashboard","Open the full dashboard in your browser","desktop tiles web page full","Core"],
+  ["/know <words>","Search your knowledge","search documents files knowledge find","Core"],
+  ["/link <folder>","Index a folder in place (never copied)","folder data index knowledge","Core"],
+  ["/vault","Vault status, PIN, recovery code","password pin secret key recovery locked","Core"],
+  ["/unlock  /lock","Open or lock the vault","password pin vault","Core"],
+  ["/bridge","Open or closed, and what went out","internet network egress out ledger","Core"],
+  ["/brain","Which local model; add one","model ollama llm brain","Core"],
+  ["/people","Who lives here","family people users","Core"],
+  ["/look","Change the look and avatar","theme colors avatar style look skin dark light","Core"],
+  ["/keys","API keys and Toolsmith's cloud model","api key token openai anthropic google cloud secret","Core"],
+  ["/settings","Everything else","settings options config","Core"],
+  ["/github","Link GitHub, add code from GitHub","github token repo code","Core"],
+  ["/dev","Developer: check, new, logs, API, MCP","developer check new logs api mcp package","Core"],
+  ["/help <words>","Search commands and the developer docs","help docs search how","Core"],
+  ["/freshtable add <item>","Add to the shopping list","grocery shopping list food","FreshTable"],
+  ["/calendar today","What's on today","events schedule day week","Calendar"],
+];
+let sel=0;
+function palette(q){
+  const p=$("#palette");
+  if(!q.startsWith("/")){ p.classList.remove("show"); return; }
+  const w=q.slice(1).toLowerCase().trim();
+  const hits=CMDS.filter(c=>!w||(c[0]+" "+c[1]+" "+c[2]+" "+c[3]).toLowerCase().includes(w));
+  sel=Math.min(sel,Math.max(hits.length-1,0));
+  p.innerHTML=`<div class="head">${hits.length} command${hits.length===1?"":"s"}${w?` matching "${w}"`:""}. Apps add their own (right column says who).</div>`
+    + hits.map((c,i)=>`<div class="row ${i===sel?"sel":""}" data-cmd="${c[0].split(" ")[0]}"><span class="cmd">${c[0]}</span><span class="desc">${c[1]}</span><span class="from">${c[3]}</span></div>`).join("")
+    + (hits.length?"":`<div class="row"><span class="desc">No command. Press Enter to ask the bot instead.</span></div>`);
+  p.classList.add("show");
+}
+function send(){
+  const t=$("#input").value.trim(); if(!t) return; $("#input").value=""; palette("");
+  addMsg(t.replace(/</g,"&lt;"),true);
+  const low=t.toLowerCase();
+  const m=low.match(/^(?:\/show|show me|pull up|open up)\s+(?:my\s+|the\s+)?(.+)$/);
+  if(m){ const k=m[1].replace(/\s+/g,"");
+    const id = k.includes("fresh")||k.includes("shop")?"freshtable": k.includes("cal")?"calendar": k.includes("iss")?(built?"iss":"building"): k.includes("build")?"building": k.includes("turn")?"turn": k.includes("world")?"worldmonitor":null;
+    if(id && APPS[id].kind==="outside"){ show(id); toast(`Opens ${APPS[id].addr} in your real browser, in a new tab (mock).`); addMsg(`<div class="who">SpaceBot</div>${APPS[id].title} is an outside app, so I opened it in a new tab of your browser. What I read from it is in the side pane.`); }
+    else if(id){ show(id); addMsg(`<div class="who">SpaceBot</div>Showing ${APPS[id].title} in the side pane.`); }
+    else addMsg(`<div class="who">SpaceBot</div>I couldn't find that. Try /apps.`);
+    return; }
+  if(/iss|space station/.test(low) && /when|next|pass/.test(low)){ addMsg(built?`<div class="who">SpaceBot</div>From the ISS tracker (I read its page just now): next pass Oct 29, rises 7:41 pm in the northwest, visible about 5 minutes.<div class="changed">Read: read_app open-notify-tracker</div><div><button class="chip" data-browser="iss">Open in browser ↗</button></div>`:`<div class="who">SpaceBot</div>The ISS tracker isn't built yet. Say yes to the plan card first.`); return; }
+  if(low==="/yes"){ startBuild(); return; }
+  if(/^\/(settings|keys|github|look)\b/.test(low)){ show("settings"); addMsg(`<div class="who">SpaceBot</div>Settings are open in the side pane. Keys go into the vault there, never through chat.`); return; }
+  if(low==="/dashboard"){ toast("Opens the full dashboard in your browser (mock)."); return; }
+  if(low.startsWith("/unlock")||low.startsWith("/vault")){ addMsg(`<div class="who">SpaceBot</div><div class="card"><h5>Vault</h5>PIN: <input type="password" style="border:1px solid var(--line);border-radius:4px;padding:3px 6px;background:var(--bg);color:var(--text)"> <button class="btn primary" data-toast="Vault open (mock).">Unlock</button><div class="fine">The PIN never goes into the chat history.</div></div>`); return; }
+  addMsg(`<div class="who">SpaceBot</div>(Mockup: the bot's answer would stream here.)`);
+}
+
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-close],[data-tab],[data-show],[data-browser],[data-cmd],[data-toast],[data-look],[data-mode],#yesBtn,#noBtn,#whyBtn,#dashBtn,#dashBtn2,#vaultBtn,#bridgeBtn,#sendBtn,#themeBtn");
+  if(!t) return;
+  if(t.dataset.close){ e.stopPropagation(); tabs=tabs.filter(x=>x!==t.dataset.close); if(active===t.dataset.close) active=tabs[tabs.length-1]; renderPane(); return; }
+  if(t.dataset.tab){ active=t.dataset.tab; renderPane(); return; }
+  if(t.dataset.show){ show(t.dataset.show); return; }
+  if(t.dataset.browser){ toast(`Opens ${APPS[t.dataset.browser].addr} in your real browser, in a new tab (mock).`); return; }
+  if(t.dataset.cmd){ $("#input").value=t.dataset.cmd+" "; $("#input").focus(); palette(""); return; }
+  if(t.dataset.toast){ toast(t.dataset.toast); return; }
+  if(t.dataset.look){ look=t.dataset.look; applyLook(); return; }
+  if(t.dataset.mode){ document.querySelectorAll(".seg button").forEach(b=>b.classList.toggle("on",b===t));
+    const term=t.dataset.mode==="term"; $("#win").style.display=term?"none":""; $("#term").style.display=term?"block":"none"; return; }
+  switch(t.id){
+    case "yesBtn": startBuild(); break;
+    case "noBtn": toast("Plan set aside. /plan shows it again."); break;
+    case "whyBtn": toast("\"Runs as you\": this app runs with your Windows account, like a program you installed."); break;
+    case "dashBtn": case "dashBtn2": toast("Opens the full dashboard (tiles, every page) in your browser (mock)."); break;
+    case "sendBtn": send(); break;
+    case "themeBtn": mode = mode==="night"?"day":"night"; applyLook(); break;
+    case "vaultBtn": { const p=$("#vaultPill"); const open=p.textContent==="open"; p.textContent=open?"locked":"open"; p.className="pill "+(open?"dim":"ok"); toast(open?"Vault locked. Chat keeps working without vault content.":"Vault open (mock: the PIN card would show first)."); break; }
+    case "bridgeBtn": { const p=$("#bridgePill"); const closed=p.textContent==="closed"; p.textContent=closed?"OPEN":"closed"; p.className="pill "+(closed?"open":"ok"); toast(closed?"The Bridge is OPEN: apps you allowed can reach their hosts. Close it any time.":"The Bridge is closed."); break; }
+  }
+});
+$("#input").addEventListener("input",e=>{ sel=0; palette(e.target.value); });
+$("#input").addEventListener("keydown",e=>{
+  const rows=[...document.querySelectorAll("#palette .row[data-cmd]")];
+  if($("#palette").classList.contains("show")&&rows.length){
+    if(e.key==="ArrowDown"){ sel=(sel+1)%rows.length; palette(e.target.value); e.preventDefault(); return; }
+    if(e.key==="ArrowUp"){ sel=(sel-1+rows.length)%rows.length; palette(e.target.value); e.preventDefault(); return; }
+    if(e.key==="Tab"){ e.target.value=rows[sel].dataset.cmd+" "; palette(""); e.preventDefault(); return; }
+  }
+  if(e.key==="Enter") send();
+  if(e.key==="Escape") palette("");
+});
+
+// The same moment in a terminal.
+$("#termPre").innerHTML =
+`<span class="t-dim">PS C:\\&gt;</span> puffpai setup
+  <span class="t-dim">...</span>
+  <span class="t-ok">✓</span> Setup is done. SpaceBot is running, and you chat with it right here.
+
+  Your dashboard is ready too:  <span class="t-b">http://puffpai.localhost:8420</span>  <span class="t-dim">(in your browser)</span>
+  OR create the PuffPAI desktop app and open it  <span class="t-dim">(the dashboard is made too)</span>
+
+  <span class="t-b">[d]</span> open the dashboard   <span class="t-b">[a]</span> create the desktop app and open it   <span class="t-b">[Enter]</span> chat here
+<span class="t-acc">&gt;</span> <span class="t-dim">(Enter)</span>
+  <span class="t-dim">Later: /dashboard (the browser page), puffpai app (the window). Start BuildBot opens this chat.</span>
+
+<span class="t-b"> SpaceBot</span> <span class="t-dim">·</span> brain qwen3:8b <span class="t-dim">·</span> vault <span class="t-ok">open</span> <span class="t-dim">·</span> Bridge <span class="t-ok">closed</span> <span class="t-dim">·</span> <span class="t-warn">1 build waiting on you</span>
+<span class="t-dim"> Type to chat. / for commands. The PuffPAI window is open: "show" goes to its side pane.</span>
+
+<span class="t-acc">&gt;</span> show me freshtable
+  Showing FreshTable in the window's side pane.  <span class="t-dim">(no window open: it opens in your browser)</span>
+
+<span class="t-acc">&gt;</span> /api
+  <span class="t-dim">1 command matches "api":</span>
+  <span class="t-b">/keys</span>           API keys and Toolsmith's cloud model     <span class="t-dim">Core</span>
+<span class="t-acc">&gt;</span> /keys
+  NEWS_API_KEY (WorldMonitor asks for it)
+  Paste it (hidden, goes into the vault): ********
+  Saved in the vault. WorldMonitor gets it when it starts.
+
+<span class="t-acc">&gt;</span> /pass
+  <span class="t-dim">3 commands match "pass":</span>
+  <span class="t-b">/vault</span>          Vault status, PIN, recovery code        <span class="t-dim">Core</span>
+  <span class="t-b">/unlock /lock</span>   Open or lock the vault                  <span class="t-dim">Core</span>
+  <span class="t-b">/help pass</span>      Search commands and the developer docs  <span class="t-dim">Core</span>
+  <span class="t-dim">Tab completes, Enter runs, Esc closes.</span>
+
+<span class="t-acc">&gt;</span> /plan
+  <span class="t-dim">┌</span> Plan for "track the ISS"                              <span class="t-dim">card 7f3a ┐</span>
+  <span class="t-dim">│</span> 1  Adopt  open-notify-tracker  (native Python app, runs as you)  <span class="t-dim">│</span>
+  <span class="t-dim">│</span>      reaches: api.open-notify.org, celestrak.org                 <span class="t-dim">│</span>
+  <span class="t-dim">│</span> 2  [ ] Also use AlarmFlow for the "tell me" part                 <span class="t-dim">│</span>
+  <span class="t-dim">│</span> Drawbridge: checked 212 files, 0 held. No keys needed.           <span class="t-dim">│</span>
+  <span class="t-dim">│</span> Nothing leaves your computer without your consent.               <span class="t-dim">│</span>
+  <span class="t-dim">└──────────────────────────────────────────────────────────────────┘</span>
+  Build this plan?  <span class="t-b">[y]</span> yes  <span class="t-b">[n]</span> no  <span class="t-b">[e]</span> edit ticks  <span class="t-b">[?]</span> what does this mean
+<span class="t-acc">&gt;</span> y
+  Yes recorded (card 7f3a). Building in the side pane. /watch to follow here.
+
+<span class="t-acc">&gt;</span> /watch
+  <span class="t-ok">✓</span> fetched open-notify-tracker (1.8 MB) through the Bridge
+  <span class="t-ok">✓</span> Drawbridge check: pass
+  <span class="t-ok">✓</span> made its own Python folder, 14 packages installed
+  <span class="t-acc">⠋</span> starting, listening on 127.0.0.1:51734 ...
+
+<span class="t-dim">PS C:\\&gt;</span> puffpai help vault           <span class="t-dim"># the same search, outside the chat</span>
+<span class="t-dim">PS C:\\&gt;</span> puffpai commands --json       <span class="t-dim"># every command, for scripts and other AIs</span>
+`;
+renderPane();
+</script>
+</body>
+</html>

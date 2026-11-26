@@ -1,0 +1,130 @@
+{
+  "schema": "puffpai-package/1",
+  "id": "wizard",
+  "kind": "wizard",
+  "name": "BuildBot setup",
+  "version": "0.4.0",
+  "description": "The first-run steps, goal first: what the bot is for, its name and look, its brain, the vault, then one plan screen (where things are kept, going online, Toolsmith's model, more) and the finish. The steps are data; the window and puffpai setup draw the same ones.",
+  "author": "Cypher Sisters",
+  "license": "Apache-2.0",
+  "consent": "The setup steps run on this computer. Nothing leaves your computer without your consent.",
+  "steps": [
+    { "id": "goal", "title": "Your bot", "writes": ["settings/wizard.json"],
+      "fields": [
+        { "id": "goal", "type": "text", "label": "What kind of bot do you want?",
+          "help": "Say it in your own words. Tap an example to start from it.",
+          "suggestions": ["A bot that helps me plan meals", "A bot that knows everything about space",
+                          "A bot that manages my 3D printer"],
+          "required": true }
+      ] },
+    { "id": "name", "title": "Its name", "writes": ["settings/bot.json"],
+      "fields": [
+        { "id": "name", "type": "text", "label": "What should your bot be called?",
+          "help": "Up to 40 characters. You can change it later.", "required": true }
+      ] },
+    { "id": "look", "title": "Its look", "writes": ["settings/bot.json"],
+      "fields": [
+        { "id": "theme", "type": "theme", "label": "Which look should your bot wear?",
+          "help": "You can change it later in Looks.", "required": true }
+      ] },
+    { "id": "brain", "title": "Its brain", "required": true, "writes": ["settings/hardware.json", "settings/model.json"],
+      "fields": [
+        { "id": "model", "type": "choice", "from": "/v1/model/menu", "label": "Which brain should your bot use?",
+          "help": "The best fit for this computer, picked for you.",
+          "collapsed": true, "required": true },
+        { "id": "other", "type": "text", "label": "Which model?",
+          "help": "An Ollama name, a GGUF file or link, or the address of a local OpenAI-compatible server.",
+          "examples": "qwen3:8b", "show_when": { "model": ["other"] }, "required": true }
+      ] },
+    { "id": "vault", "title": "Your vault", "required": true,
+      "writes": ["vault/"],
+      "fields": [
+        { "id": "where", "type": "choice", "label": "Where should the vault live?",
+          "help": "The vault holds your keys and private details, locked.",
+          "options": [
+            { "value": "here", "label": "On this computer", "note": "Recommended" },
+            { "value": "folder", "label": "A drive or folder I choose", "hidden": true },
+            { "value": "existing", "label": "A vault I already have", "hidden": true } ],
+          "required": true },
+        { "id": "folder", "type": "path", "label": "Which folder?",
+          "help": "The folder that holds the vault you already have.",
+          "show_when": { "where": ["folder", "existing"] },
+          "examples": { "windows": "E:\\PuffPAI Vault", "mac": "/Volumes/MyDrive/PuffPAI Vault",
+                        "linux": "/media/you/MyDrive/PuffPAI Vault" },
+          "required": true },
+        { "id": "pin", "type": "secret", "home": "vault:pin", "label": "Pick a PIN for your vault",
+          "help": "At least 8 characters. Nobody can reset it, so write the recovery code down.", "required": true },
+        { "id": "pin_again", "type": "secret", "home": "vault:pin", "label": "Type your PIN again",
+          "help": "So a typo can't lock you out.",
+          "show_when": { "where": ["here", "folder"] }, "required": true },
+        { "id": "recovery", "type": "show_once", "label": "Your recovery code",
+          "show_when": { "where": ["here", "folder"] } },
+        { "id": "recovery_confirm", "type": "secret_confirm", "label": "Type the recovery code back",
+          "show_when": { "where": ["here", "folder"] }, "required": true }
+      ] },
+    { "id": "review", "title": "Here's the plan",
+      "fields": [
+        { "id": "online", "type": "choice", "label": "Can your bot go online to look for apps and knowledge?",
+          "no_default": true, "required": true },
+        { "id": "change", "type": "review", "label": "Here's the plan",
+          "help": "Answer the first question. Change anything else you like, or say it looks good.", "required": true }
+      ] },
+    { "id": "places", "title": "Where your things are kept", "behind": "review", "writes": ["settings/data.json", "settings/folders.json"],
+      "fields": [
+        { "id": "data_folder", "type": "path", "label": "Your data folder",
+          "help": "The ONE folder for your bot's own things. Books and downloads go with it unless you pick another place next.",
+          "examples": { "windows": "%USERPROFILE%\\PuffPAI Data", "mac": "~/PuffPAI Data", "linux": "~/PuffPAI Data" },
+          "required": false },
+        { "id": "knowledge_folder", "type": "path", "label": "Where should books and downloads go?",
+          "help": "An offline library can run to 100 GB, so it may suit another drive.",
+          "examples": { "windows": "E:\\PuffPAI Books", "mac": "/Volumes/MyDrive/PuffPAI Books", "linux": "/media/you/MyDrive/PuffPAI Books" },
+          "required": false },
+        { "id": "linked", "type": "text", "label": "Folders you already have (optional)",
+          "help": "Folders are read where they are, never copied or changed. Put a ; between folders.",
+          "examples": { "windows": "%USERPROFILE%\\Documents\\Recipes", "mac": "~/Documents/Recipes",
+                        "linux": "~/Documents/Recipes" },
+          "required": false }
+      ] },
+    { "id": "bridge", "title": "Going online", "behind": "review", "writes": ["settings/bridge.json"],
+      "fields": [
+        { "id": "posture", "type": "choice", "label": "Can your bot go online to look for apps and knowledge?",
+          "help": "Nothing leaves your computer without your consent.", "no_default": true,
+          "options": [
+            { "value": "search", "label": "Yes, let it look" },
+            { "value": "closed", "label": "No, stay offline" } ],
+          "required": true }
+      ] },
+    { "id": "toolsmith", "title": "How Toolsmith thinks", "behind": "review", "writes": ["settings/toolsmith.json"],
+      "fields": [
+        { "id": "where", "type": "choice", "label": "Where should Toolsmith think?",
+          "help": "Toolsmith finds and adds apps for your bot. It uses the brain on this computer.",
+          "options": [
+            { "value": "local", "label": "This computer", "note": "Recommended" },
+            { "value": "cloud", "label": "A cloud model, for Toolsmith only" } ],
+          "required": true },
+        { "id": "provider", "type": "choice", "from": "/v1/providers?slot=zone3.toolsmith-model",
+          "label": "Which company?", "show_when": { "where": ["cloud"] }, "required": true },
+        { "id": "consent", "type": "confirm", "label": "Do you agree to send this?",
+          "show_when": { "where": ["cloud"] }, "required": true },
+        { "id": "key", "type": "secret", "home": "vault:toolsmith.<provider-id>", "label": "Paste your key",
+          "help": "It goes into your vault.",
+          "show_when": { "where": ["cloud"] }, "required": true },
+        { "id": "cost_cap", "type": "number", "label": "Spend limit for each build, in US dollars",
+          "help": "Toolsmith stops and asks before it goes over.", "show_when": { "where": ["cloud"] },
+          "required": false }
+      ] },
+    { "id": "more", "title": "Extras", "behind": "review",
+      "fields": [
+        { "id": "github", "type": "secret", "home": "vault:toolsmith.github",
+          "label": "Your GitHub key (optional)",
+          "help": "A key from github.com lets Toolsmith search GitHub more: 30 searches a minute instead of 10. It stays in your vault.",
+          "required": false },
+        { "id": "project", "type": "text", "label": "A GitHub project you already know (optional)",
+          "help": "Paste its address and Toolsmith tries it first.", "required": false }
+      ] },
+    { "id": "done", "title": "Finish",
+      "fields": [
+        { "id": "phone", "type": "confirm", "label": "Use it from your phone too?", "required": false }
+      ] }
+  ]
+}

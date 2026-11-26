@@ -1,0 +1,16 @@
+{
+  "schema": "puffpai-package/1",
+  "id": "__ID__",
+  "kind": "knowledge",
+  "name": "__NAME__",
+  "version": "1.0.0",
+  "description": "__NAME__: a knowledge pack. Reading material for your bot's library.",
+  "author": "you",
+  "license": "CC0-1.0",
+  "icon": "icon.svg",
+  "consent": "It adds public reading material to your library. It runs nothing and adds no tools.",
+  "files": [
+    { "path": "files/about-this-pack.md", "title": "About __NAME__", "license": "CC0-1.0", "credit": "Written by you." },
+    { "path": "files/first-page.txt", "title": "A first page", "license": "CC0-1.0", "credit": "Written by you." }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "puffpai-package/1",
+  "id": "local-voice",
+  "kind": "provider",
+  "name": "Voice",
+  "version": "1.0.0",
+  "description": "Talk to your bot and hear its answers. Speech to text (Vosk) and text to speech (Piper), on this computer, in US English.",
+  "author": "Cypher Sisters",
+  "license": "Apache-2.0",
+  "provides": [
+    { "slot": "zone2.speech-in", "contract": 1 },
+    { "slot": "zone2.speech-out", "contract": 1 }
+  ],
+  "reads": "raw",
+  "run": {
+    "default": {
+      "type": "command",
+      "python": true,
+      "setup": [
+        "{python} -m pip install --disable-pip-version-check --no-input --no-cache-dir --only-binary=:all: --require-hashes -r build-requirements.txt",
+        "{python} -m pip install --disable-pip-version-check --no-input --no-cache-dir --only-binary=:all: --no-binary=srt --no-build-isolation --require-hashes -r requirements.txt",
+        "{python} fetch_models.py {data}"
+      ],
+      "setup_programs": { "pip": ["srt"] },
+      "start": ["{python}", "server.py", "--port", "{port}", "--data", "{data}"]
+    }
+  },
+  "health": { "url": "http://127.0.0.1:{port}/health", "expect": 200, "every_s": 60 },
+  "needs": {
+    "packages": [],
+    "hosts": [],
+    "install_hosts": ["pypi.org", "files.pythonhosted.org", "alphacephei.com", "huggingface.co", "us.aws.cdn.hf.co"],
+    "keys": [],
+    "hardware": { "ram_gb": 1, "disk_gb": 1 }
+  },
+  "data": { "keep_on_remove": "delete" },
+  "consent": "Turning voice on downloads, once: the speech programs (about 65 to 85 MB, depending on the computer, from pypi.org and files.pythonhosted.org), the speech to text model (41 MB, from alphacephei.com) and the voice it speaks with (64 MB, from huggingface.co, which sends it from us.aws.cdn.hf.co). After this download voice works with the internet off. What you say is turned into text on this computer, and the sound is not saved. The text is sent to the chat like anything you type."
+}

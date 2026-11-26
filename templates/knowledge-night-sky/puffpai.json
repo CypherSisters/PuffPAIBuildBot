@@ -1,0 +1,22 @@
+{
+  "schema": "puffpai-package/1",
+  "id": "night-sky",
+  "kind": "knowledge",
+  "name": "Reading the night sky",
+  "version": "1.0.0",
+  "description": "A starter pack about the night sky: finding north, the phases of the Moon, planets and the seasonal constellations.",
+  "author": "Cypher Sisters",
+  "license": "CC-BY-4.0",
+  "icon": "icon.svg",
+  "consent": "It adds public reading material to your library. It runs nothing and adds no tools.",
+  "files": [
+    { "path": "files/finding-north.md", "title": "Finding north by the stars", "license": "CC-BY-4.0",
+      "credit": "Written for PuffPAI by Cypher Sisters." },
+    { "path": "files/moon-phases.md", "title": "The phases of the Moon", "license": "CC-BY-4.0",
+      "credit": "Written for PuffPAI by Cypher Sisters." },
+    { "path": "files/planets-or-stars.md", "title": "Telling planets from stars", "license": "CC-BY-4.0",
+      "credit": "Written for PuffPAI by Cypher Sisters." },
+    { "path": "files/seasonal-constellations.txt", "title": "Constellations through the seasons", "license": "CC-BY-4.0",
+      "credit": "Written for PuffPAI by Cypher Sisters." }
+  ]
+}
