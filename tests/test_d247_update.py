@@ -56,7 +56,7 @@ def test_the_marker_is_read_and_a_bad_one_is_not_used(tmp_path):
 
 def test_this_repo_names_its_build_and_no_commit():
     got = json.loads((REPO / "BUILD.json").read_text())
-    assert (got["name"], got["number"]) == ("test20", 20)
+    assert isinstance(got["name"], str) and got["name"] and isinstance(got["number"], int) and got["number"] >= 20
     assert "commit" not in got, "a file in the tree can't name the commit that holds it"
 
 
@@ -151,10 +151,12 @@ def test_where_names_the_build_and_the_last_one_that_ran_the_bot(tmp_path, monke
     monkeypatch.setenv("PUFFPAI_STATE", str(state))
     assert cli.main(["where"]) == 0
     out = capsys.readouterr().out
-    assert "  build:       test20 (build 20)" in out and "last run by: no record" in out
+    this = json.loads((REPO / "BUILD.json").read_text())     # whatever build this tree is: a stamp never breaks this
+    this = f"{this['name']} (build {this['number']})"
+    assert "  build:       " + this in out and "last run by: no record" in out
     buildmark.record(state)
     cli.main(["where"])
-    assert "last run by: test20 (build 20)" in capsys.readouterr().out
+    assert "last run by: " + this in capsys.readouterr().out
 
 
 # -- zip safety -------------------------------------------------------------------------------------------------------
