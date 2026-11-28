@@ -357,7 +357,7 @@ table.grid td { padding: 10px; border-bottom: 1px solid var(--line); vertical-al
 .steps li { display: flex; gap: 6px; align-items: center; }
 .steps .msr { font-size: 16px; }
 .chat-form { display: flex; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
-.chat-form input { flex: 1; border-radius: calc(99px * var(--round)); padding: 11px 18px; }
+.chat-form textarea { flex: 1; width: auto; resize: none; max-height: 160px; border-radius: calc(20px * var(--round)); padding: 11px 18px; }
 .chat-form { flex-wrap: wrap; }
 .chat-voice { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 button.mic.listening { border-color: var(--red); color: var(--red); }

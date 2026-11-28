@@ -78,3 +78,9 @@ def test_the_page_by_real_clicks(state, tmp_path, monkeypatch, drawbridge):
         b.js("document.getElementById('composer').requestSubmit()")
         assert b.wait("window.__sent.length === 1", timeout_s=15), b.js(WHERE)
         assert json.loads(b.js("window.__sent[0]")) == {"words": "gardening in pots"}
+
+        # the chat box takes more than one line: Shift+Enter is left to the box, and the line break stays
+        assert b.js("(() => { const i = document.getElementById('input'); const e = new KeyboardEvent('keydown', "
+                    "{key: 'Enter', shiftKey: true, cancelable: true, bubbles: true}); i.dispatchEvent(e); "
+                    "i.value = 'one\\ntwo'; return !e.defaultPrevented && i.value === 'one\\ntwo'; })()")
+        b.js("document.getElementById('input').value = ''")

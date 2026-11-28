@@ -5,7 +5,7 @@
   "use strict";
   const P = window.Puff, L = P.L, el = P.el, clear = P.clear;
   const log = el("div", { class: "chat-log", "aria-live": "polite" });
-  const input = el("input", { placeholder: "Ask your bot anything", "aria-label": "Message", autocomplete: "off" });
+  const input = el("textarea", { rows: "1", placeholder: "Ask your bot anything", "aria-label": "Message", autocomplete: "off" });
   const send = el("button", { class: "primary", type: "submit" }, [P.icon("send"), "Send"]);
   const form = el("form", { class: "chat-form", autocomplete: "off" }, [input, send]);
   const node = el("div", { class: "chat" }, [log, form]);
@@ -112,11 +112,18 @@
     if (voice) voice.answered({ text: turn.text, error: turn.error });
   }
 
+  /* Enter sends, Shift+Enter starts a new line, and the box grows with what is typed. */
+  function fit() { input.style.height = "auto"; input.style.height = input.scrollHeight + "px"; }
+  input.addEventListener("input", fit);
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); }
+  });
   form.addEventListener("submit", (ev) => {
     ev.preventDefault();
     const text = input.value.trim();
     if (!text) return;
     input.value = "";
+    fit();
     const intro = log.querySelector("p.muted");
     if (intro && log.childElementCount === 1) intro.remove();
     ask(text);

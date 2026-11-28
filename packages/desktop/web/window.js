@@ -2287,7 +2287,7 @@
     terminal.addEventListener("click", () => { if (L.onNetworkHost(location.hostname)) openPage("developer", "terminal"); else openTerminal(terminal); });
     if (L.onNetworkHost(location.hostname)) terminal.title = "A command line on your bot's computer, here in the side pane";
     document.querySelector("[data-switch=dashboard]").addEventListener("click", () => openDashboard(""));
-    $("composer").addEventListener("submit", (ev) => { ev.preventDefault(); submit(); });
+    $("composer").addEventListener("submit", (ev) => { ev.preventDefault(); submit(); fit(); });
     /* D190: voice (voice.js): the microphone before Send, Read answers aloud under the box. What it hears is sent by
      * this composer's own submit, like typed words. */
     if (window.PuffVoice) {
@@ -2298,8 +2298,11 @@
         send: () => $("composer").requestSubmit(), openSettings: () => showSettings("set-voice") });
     }
     const input = $("input");
-    input.addEventListener("input", () => { S.sel = 0; drawPalette(input.value); });
+    /* The box is a textarea: Enter sends, Shift+Enter starts a new line, and it grows with what is typed. */
+    function fit() { input.style.height = "auto"; input.style.height = input.scrollHeight + "px"; }
+    input.addEventListener("input", () => { S.sel = 0; drawPalette(input.value); fit(); });
     input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("composer").requestSubmit(); return; }
       const box = $("palette");
       const hits = !box.hidden ? hitsFor(input.value) : null;
       if (e.key === "Escape") { box.hidden = true; return; }

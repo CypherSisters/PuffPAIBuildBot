@@ -364,7 +364,10 @@
 "packages/desktop/web/addapi.js": "37a69b1f397a05881e0bdc54d94a24901dc42481b42d64c9913b187782c0d5c0",
 "packages/desktop/web/addresses.js": "586ea60b85f00d2869902bbaa354c0c06f2a9a2d704b70dfb0e563895a006388",
 "packages/desktop/web/connectrow.js": "ff8b9fe98911304d1857b9a26a02e773876e5613e3cd731ac51b5b6aaaf6bb18",
-"packages/desktop/web/desktop.css": "837c47ef222a60bc8bc3ecfc681bb321350681d255f777df09a9c97ef7b0294c",
+"packages/desktop/web/desktop.css": [
+"5d9772f76fec94419933e75598feee6ee80dba9554c97110aa289a48583b3eb5",
+"837c47ef222a60bc8bc3ecfc681bb321350681d255f777df09a9c97ef7b0294c"
+],
 "packages/desktop/web/desktop.js": "6a1293db0763cbeb007fa0c701dc46b0114fbd5c9eb95b9304ec4903c53bee94",
 "packages/desktop/web/devzones.js": "c02569434c933046dd41c604e14fdc12fd0dd13b8a49a8bd3ef04d2bd2ecd285",
 "packages/desktop/web/fonts/LICENSE-fonts.txt": "76f934ba6f26214235b0157d7d6b9f53cdeb8319ff6aad1102c660e73acbfe58",
@@ -393,7 +396,10 @@
 "packages/desktop/web/pages/agents.js": "a413eeb14ad2e82fd7ac067973d145a39ea09824c8ef52262e77595dd70234ba",
 "packages/desktop/web/pages/apps.js": "d5472b17753ad99f29ba702ed29545d8549cec439ed83f78a193ea25fcdd1aa4",
 "packages/desktop/web/pages/building.js": "b9e704709d7897b80cd7740960e0c2b2db909e54b358a83051a950cf2a544acb",
-"packages/desktop/web/pages/chat.js": "036e9eff0ecb29fb7190a114ef635a37944fe673e0448f97b6b62905aa846ae3",
+"packages/desktop/web/pages/chat.js": [
+"036e9eff0ecb29fb7190a114ef635a37944fe673e0448f97b6b62905aa846ae3",
+"e97e27075666b758bceeda4c3d8e19f2b3f9560f1d1c74d74db26dcde4caabb4"
+],
 "packages/desktop/web/pages/developer.js": "cc1c4810df5c6f0b5eaa2b2fb0c6a9b65c0085e83f8ffca4a6d61645d5445b94",
 "packages/desktop/web/pages/home.js": "ddb54f93055d13ce73d9f519ab611a3c432af0ec97c1bb5c0476fee353d3f843",
 "packages/desktop/web/pages/knowledge.js": "72ee61843d7d01513f91dd56ee84209c383d40efa02b0608ac76b5b7bf2ada02",
@@ -409,9 +415,18 @@
 "packages/desktop/web/theme.js": "7ffcee3c5117fdfc05f61d31828bdd00d400f6cee0329a2423c840853e7dc32a",
 "packages/desktop/web/tool_servers.js": "6b7c148a397743e3c3c4b9a217e288cce1577ef5b9c1fca96a411c7c33588520",
 "packages/desktop/web/voice.js": "97df83baeac8e6f5805b277bf82ff5f97c06c134e38d0ed9d14d0493e8344d67",
-"packages/desktop/web/window.css": "edfb096251f9805389786d44b55c582d51726d40dd5dc8bd9a85fbf9dd7090db",
-"packages/desktop/web/window.html": "86038779e3d84f70213b8ecd899ab9d8d7db4ef3eb0ef13c79d78501798a37a6",
-"packages/desktop/web/window.js": "59f401c92be8a786638218763916296898506ee26f56a9ad61d72e08edb57303",
+"packages/desktop/web/window.css": [
+"4ef43e994d805ccdd7fadee1202811f9eecc35f9d4abf837b9aefe0773020f00",
+"edfb096251f9805389786d44b55c582d51726d40dd5dc8bd9a85fbf9dd7090db"
+],
+"packages/desktop/web/window.html": [
+"725c32a2fbd7fd32417bebcfc5dce5c61cbc8457ded7a5f4149017b4714b94a1",
+"86038779e3d84f70213b8ecd899ab9d8d7db4ef3eb0ef13c79d78501798a37a6"
+],
+"packages/desktop/web/window.js": [
+"59f401c92be8a786638218763916296898506ee26f56a9ad61d72e08edb57303",
+"9540e05ccdc8e3723d588160c2f4ebdcecafe99e7f4b4bf1b29e2d546efcd53f"
+],
 "packages/example-blocklist/blocklist.py": "a6a782d5368659be69cf56a7d4e0a78f495f8c21f8c1117dd95f7876c27e6bae",
 "packages/example-blocklist/blocklist.txt": "45673993f9e9f4ea2903015a66dd59fc09787dad7218e2d471b628213ff4be80",
 "packages/example-blocklist/puffpai.json": "b022a0166da1d99a086c738a246bcd681d7fb8118b9acaa8d2218fc34824b3d5",
@@ -916,7 +931,10 @@
 "tests/test_i8b_desktop.py": "d56be14ceac1728a6a6cbb7831d72aa6f5327d388704dba5e0a4f5395ad36100",
 "tests/test_i8c_dev_shell.py": "10d0ceef28301b61e0ecddadf563ea1f70aedd65aa25da1715334dffea0f0bc6",
 "tests/test_integration_hello.py": "7dd8b9956ae792f2f06813b4beff653b1d35887c0d03618f17670fbcd326c95a",
-"tests/test_knowledge_page.py": "5cc574dd03141334b572edf21b767130b4eade236968eab0b9b41a586f88cbf5",
+"tests/test_knowledge_page.py": [
+"5cc574dd03141334b572edf21b767130b4eade236968eab0b9b41a586f88cbf5",
+"fecbed6569be54c9b525492e2183fac065280825e7edf4e2345361cd643e6cb9"
+],
 "tests/test_knowledge_retry.py": "dae66e44a699d30508305dc1c8fba02fa8a54daf4087617e9b6da15d1f101cf6",
 "tests/test_kstore_folder_check.py": "b57c0b27fe387f6b679efa8de62ea942e88b444fc0fb7015f261a07f816fe038",
 "tests/test_kstore_move.py": "8b5a017367e9249b21fc0f496aee7a4ec2fb64bf61810f1e942454d2552fa807",
