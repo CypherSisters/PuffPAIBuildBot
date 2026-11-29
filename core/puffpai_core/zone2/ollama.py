@@ -32,6 +32,7 @@ import urllib.request
 from typing import Any, Callable, Iterator, Optional
 
 from .errors import ERROR, LOADING, NOT_DOWNLOADED, READY, TIMED_OUT, BrainError
+from .voice import _NoRedirect
 
 KEEP_ALIVE = "30m"
 SERVER_DOWN = "the model server is not running"
@@ -119,7 +120,9 @@ def only_model() -> str:
 
 
 def _opener() -> urllib.request.OpenerDirector:
-    return urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    """No proxy and no redirect (X12): a redirect could send the call to another host. It comes back as its own 3xx
+    answer, read as something unreadable."""
+    return urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirect())
 
 
 def _plain_error(text: str) -> tuple[str, str]:
@@ -257,7 +260,8 @@ class OllamaRuntime:
                 said = json.loads(exc.read() or b"{}").get("error") or said
             except (OSError, ValueError, AttributeError, TypeError):
                 pass
-            code, reason = _plain_error(str(said))
+            code, reason = ((ERROR, "the model server sent something unreadable") if 300 <= int(exc.code or 0) < 400
+                            else _plain_error(str(said)))          # a redirect is never followed (``_opener``)
             self._note(model, code if code in (NOT_DOWNLOADED,) else ERROR, reason)
             # D182: a busy or overloaded server (5xx, 429) may answer later; a missing model or a refusal never will.
             busy = code == ERROR and (int(getattr(exc, "code", 0) or 0) >= 500 or getattr(exc, "code", 0) == 429)

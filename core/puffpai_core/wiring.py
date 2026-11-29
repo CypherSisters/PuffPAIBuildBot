@@ -286,10 +286,15 @@ class WizardModels:
         from .zone2 import models
         return models.state(name, self.dir)
 
-    def pull(self, name: str) -> None:
+    def pull(self, name: str) -> str | None:
+        """Start the download; the plain refusal instead when X12 refuses the address (nothing is asked)."""
         from .zone2 import models
-        rt = models.runtime(self.dir)
+        try:
+            rt = models.runtime(self.dir)
+        except ValueError as exc:
+            return str(exc)
         threading.Thread(target=rt.pull, args=(name,), name=f"model-pull-{name}", daemon=True).start()
+        return None
 
     def choose(self, name: str) -> None:
         from .zone2 import settings as model_settings

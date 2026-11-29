@@ -109,10 +109,10 @@ def local_problem(state: Path | str, model: str, show: Optional[Callable[[str], 
         other = str(jsonfile.read(Path(state) / "settings" / "model.json", {}).get("other") or "")
         if model not in listed and model != other:
             return NOT_LISTED.format(model=model)
-    if show is None:
-        from . import models
-        show = models.runtime(Path(state)).show
     try:
+        if show is None:
+            from . import models
+            show = models.runtime(Path(state)).show      # X12 refused the address: ValueError, nothing asked
         info = show(model)
     except (OSError, ValueError):
         return NOT_CHECKED.format(model=model)
@@ -336,7 +336,11 @@ def pull_now(state: Path | str, model: str, label: str = "") -> tuple[bool, str]
 
 def _pull_once(state: Path | str, model: str, name: str) -> tuple[bool, str]:
     from . import models
-    rt = models.runtime(Path(state))
+    try:
+        rt = models.runtime(Path(state))
+    except ValueError as exc:                          # X12 refused the address: nothing is asked
+        note_pull(state, model, state="failed", line=f"{name} was not downloaded: {exc}")
+        return False, str(exc)
     try:
         here = [str(m.get("name") or "") for m in rt.models()]
     except (OSError, ValueError):
@@ -369,7 +373,10 @@ def cancel_pull(state: Path | str, model: str, consent: Any = None) -> bool:
             consent.expire(rec["consent_id"], "You cancelled this download.")
         except Exception:  # noqa: BLE001 - the card closes on its own after 10 minutes anyway
             pass
-    stop = getattr(models.runtime(Path(state)), "cancel", None)
+    try:
+        stop = getattr(models.runtime(Path(state)), "cancel", None)
+    except ValueError:                                 # X12 refused the address: no download could have started
+        stop = None
     if callable(stop):
         stop(model)
     return True

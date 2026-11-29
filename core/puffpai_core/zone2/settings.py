@@ -24,6 +24,7 @@ from __future__ import annotations
 import ipaddress
 import json
 import os
+import re
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -110,11 +111,10 @@ OLLAMA_PORTS = (11434, 11435)
 
 
 def _ask_version(url: str, timeout_s: float = 1.5) -> bool:
-    """True when an Ollama answers ``GET <url>/api/version`` (on this computer, no proxy)."""
-    import urllib.request
-    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    """True when an Ollama answers ``GET <url>/api/version`` (the brain's one opener: no proxy, no redirect)."""
+    from .ollama import _opener
     try:
-        with opener.open(url + "/api/version", timeout=timeout_s) as resp:
+        with _opener().open(url + "/api/version", timeout=timeout_s) as resp:
             data = json.loads(resp.read(4096).decode("utf-8", errors="replace"))
     except (OSError, ValueError):
         return False
@@ -136,10 +136,9 @@ def ollama_candidates(env: dict | None = None) -> list[str]:
 
 def _has_model(url: str, model: str, timeout_s: float = 2.0) -> bool:
     """True when that Ollama's ``/api/tags`` lists *model* (``name`` or ``name:latest``)."""
-    import urllib.request
-    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    from .ollama import _opener
     try:
-        with opener.open(url + "/api/tags", timeout=timeout_s) as resp:
+        with _opener().open(url + "/api/tags", timeout=timeout_s) as resp:
             data = json.loads(resp.read(2_000_000).decode("utf-8", errors="replace"))
     except (OSError, ValueError):
         return False
@@ -164,10 +163,21 @@ def find_local_ollama(env: dict | None = None, ask=None, model: str = "", has=No
 
 def address_kind(address: str, lan_hosts: list[str] | None = None) -> str:
     """X12: ``local`` for this computer, ``lan`` for an exact home address the
-    owner added, else ``refused``."""
+    owner added, else ``refused``. One rule first: the part urllib dials (between ``//`` and the path) must be exactly
+    the parsed host, or that host, ``:`` and a number port (an IPv6 host in brackets), any case; and the host is only
+    letters, digits, ``.``, ``-`` (and ``:`` inside brackets). So a user name (``@``), a backslash, a space or tab, a
+    ``%`` zone id, an empty host, or a second colon (``127.0.0.1:x.evil.com:80``) is refused."""
+    import urllib.request
+    text = str(address or "")
     try:
-        host = (urlsplit(address).hostname or "").lower()
+        parts = urlsplit(text)                         # urlsplit drops tabs and newlines; urllib dials them
+        host = (parts.hostname or "").lower()
+        port = parts.port                              # ValueError: not a number (``127.0.0.1:x.evil.com:80``)
+        called = (urllib.request.Request(text).host or "").lower()
     except ValueError:
+        return "refused"
+    expected = (f"[{host}]" if ":" in host else host) + ("" if port is None else f":{port}")
+    if not re.fullmatch(r"[a-z0-9.:-]+", host) or called != expected:
         return "refused"
     if host in LOOPBACK:
         return "local"

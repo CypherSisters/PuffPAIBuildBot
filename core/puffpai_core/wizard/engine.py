@@ -1043,9 +1043,10 @@ class BrainStep(StepHooks):
         elif ollama.only_model():
             out = [ollama.NO_PULL_LINE.format(only=ollama.only_model(), model=name)]
         elif callable(getattr(self.e.services.models, "pull", None)):
-            self.e.services.models.pull(name)
+            said = self.e.services.models.pull(name)       # X12 refused the address: the plain refusal
             size = f" ({row['size_gb']:g} GB)" if row.get("size_gb") else ""
-            out = [f"Downloading {title}{size} in the background. You can go on while it downloads."]
+            out = [said] if isinstance(said, str) and said else \
+                [f"Downloading {title}{size} in the background. You can go on while it downloads."]
         else:
             out = [f"Starting the download of {title} from here is not built yet. For now, run: ollama pull {name}"]
         return {"status": "done", "lines": out}

@@ -26,6 +26,7 @@ from __future__ import annotations
 from flask import Blueprint, current_app, jsonify, request
 
 from ...zone2 import models, roles
+from ...zone2 import settings as model_settings
 from ...zone2.ollama import NO_PULL_LINE, ONLY_LINE, only_model
 from ..auth import OWNER_DEVICE
 from ..routing import current_core, route
@@ -39,7 +40,9 @@ BRIDGE_LINE = ("Ollama downloads models itself, from registry.ollama.ai, so a do
 def _installed(state) -> tuple[list[dict], str]:
     try:
         return list(models.runtime(state).models()), ""
-    except (OSError, ValueError):
+    except (OSError, ValueError) as exc:
+        if str(exc) == model_settings.NOT_LOCAL:      # X12 refused the address (zone2.models.runtime_for)
+            return [], model_settings.NOT_LOCAL
         return [], "The model server is not running, so the models on this computer can't be listed."
 
 

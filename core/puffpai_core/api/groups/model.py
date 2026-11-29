@@ -40,6 +40,8 @@ def model_put():
     if not isinstance(name, str) or not name.strip() or len(name) > 200:
         return jsonify(error="Say which model: {\"model\": \"<name>\"}."), 400
     name, s = name.strip(), model_settings.load(state)
+    if s.where() == "refused":                                          # X12 first: a refused address is never asked
+        return jsonify(error=f"{model_settings.NOT_LOCAL} Nothing was saved."), 503
     if not model_settings._ask_version(s.address):
         return jsonify(error=f"Nothing answers at {s.address}, so nothing was saved. Start Ollama, then try again."), 503
     if not model_settings._has_model(s.address, name):

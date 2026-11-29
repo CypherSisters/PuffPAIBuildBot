@@ -30,7 +30,10 @@ def runtime(state: Optional[Path] = None) -> OllamaRuntime:
 
 def runtime_for(s: model_settings.ModelSettings) -> OllamaRuntime:
     """The adapter for these very settings (D244): a caller that judged ``s.where()`` sends to ``s.address``, never to
-    an address read again from the file after its check."""
+    an address read again from the file after its check. An address X12 refuses gets no adapter: ``ValueError`` with
+    the plain refusal, and nothing is asked (callers read a ``ValueError`` as "can't ask the model server")."""
+    if s.where() == "refused":
+        raise ValueError(model_settings.NOT_LOCAL)
     rt = _runtimes.get(s.address)
     if rt is None:
         rt = _runtimes[s.address] = OllamaRuntime(s.address, timeout_s=s.timeout_s)
@@ -78,7 +81,11 @@ def menu(census_: dict[str, Any], installed_models: Optional[list[str]] = None,
 
 
 def state(name: str, state_dir: Optional[Path] = None) -> dict:
-    return runtime(state_dir).state(name)
+    try:
+        rt = runtime(state_dir)
+    except ValueError as exc:                          # X12 refused the address: nothing was asked
+        return {"model": name, "reason": str(exc), "state": "error"}
+    return rt.state(name)
 
 
 __all__ = ["census", "fit", "installed", "menu", "runtime", "runtime_for", "state"]

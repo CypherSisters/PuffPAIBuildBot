@@ -54,7 +54,7 @@ class Models(Protocol):
     def menu(self, census: dict) -> list: ...         # fit(census)["options"]
     # {"state": "not_downloaded|loading|ready|timed_out|error", "done_gb", "size_gb", "reason"} (03 1.4).
     def state(self, name: str) -> dict: ...
-    def pull(self, name: str) -> None: ...           # start the download in the background
+    def pull(self, name: str) -> str | None: ...     # start the download in the background; or why not, in words
 
 
 @runtime_checkable
