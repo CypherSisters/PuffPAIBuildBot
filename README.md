@@ -107,32 +107,35 @@ On Windows, use `install.ps1 -Bot second`. You're never asked for a port: each b
 
 ## How to update your BuildBot
 
-An update keeps your bot: the same folder, vault and PIN, apps, linked folders, Yes cards, program keys, settings and chats. It says each step before it does it, asks you once, backs up your bot's files first, and can be undone. Add `-DryRun` (`--dry-run` on Linux and Mac) to see every step without changing anything. It downloads nothing by itself, except the new branch from your clone's own `origin` (the git way) and Python parts when a new build needs different ones (it says so before it asks).
+- **Online:** double-click `Update BuildBot.cmd` in your BuildBot folder (Linux and Mac: `./update.sh` in it).
+- **Offline:** drop the new build's zip itself (not unpacked) on `Update BuildBot.cmd` in your BuildBot folder (Linux and Mac: `./update.sh --from <the zip>`).
+- **Undo:** double-click `Go back.cmd` in `update-backups` in your BuildBot folder (Linux and Mac: `./update-backups/go-back.sh`).
 
-**You got a zip.** Unpack it anywhere, but not inside your BuildBot folder. Then:
+An update keeps your bot: the same folder, vault and PIN, apps, linked folders, Yes cards, program keys, settings and chats. It says each step before it does it, asks you once, backs up your bot's files first, and can be undone. Add `-DryRun` (`--dry-run` on Linux and Mac) to see every step without changing anything.
 
-- Windows: in the new folder, double-click `Update BuildBot.cmd`. Drag your BuildBot folder (the one with `Start BuildBot.cmd` in it) into the window and press Enter. Or drop your BuildBot folder onto `Update BuildBot.cmd`.
-- Linux and Mac: in the new folder, type `./update.sh ~/BuildBotv2` (your BuildBot folder).
+**Online.** With nothing named, the updater in your BuildBot folder says it is getting the latest BuildBot from `https://github.com/CypherSisters/PuffPAIBuildBot`, and downloads the zip GitHub makes of the `main` branch, `https://github.com/CypherSisters/PuffPAIBuildBot/archive/refs/heads/main.zip`, over HTTPS with the certificate checked, to `update-backups/latest-buildbot.zip` in your BuildBot folder. It follows GitHub's own redirect only to GitHub's hosts and stops past 4 GB. Nothing in the zip runs until it has passed the same checks as any zip and you said yes; the zip is removed once the update is checked (before BuildBot starts, if you asked for that), or when the run ends, and the next run of the updater first removes one a stopped run left (a practice run does so only when it gets the latest itself). You trust GitHub over HTTPS, the same as for a git clone. When the download does not work (no internet, GitHub can't be reached), it says so, changes nothing, and says how to update offline. When you already have the latest, it says so and changes nothing.
 
-To check the zip against the SHA-256 you were given, name the zip itself and the updater shows its SHA-256 before it asks. In the new folder: `powershell -NoProfile -ExecutionPolicy Bypass -File update.ps1 C:\PuffPAI\BuildBotv2 -From <the zip>` (Linux and Mac: `./update.sh ~/BuildBotv2 --from <the zip>`).
+**Offline.** On any computer, open `https://github.com/CypherSisters/PuffPAIBuildBot`, choose Code, then Download ZIP (or take a release zip), and carry the zip over, for example on a USB stick. Drop the zip itself, not unpacked, on `Update BuildBot.cmd` in your BuildBot folder. (An unpacked folder works only if it is the one with `Update BuildBot.cmd` in it: Windows' Extract All puts that one inside a second folder of the same name.) Or in PowerShell, in your BuildBot folder: `powershell -NoProfile -ExecutionPolicy Bypass -File update.ps1 -From <the zip>` (Linux and Mac: `./update.sh --from <the zip>`). The updater shows the zip's SHA-256 before it asks, to check against one you were given.
 
-**You have a git clone.** The first time (test 16 has no updater yet), in your clone's folder:
+**From a new build's own folder** (unpacked anywhere but inside your BuildBot folder), as before: double-click its `Update BuildBot.cmd` and drag your BuildBot folder (the one with `Start BuildBot.cmd` in it) into the window, or drop your BuildBot folder on it. Linux and Mac: in the new folder, `./update.sh ~/BuildBotv2` (your BuildBot folder).
+
+**You have a git clone.** The online and offline ways work in a clone too, and never write inside `.git`. To update from your clone's own `origin` instead, in your clone's folder: `./update.sh --branch main`, or on Windows `powershell -NoProfile -ExecutionPolicy Bypass -File update.ps1 -Branch main`. The first time on test 16 (it has no updater yet):
 
 Linux and Mac:
 
 ```bash
-git fetch origin test17
-bash <(git show FETCH_HEAD:update.sh) --branch test17
+git fetch origin main
+bash <(git show FETCH_HEAD:update.sh) --branch main
 ```
 
 Windows, in PowerShell:
 
 ```powershell
-git fetch origin test17
-git show FETCH_HEAD:update.ps1 > $env:TEMP\update-buildbot.ps1; powershell -NoProfile -ExecutionPolicy Bypass -File $env:TEMP\update-buildbot.ps1 -Branch test17
+git fetch origin main
+git show FETCH_HEAD:update.ps1 > $env:TEMP\update-buildbot.ps1; powershell -NoProfile -ExecutionPolicy Bypass -File $env:TEMP\update-buildbot.ps1 -Branch main
 ```
 
-`git fetch` gets the new commit (it sets `origin/<branch>`, as any fetch does). After that the updater only reads that commit from git and swaps the files itself, the same way as a zip. It never writes inside `.git` and never runs `git checkout`: your commits, branches, HEAD and index stay as they were. So git still shows the old branch, and lists BuildBot's files as changed, until you type the lines the updater prints at the end. They change no file, only what git shows, and they never leave a commit of yours without a branch: a branch that holds commits of yours is never moved (then they use a new branch name), and when git is on no branch the first line keeps that commit on a new branch. When git names no commit at all, it prints no lines and says git was left exactly as it was. Your bot works whether you type them or not. From then on, in your clone: `./update.sh --branch <name>`, or on Windows `powershell -NoProfile -ExecutionPolicy Bypass -File update.ps1 -Branch <name>`.
+`git fetch` gets the new commit (it sets `origin/<branch>`, as any fetch does). After that the updater only reads that commit from git and swaps the files itself, the same way as a zip. It never writes inside `.git` and never runs `git checkout`: your commits, branches, HEAD and index stay as they were. So git still shows the old branch, and lists BuildBot's files as changed, until you type the lines the updater prints at the end. They change no file, only what git shows, and they never leave a commit of yours without a branch: a branch that holds commits of yours is never moved (then they use a new branch name), and when git is on no branch the first line keeps that commit on a new branch. When git names no commit at all, it prints no lines and says git was left exactly as it was. Your bot works whether you type them or not.
 
 **Your own files.** One rule for both ways, zip and git, updating and going back: a file or folder of yours at a path the build being put in place does not have stays where it is. That includes files you made after an update, files in a folder the new build drops, files of yours in `scripts/build-files`, and a repo of your own. A file of yours at a path where that build has a file of its own stops the updater before it changes anything, and it names the file; so does a BuildBot file you changed, and a compiled Python file (`.pyc`) outside `__pycache__`. Which files are BuildBot's is told by the list of files each build ships, never by git: in a clone, a BuildBot file you changed stops it even when you committed the change, and a file you committed that no build has stays where it is. Folders the old build has and the new one does not move with the old code into the backup and come back if you go back; the plan names them.
 
@@ -140,7 +143,7 @@ git show FETCH_HEAD:update.ps1 > $env:TEMP\update-buildbot.ps1; powershell -NoPr
 
 **If an update stops in the middle** (a crash, a power cut, a closed window), run the updater again, any copy of it, or `Go back.cmd`. Before anything else it puts the folder back to the build you had, with your bot's files, and says so. Then run it again to update. Only one updater works on a folder at a time. It changes nothing while another program runs from your BuildBot folder (it names it); BuildBot's own chat and window programs are closed after BuildBot stops, and the plan names them. Before it moves anything, both ways, it checks that every folder it will move can be moved: when a window or a program has one open (a command window whose folder is inside it counts), it names that folder and changes nothing. A run that is refused, and an answer of no, leave every file and folder as they were. It says an update is done, or back as it was, only after checking every file. A missing or damaged list in the backup is made again from the old code there and checked against the list of that build the newer build ships; if the old code in the backup is damaged or does not match it, it says so, changes nothing, and offers to set that update aside, so a new update can run. If your folder's name has a `%` in it, use the PowerShell line the updater prints instead of `Go back.cmd`.
 
-The backup: the old code is in `update-backups/<date>/code` in the BuildBot folder, and your bot's files are in `update-backups/<date>` in your bot's own folder. Books, downloads, models, linked folders and apps that did not come with BuildBot are not copied: an update does not change them. The updater never goes to an older build, and BuildBot won't start a bot that a newer build last ran. Linux and Mac: built, not yet run on a real Linux or Mac (D247).
+The backup: the old code is in `update-backups/<date>/code` in the BuildBot folder, and your bot's files are in `update-backups/<date>` in your bot's own folder. Books, downloads, models, linked folders and apps that did not come with BuildBot are not copied: an update does not change them. The updater never goes to an older build, and BuildBot won't start a bot that a newer build last ran. Each build pushed to GitHub has the next number in `BUILD.json`, so the latest is always newer than what you have. Besides the latest build, the updater downloads only Python parts when a new build needs different ones (it says so before it asks). Linux and Mac: built, not yet run on a real Linux or Mac (D247, D254).
 
 ## Moving a bot
 

@@ -57,6 +57,7 @@ def test_the_marker_is_read_and_a_bad_one_is_not_used(tmp_path):
 def test_this_repo_names_its_build_and_no_commit():
     got = json.loads((REPO / "BUILD.json").read_text())
     assert isinstance(got["name"], str) and got["name"] and isinstance(got["number"], int) and got["number"] >= 20
+    assert (REPO / "scripts" / "build-files" / f"{got['name']}.json").is_file()
     assert "commit" not in got, "a file in the tree can't name the commit that holds it"
 
 
@@ -64,7 +65,7 @@ def test_the_updater_never_goes_to_an_older_or_the_same_or_an_unmarked_build():
     t16, t17 = dict(ub.UNMARKED), {"name": "test17", "number": 17, "top": None}
     assert ub.compare(t16, t17) is None
     assert "older" in ub.compare(t17, t16 | {"name": "test15", "number": 15})
-    assert "already has" in ub.compare(t17, dict(t17))
+    assert "You already have the latest BuildBot, test17 (build 17)" in ub.compare(t17, dict(t17))
     assert "does not say which build" in ub.compare(t16, dict(ub.UNMARKED))
 
 
@@ -393,6 +394,150 @@ def test_a_zip_works_the_same_and_shows_its_sha256(box, capsys):
     assert box.run(source=z) == 0
     assert ub.sha256_of(z) in capsys.readouterr().out
     assert (box.old / "core" / "puffpai_core" / "newmod.py").exists()
+
+
+# -- D254: nothing named gets the latest from GitHub (never in tests: the download is stood in for) -----------------
+def _github_zip(new: Path, z: Path) -> Path:
+    """A zip shaped as GitHub's of a branch: one wrapping folder, as git archive --prefix=PuffPAIBuildBot-main/ makes."""
+    with zipfile.ZipFile(z, "w") as zf:
+        for p in sorted(new.rglob("*")):
+            if p.is_file():
+                zf.write(p, "PuffPAIBuildBot-main/" + str(p.relative_to(new)).replace("\\", "/"))
+    return z
+
+
+def test_nothing_named_gets_the_latest_then_goes_the_zip_way(box, monkeypatch, capsys):
+    z = _github_zip(box.new, box.tmp / "main.zip")
+    got = []
+    monkeypatch.setattr(ub, "fetch_latest", lambda dest: (got.append(Path(dest)), shutil.copy(z, dest)))
+    assert ub.main(["--target", str(box.old)]) == 0
+    out = capsys.readouterr().out
+    assert ("Getting the latest BuildBot from https://github.com/CypherSisters/PuffPAIBuildBot over HTTPS (the "
+            "download: https://github.com/CypherSisters/PuffPAIBuildBot/archive/refs/heads/main.zip).") in out
+    assert got[0].parent == box.old / "update-backups", "written only under update-backups"
+    assert ub.sha256_of(z) in out and "Compare it with the one you were given" not in out
+    assert (box.old / "core" / "puffpai_core" / "newmod.py").exists() and ub.tree_marker(box.old)["name"] == "test17"
+    assert ub.records(box.old)[0].data["mode"] == "zip" and box.calls == [["where"], ["update"]]
+    assert not list((box.old / "update-backups").glob("latest-buildbot.zip*")), "the download goes when the run ends"
+
+
+def test_a_failed_download_changes_nothing_and_says_the_offline_way(box, monkeypatch, capsys):
+    import urllib.error
+
+    def no_network(dest):
+        Path(dest).write_bytes(b"PK half")                       # a part was written before it broke
+        raise urllib.error.URLError("getaddrinfo failed")
+    monkeypatch.setattr(ub, "fetch_latest", no_network)
+    before, before_bot = tree_hash(box.old), tree_hash(box.bot)
+    assert ub.main(["--target", str(box.old)]) == 1
+    out = capsys.readouterr().out
+    assert "The download did not work (getaddrinfo failed), so nothing was changed." in out
+    assert "To update without the internet:" in out and "Download ZIP" in out
+    assert tree_hash(box.old) == before and tree_hash(box.bot) == before_bot and box.calls == []
+
+
+def test_a_certificate_that_cant_be_checked_is_said_in_plain_words(box, monkeypatch, capsys):
+    import ssl
+    import urllib.error
+
+    def bad_cert(dest):
+        raise urllib.error.URLError(ssl.SSLCertVerificationError(1, "[SSL: CERTIFICATE_VERIFY_FAILED] certificate "
+                                                                     "verify failed: unable to get local issuer"))
+    monkeypatch.setattr(ub, "fetch_latest", bad_cert)
+    assert ub.main(["--target", str(box.old)]) == 1
+    out = capsys.readouterr().out
+    assert ("The download did not work (this computer could not check GitHub's certificate, so the connection was not "
+            "trusted), so nothing was changed.") in out and "SSL" not in out and "((" not in out
+
+
+def test_a_download_a_stopped_run_left_goes_on_any_next_run_and_before_start(box, monkeypatch, capsys):
+    left = [box.old / "update-backups" / ub.DOWNLOADED, box.old / "update-backups" / (ub.DOWNLOADED + ".part")]
+    for way in (["--source", str(box.new)], ["--back"]):
+        for f in left:
+            f.parent.mkdir(exist_ok=True)
+            f.write_bytes(b"PK left by a killed run")
+        box.answers = ["yes"]
+        assert ub.main(["--target", str(box.old), *way]) == 0
+        assert not any(f.exists() for f in left), way
+    z = _github_zip(box.new, box.tmp / "main.zip")
+    monkeypatch.setattr(ub, "fetch_latest", lambda dest: shutil.copy(z, dest))
+    seen = []
+
+    def puffpai(target, bot, args, capture):
+        if args == ["app"]:
+            seen.append(left[0].exists())
+            return 0, ""
+        return box.puffpai(target, bot, args, capture)
+    monkeypatch.setattr(ub, "run_puffpai", puffpai)
+    box.answers = ["yes"]
+    assert ub.main(["--target", str(box.old), "--start"]) == 0
+    assert seen == [False], "the zip is gone once the update is checked, before BuildBot starts"
+
+
+def test_the_latest_being_what_she_has_says_so_and_changes_nothing(box, monkeypatch, capsys):
+    (box.old / "BUILD.json").write_text(json.dumps({"name": "test17", "number": 17}))
+    monkeypatch.setattr(ub, "fetch_latest", lambda dest: shutil.copy(_github_zip(box.new, box.tmp / "m.zip"), dest))
+    before = tree_hash(box.old)
+    assert ub.main(["--target", str(box.old)]) == 1
+    assert "You already have the latest BuildBot, test17 (build 17). Nothing was changed." in capsys.readouterr().out
+    assert tree_hash(box.old) == before and box.calls == []
+
+
+def test_the_download_is_https_checked_github_only_and_limited(tmp_path, monkeypatch):
+    import ssl
+    import urllib.error
+    import urllib.request
+    req = urllib.request.Request(ub.LATEST)
+    follow = ub.GitHubOnly()
+    ok = "https://codeload.github.com/CypherSisters/PuffPAIBuildBot/zip/refs/heads/main"
+    assert follow.redirect_request(req, None, 302, "Found", {}, ok).full_url == ok
+    for bad in ("https://example.com/main.zip", "http://codeload.github.com/x", "https://github.com.example.com/x"):
+        with pytest.raises(urllib.error.URLError):
+            follow.redirect_request(req, None, 302, "Found", {}, bad)
+    seen = {}
+
+    class Resp:
+        blocks = [b"x" * 600, b"x" * 600, b""]
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def read(self, n):
+            return self.blocks.pop(0)
+
+    class Opener:
+        def open(self, url, timeout):
+            seen["url"] = url
+            return Resp()
+
+    def build_opener(*handlers):
+        seen["handlers"] = handlers
+        return Opener()
+    monkeypatch.setattr(urllib.request, "build_opener", build_opener)
+    monkeypatch.setattr(ub, "MAX_ZIP_BYTES", 1000)
+    with pytest.raises(ValueError, match="bigger than"):
+        ub.fetch_latest(tmp_path / "d.zip")
+    https = next(h for h in seen["handlers"] if isinstance(h, urllib.request.HTTPSHandler))
+    assert https._context.verify_mode == ssl.CERT_REQUIRED and https._context.check_hostname
+    assert ub.GitHubOnly in seen["handlers"] and seen["url"] == ub.LATEST
+
+
+@pytest.mark.skipif(shutil.which("git") is None, reason="needs git")
+def test_githubs_zip_of_this_repo_passes_the_zip_checks_and_holds_what_git_holds(tmp_path):
+    z = tmp_path / "main.zip"
+    subprocess.run(["git", "-C", str(REPO), "archive", "--format=zip", "--prefix=PuffPAIBuildBot-main/", "-o", str(z),
+                    "HEAD"], check=True)
+    root, problems, infos = ub.zip_plan(z)
+    assert (root, problems) == ("PuffPAIBuildBot-main/", [])
+    names = {i.filename for i in infos}
+    assert root + "core/puffpai_core/cli.py" in names and ub.marker_from(ub.zip_read(z, root + "BUILD.json"))
+    spec_cb = importlib.util.spec_from_file_location("cut_build", REPO / "scripts" / "cut_build.py")
+    cb = importlib.util.module_from_spec(spec_cb)
+    spec_cb.loader.exec_module(cb)
+    assert cb.from_zip(str(z)) == cb.from_git("HEAD"), "the same files and digests the build lists are written from"
 
 
 def test_no_yes_changes_nothing_and_the_question_has_no_default(box, capsys):
@@ -728,7 +873,7 @@ def test_a_crash_at_every_step_boundary_then_one_plain_rerun_leaves_one_build_or
         assert again.returncode in (0, 1), out[-2000:]
         assert ub.unfinished(old) is None, f"point {n}: {out[-1500:]}"
         assert (old / "core" / "mine.txt").read_text() == "hers\n", f"point {n}: hers stays where it is"
-        if "Nothing to do" in out:
+        if "You already have the latest BuildBot" in out:
             assert ub.records(old)[0].data["status"] == "done" and ub.tree_marker(old)["name"] == "test17"
             seen_new += 1
         else:
@@ -853,6 +998,17 @@ def run_lines(out: str) -> None:
 
 
 @needs_git
+def test_in_a_clone_the_latest_goes_the_zip_way_and_never_writes_inside_git(gbox, monkeypatch, capsys):
+    def fetch(dest):
+        _git(gbox.clone, "archive", "--format=zip", "--prefix=PuffPAIBuildBot-main/", "-o", str(dest), gbox.sha)
+    monkeypatch.setattr(ub, "fetch_latest", fetch)
+    before_git = git_bytes(gbox.clone)
+    assert ub.main(["--target", str(gbox.clone)]) == 0
+    assert "This BuildBot folder is now test17" in capsys.readouterr().out
+    assert git_bytes(gbox.clone) == before_git and ub.tree_marker(gbox.clone)["name"] == "test17"
+
+
+@needs_git
 def test_the_git_way_never_writes_inside_git_and_prints_the_lines_to_type(gbox, capsys):
     (gbox.clone / "core" / "puffpai_core" / "mine_local.py").write_text("her own, untracked\n")
     before, before_bot, before_git = snapshot(gbox.clone), snapshot(gbox.gbot), git_bytes(gbox.clone)
@@ -958,7 +1114,7 @@ def test_git_way_a_crash_at_every_step_boundary_then_one_plain_rerun(tmp_path):
         again = _drive(driver, args)
         assert ub.unfinished(clone) is None, f"point {n}: {again.stdout[-1500:]}"
         assert git_bytes(clone) == before_git, f"point {n}: .git never written"
-        if "Nothing to do" in again.stdout or "already" in again.stdout:
+        if "You already have the latest BuildBot" in again.stdout or "already" in again.stdout:
             assert ub.records(clone)[0].data["status"] == "done" and ub.tree_marker(clone)["name"] == "test17"
             new_side += 1
         else:
@@ -1106,7 +1262,7 @@ def test_a_half_written_in_use_journal_is_gone_after_the_next_run(box, capsys):
     assert box.run() == 0
     tmp = box.old / "update-backups" / (ub.PROBE + ".tmp")
     tmp.write_text('{"from": "half')                    # a stop while the journal was being written
-    assert box.run() == 1 and "Nothing to do" in capsys.readouterr().out
+    assert box.run() == 1 and "You already have the latest BuildBot" in capsys.readouterr().out
     assert not tmp.exists() and not (box.old / "update-backups" / ub.PROBE).exists()
 
 
@@ -1318,6 +1474,93 @@ def test_the_cmd_wrapper_passes_the_code_through_a_path_with_a_bang_and_a_non_as
     (folder / "update.ps1").write_text("param([string]$F = '')\nif ($F -ne 'x!y') { exit 3 }\nexit 7\n")
     got = subprocess.run(["cmd", "/d", "/c", "call", str(folder / "Update BuildBot.cmd"), "x!y"], capture_output=True)
     assert got.returncode == 7
+
+
+STAND_IN = "import json, sys\nprint('ARGS ' + json.dumps(sys.argv[1:]))\n"     # update_bot.py: says what it got
+
+
+def _shell_folders(tmp: Path, python) -> tuple[Path, Path, Path]:
+    """(her installed BuildBot folder, an unpacked new build, a zip), each with the real update scripts and a stand-in
+    update_bot.py; *python* puts a .venv Python in her folder."""
+    bb, unpacked = tmp / "Build Bot", tmp / "new build"
+    for folder in (bb, unpacked):
+        for name in ("Update BuildBot.cmd", "update.ps1", "update.sh"):
+            (folder / "scripts").mkdir(parents=True, exist_ok=True)
+            shutil.copy(REPO / name, folder / name)
+        (folder / "scripts" / "update_bot.py").write_text(STAND_IN, newline="\n")
+    python(bb / ".venv")
+    z = tmp / "PuffPAIBuildBot-main.zip"
+    z.write_bytes(b"PK")
+    return bb, unpacked, z
+
+
+def _got(out: str) -> list[str]:
+    line = next(ln for ln in out.splitlines() if ln.startswith("ARGS "))
+    return [Path(a).name if ("/" in a or "\\" in a) else a for a in json.loads(line[5:])]
+
+
+WAYS = [("bb", [], ["--target", "Build Bot"]),                                       # online: nothing named
+        ("bb", ["zip"], ["--target", "Build Bot", "--source", "PuffPAIBuildBot-main.zip"]),   # offline: a dropped zip
+        ("bb", ["unpacked"], ["--target", "Build Bot", "--source", "new build"]),     # a dropped unpacked build
+        ("unpacked", ["bb"], ["--target", "Build Bot", "--source", "new build"])]     # as before: from the new build
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="cmd.exe and Windows PowerShell")
+def test_the_cmd_takes_nothing_a_dropped_zip_or_build_as_the_source_and_its_own_folder_as_the_target(tmp_path):
+    def python(venv: Path) -> None:                 # a real venv Python: the launcher and its pyvenv.cfg
+        (venv / "Scripts").mkdir(parents=True)
+        shutil.copy(sys.executable, venv / "Scripts" / "python.exe")
+        shutil.copy(Path(sys.executable).parents[1] / "pyvenv.cfg", venv / "pyvenv.cfg")
+    bb, unpacked, z = _shell_folders(tmp_path, python)
+    where = {"bb": bb, "unpacked": unpacked, "zip": z}
+    for at, drop, want in WAYS:
+        got = subprocess.run(["cmd", "/d", "/c", "call", str(where[at] / "Update BuildBot.cmd"),
+                              *[str(where[d]) for d in drop]], capture_output=True, text=True,
+                             env={**os.environ, "PUFFPAI_NO_PAUSE": "1"}, stdin=subprocess.DEVNULL)
+        assert _got(got.stdout) == want, (at, drop, got.stdout)
+
+
+@pytest.mark.skipif(_bash() is None, reason="needs bash (on Windows, Git's own)")
+def test_update_sh_takes_nothing_a_zip_or_build_as_the_source_and_its_own_folder_as_the_target(tmp_path):
+    def python(venv: Path) -> None:                 # a stand-in Python: prints what update.sh gave the script
+        (venv / "bin").mkdir(parents=True)
+        stub = venv / "bin" / "python"
+        stub.write_text(f'#!/bin/sh\nshift 2\nexec "{Path(sys.executable).as_posix()}" -I "$@"\n', newline="\n")
+        stub.chmod(0o755)
+    bb, unpacked, z = _shell_folders(tmp_path, python)
+    where = {"bb": bb, "unpacked": unpacked, "zip": z}
+    for at, drop, want in WAYS:
+        got = subprocess.run([_bash(), (where[at] / "update.sh").as_posix(), *[where[d].as_posix() for d in drop]],
+                             capture_output=True, text=True, stdin=subprocess.DEVNULL)
+        assert _got(got.stdout) == want, (at, drop, got.stdout, got.stderr)
+    quoted = subprocess.run([_bash(), (bb / "update.sh").as_posix(), f'"{z.as_posix()}" '], capture_output=True,
+                            text=True, stdin=subprocess.DEVNULL)            # a dragged zip arrives quoted: as update.ps1
+    assert _got(quoted.stdout) == WAYS[1][2], (quoted.stdout, quoted.stderr)
+
+
+@pytest.mark.skipif(shutil.which("git") is None, reason="needs git")
+def test_cut_build_next_counts_on_and_names_the_build_2_0_n(tmp_path):
+    repo = tmp_path / "repo"
+    _tree(repo, {"a.txt": "a\n", "scripts/build-files/test20.json": _list("test20", {"a.txt": "a\n"}),
+                 "BUILD.json": json.dumps({"name": "test20", "number": 20, "top": ["BUILD.json", "a.txt", "scripts"]})})
+    shutil.copy(REPO / "scripts" / "cut_build.py", repo / "scripts" / "cut_build.py")
+    _git(repo, "init", "-q")
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-q", "-m", "test20")
+    for n in (21, 22):
+        got = subprocess.run([sys.executable, "-I", str(repo / "scripts" / "cut_build.py"), "--next"],
+                             capture_output=True, text=True)
+        assert got.returncode == 0, got.stdout
+        marker = ub.marker_from((repo / "BUILD.json").read_text())
+        assert (marker["name"], marker["number"]) == (f"2.0.{n}", n)
+        listed = repo / "scripts" / "build-files" / f"2.0.{n}.json"
+        assert ub.is_build_list(listed) and {"a.txt", "BUILD.json", "scripts/cut_build.py"} <= set(
+            json.loads(listed.read_text())["files"])
+    assert (repo / "scripts" / "build-files" / "test20.json").is_file(), "the lists of older builds stay"
+    (repo / "BUILD.json").write_text("not json")
+    got = subprocess.run([sys.executable, "-I", str(repo / "scripts" / "cut_build.py"), "--next"], capture_output=True,
+                         text=True)
+    assert got.returncode == 1 and "Not written" in got.stdout
 
 
 @pytest.mark.skipif(shutil.which("git") is None, reason="needs git")

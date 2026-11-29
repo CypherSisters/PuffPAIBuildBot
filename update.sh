@@ -2,21 +2,24 @@
 # PuffPAI BuildBot updater (Linux and Mac), D247. The same steps as update.ps1.
 # Brings the BuildBot you already have to a newer build, in place: same folder, same bot, same vault and PIN.
 #
-# The git way, in your git clone (test 16 has no updater, so it comes from the new branch first):
-#     git fetch origin test17
-#     bash <(git show FETCH_HEAD:update.sh) --branch test17
-# Later builds have this file already:  ./update.sh --branch test18
+# Online, in your BuildBot folder:  ./update.sh
+#     With nothing named, scripts/update_bot.py gets the latest build from GitHub (the zip of the main branch, LATEST
+#     there) into update-backups and goes the zip way.
+# Offline, in your BuildBot folder:  ./update.sh --from <the new build's .zip, or the folder you unpacked it in>
+# From a new build's own folder:  ./update.sh ~/BuildBotv2   (your BuildBot folder; asked when missing)
 #
-# The zip way: unpack the new build anywhere (not inside your BuildBot folder), then in that new folder:
-#     ./update.sh ~/BuildBotv2                    (your BuildBot folder; asked when missing)
-# From any copy of this file, --from names the new build's folder or .zip.
+# The git way, in your git clone:  ./update.sh --branch main
+# (test 16 has no updater, so the first time it comes from the branch:
+#     git fetch origin main
+#     bash <(git show FETCH_HEAD:update.sh) --branch main)
 #
 # Undo the last update, in the updated folder:  ./update.sh --back
 #
 # It asks one question before it changes anything. --dry-run shows every step and changes nothing.
 # The steps themselves are in scripts/update_bot.py, run with your BuildBot's own .venv Python. This file only finds
 # that Python and, for the git way, fetches the branch from your clone's own origin. Nothing else is downloaded,
-# unless the new build needs different Python parts (it says so before it asks).
+# except the latest build when nothing is named, and Python parts when the new build needs different ones (it says
+# so before it asks).
 # ASCII only in what it prints. bash 3.2 is enough: that is what a Mac has.
 
 set -euo pipefail
@@ -37,13 +40,16 @@ usage() {
     cat <<EOF
 BuildBot updater for Linux and Mac.
 
+    ./update.sh [--dry-run] [--start]                                 in your BuildBot folder: the latest from GitHub
     ./update.sh [FOLDER] [--from ZIP-OR-FOLDER] [--dry-run] [--start]   the zip way
     ./update.sh --branch NAME [--folder FOLDER] [--dry-run]           the git way (FOLDER: here)
     ./update.sh --back [--folder FOLDER]                              undo the last update
 
-  FOLDER     your BuildBot folder, the one with start-buildbot.sh in it (asked when missing)
-  --from     the new build: the folder you unpacked it in, or its .zip (default: this file's folder)
-  --branch   the git way: the branch on your clone's origin, for example test17
+  FOLDER     your BuildBot folder, the one with start-buildbot.sh in it (default: this file's folder when it is
+             one, else asked). A .zip or an unpacked build given here is taken as --from.
+  --from     the new build: the folder you unpacked it in, or its .zip (default: the latest from GitHub in your
+             own BuildBot folder, else this file's folder)
+  --branch   the git way: the branch on your clone's origin, for example main
   --bot NAME a bot that uses the folder but has no launcher there (repeat it)
   --back     put back the build and bot files from before the last update
   --dry-run  show every step and change nothing
@@ -67,11 +73,24 @@ while [ "$#" -gt 0 ]; do
     shift
 done
 
+tidy_folder() {     # A dragged folder arrives quoted, or with its spaces escaped.
+    FOLDER="${FOLDER#"${FOLDER%%[![:space:]]*}"}"; FOLDER="${FOLDER%"${FOLDER##*[![:space:]]}"}"
+    FOLDER="${FOLDER#\'}"; FOLDER="${FOLDER%\'}"; FOLDER="${FOLDER#\"}"; FOLDER="${FOLDER%\"}"; FOLDER="${FOLDER//\\ / }"
+    case "$FOLDER" in "~"/*) FOLDER="$HOME/${FOLDER#"~/"}" ;; esac
+}
+is_buildbot() { [ -x "$1/.venv/bin/python" ]; }
+tidy_folder
+# A .zip, or a folder that is not an installed BuildBot (an unpacked build), given as FOLDER is the new build.
+if [ -n "$FOLDER" ] && [ -z "$FROM" ] && [ -z "$BRANCH" ] && [ "$BACK" = "0" ]; then
+    if [ -f "$FOLDER" ] || { [ -d "$FOLDER" ] && ! is_buildbot "$FOLDER"; }; then FROM="$FOLDER"; FOLDER=""; fi
+fi
 if [ -z "$FOLDER" ]; then
     if [ -n "$BRANCH" ]; then
         FOLDER="$(pwd)"
     elif [ "$BACK" = "1" ]; then
         FOLDER="$HERE"
+    elif is_buildbot "$HERE"; then
+        FOLDER="$HERE"          # the updater in your own BuildBot folder updates that folder
     else
         say ""
         say "BuildBot update"
@@ -80,12 +99,9 @@ if [ -z "$FOLDER" ]; then
         say "terminal, or type its path, then press Enter."
         printf 'BuildBot folder: '
         read -r FOLDER || FOLDER=""
+        tidy_folder
     fi
 fi
-# A dragged folder arrives quoted, or with its spaces escaped.
-FOLDER="${FOLDER#"${FOLDER%%[![:space:]]*}"}"; FOLDER="${FOLDER%"${FOLDER##*[![:space:]]}"}"
-FOLDER="${FOLDER#\'}"; FOLDER="${FOLDER%\'}"; FOLDER="${FOLDER#\"}"; FOLDER="${FOLDER%\"}"; FOLDER="${FOLDER//\\ / }"
-case "$FOLDER" in "~"/*) FOLDER="$HOME/${FOLDER#"~/"}" ;; esac
 [ -n "$FOLDER" ] || fail "No folder was given, so nothing was changed."
 [ -d "$FOLDER" ] || fail "There is no folder at $FOLDER. Nothing was changed."
 FOLDER="$(cd "$FOLDER" && pwd)"
@@ -120,6 +136,8 @@ if [ -n "$BRANCH" ]; then
     ARGS+=(--git-branch "$BRANCH" --git-commit "$SHA")
 elif [ "$BACK" = "1" ]; then
     ARGS+=(--back)
+elif [ -z "$FROM" ] && [ "$FOLDER" -ef "$HERE" ]; then
+    :   # Nothing named, in your own BuildBot folder: update_bot.py gets the latest from GitHub, then goes the zip way.
 else
     FROM="${FROM:-$HERE}"
     case "$FROM" in "~"/*) FROM="$HOME/${FROM#"~/"}" ;; esac

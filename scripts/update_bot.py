@@ -6,6 +6,9 @@ with the .venv Python of the folder being updated, with -I, so nothing in that f
 standard library is used, and only two things from the old folder: its .venv Python and, when something holds a bot's
 lock, its own "puffpai shutdown".
 
+    update_bot.py --target <BuildBot folder>                                         the latest: GitHub's zip of main
+                                                                                     (LATEST) into update-backups, then
+                                                                                     the zip way with it
     update_bot.py --target <BuildBot folder> --source <new build folder or .zip>     the zip way
     update_bot.py --target <BuildBot folder> --git-branch <name> --git-commit <sha>  the git way (update.sh fetched it;
                                                                                      this file only reads git, never
@@ -37,6 +40,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import http.client
 import json
 import locale
 import os
@@ -44,10 +48,14 @@ import re
 import shlex
 import shutil
 import socket
+import ssl
 import stat
 import subprocess
 import sys
 import time
+import urllib.error
+import urllib.parse
+import urllib.request
 import zipfile
 from pathlib import Path
 
@@ -83,6 +91,10 @@ COMMIT = re.compile(r"^[0-9a-f]{40}$")
 DEVICE = re.compile(r"^(con|prn|aux|nul|conin\$|conout\$|com[0-9\u00b9\u00b2\u00b3]|lpt[0-9\u00b9\u00b2\u00b3])$")
 BAD_CHARS = re.compile(r'[\x00-\x1f<>"|?*]')
 MAX_ZIP_FILES, MAX_ZIP_BYTES = 50_000, 4 << 30
+#: The one place the latest build comes from: GitHub's zip of the main branch of the public repo.
+LATEST = "https://github.com/CypherSisters/PuffPAIBuildBot/archive/refs/heads/main.zip"
+GITHUB = ("github.com", "codeload.github.com", "objects.githubusercontent.com")   # where GitHub sends that download
+DOWNLOADED = "latest-buildbot.zip"                                               # in update-backups, for one run
 NOT_RUNNING = "is not running"                       # cli.NOT_RUNNING: "BuildBot is not running, so there is nothing to stop."
 #: A record in one of these states is finished; any other state is an update that did not finish.
 FINISHED = ("done", "restored", "rolled-back", "cancelled", "set-aside")
@@ -475,7 +487,7 @@ def compare(old: dict, new: dict) -> str | None:
         return (f"The new build, {words(new)}, is older than the one you have, {words(old)}. The updater never goes to "
                 "an older build. To undo your last update, use --back. Nothing was changed.")
     if new["number"] == old["number"]:
-        return f"This folder already has {words(new)}. Nothing to do."
+        return f"You already have the latest BuildBot, {words(new)}. Nothing was changed."
     return None
 
 
@@ -616,6 +628,60 @@ def zip_read(path: Path, member: str) -> str | None:
             return zf.read(info).decode("utf-8")
         except UnicodeDecodeError:
             return None
+
+
+class GitHubOnly(urllib.request.HTTPRedirectHandler):
+    """GitHub answers LATEST with a redirect to its own download host: followed only to GitHub, only over HTTPS."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        url = urllib.parse.urlsplit(newurl)
+        if url.scheme != "https" or url.hostname not in GITHUB:
+            raise urllib.error.URLError(f"the download was sent on to {url.hostname or newurl}, which is not GitHub")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def fetch_latest(dest: Path) -> None:
+    """LATEST into *dest*: HTTPS with the certificate checked, GitHub's hosts only, at most MAX_ZIP_BYTES."""
+    opener = urllib.request.build_opener(urllib.request.HTTPSHandler(context=ssl.create_default_context()), GitHubOnly)
+    got = 0
+    with opener.open(LATEST, timeout=60) as resp, open(lp(dest), "wb") as out:
+        for block in iter(lambda: resp.read(1 << 20), b""):
+            got += len(block)
+            if got > MAX_ZIP_BYTES:
+                raise ValueError(f"the download is bigger than {mb(MAX_ZIP_BYTES)}, far more than a BuildBot build")
+            out.write(block)
+
+
+def get_latest(target: Path) -> Path:
+    """No new build named, in the BuildBot folder itself: GitHub's zip of the latest build, into update-backups. Nothing
+    in it runs here; it then goes the zip way like any zip (every entry checked, the plan, one Yes)."""
+    dest = target / BACKUPS / DOWNLOADED
+    part = dest.with_name(DOWNLOADED + ".part")
+    page = LATEST.split("/archive/", 1)[0]
+    say(f"Getting the latest BuildBot from {page} over HTTPS (the download: {LATEST}).")
+    try:
+        fetch_latest(part)
+        os.replace(lp(part), lp(dest))
+    except (OSError, http.client.HTTPException, ValueError) as exc:
+        _drop(part)
+        reason = exc.reason if isinstance(exc, urllib.error.URLError) else exc
+        why = (f"GitHub answered {exc.code} {exc.reason}" if isinstance(exc, urllib.error.HTTPError) else
+               "this computer could not check GitHub's certificate, so the connection was not trusted"
+               if isinstance(reason, ssl.SSLCertVerificationError) or "certificate" in str(reason).lower() else
+               "the secure connection to GitHub did not work" if isinstance(reason, ssl.SSLError) else
+               str(reason) if isinstance(exc, urllib.error.URLError) else
+               getattr(exc, "strerror", None) or str(exc) or type(exc).__name__)
+        offline = ('drop that zip on "Update BuildBot.cmd" in this folder' if WINDOWS else
+                   "in this folder type ./update.sh --from <that zip>")
+        raise Stop(f"The download did not work ({why}), so nothing was changed. To update without the internet: on any "
+                   f"computer, open {page}, choose Code, then Download ZIP; bring the zip here and {offline}.") from None
+    return dest
+
+
+def drop_download(target: Path) -> None:
+    """The downloaded zip and its part never outlive their use: gone at the start of a run and once an update is checked."""
+    _drop(target / BACKUPS / DOWNLOADED)
+    _drop(target / BACKUPS / (DOWNLOADED + ".part"))
 
 
 def unpack(path: Path, root: str, infos: list[zipfile.ZipInfo], staging: Path) -> None:
@@ -1832,7 +1898,8 @@ def show_plan(p: Plan, args: argparse.Namespace) -> None:
         say(f"The new build:     {words(p.new)}, from {p.source}")
         if p.source_zip:
             say(f"  SHA-256 of that zip: {p.sha}")
-            say("  Compare it with the one you were given. If they differ, answer no.")
+            if not getattr(args, "latest", False):
+                say("  Compare it with the one you were given. If they differ, answer no.")
     say("Bots that use this folder: " + ", ".join(f"{b['name']} ({b['dir']})" for b in p.bots))
     say("")
     say("What happens, in this order:")
@@ -2004,6 +2071,7 @@ def update(args: argparse.Namespace, target: Path) -> int:
     rec.status("done")
     point("update", "done")
     drop_export(rec)
+    drop_download(p.target)
     say("")
     say("Step 6 of 7: launchers.")
     say("  Kept as they are." if p.launchers_same else
@@ -2583,8 +2651,9 @@ def run(args: argparse.Namespace) -> int:
     if not target.is_dir() or not looks_like_bot_folder(target):
         raise Stop(f"{target} is not a BuildBot folder (no .venv and BuildBot code there). Give the folder you installed "
                    "BuildBot in: the one with Start BuildBot.cmd or start-buildbot.sh in it. Nothing was changed.")
+    args.latest = not (args.source or args.git_branch or args.back)     # nothing named: the latest from GitHub
     lock, made = None, False
-    if not args.dry_run:                      # one updater at a time for this folder, from planning to the end
+    if not args.dry_run or args.latest:       # one updater at a time for this folder, from planning to the end
         made = not exists(target / BACKUPS)
         os.makedirs(lp(target / BACKUPS), exist_ok=True)
         lock = FolderLock(target / BACKUPS / TARGET_LOCK, 0)
@@ -2592,13 +2661,19 @@ def run(args: argparse.Namespace) -> int:
             raise Stop("Another updater is working on this BuildBot folder right now. Let it finish, then run this "
                        "again. Nothing was changed.")
     try:
+        if lock is not None:                  # a run that was killed may have left its download
+            drop_download(target)
         if not args.dry_run:
             finish_probe(target)
         rec = unfinished(target)
         if rec is not None:
             return recover(target, rec, args)
+        if args.latest:
+            args.source = str(get_latest(target))
         return back(args, target) if args.back else update(args, target)
     finally:
+        if args.latest:                       # only needed for this run: the old code goes to the backup, not this
+            drop_download(target)
         if lock is not None:
             lock.release_and_tidy(made)
 

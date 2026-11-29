@@ -2,21 +2,24 @@
     PuffPAI BuildBot updater (Windows, PowerShell 5.1 or newer), D247.
     Brings the BuildBot you already have to a newer build, in place: same folder, same bot, same vault and PIN.
 
-    The zip way: unpack the new build anywhere (not inside your BuildBot folder), open that folder and double-click
-    "Update BuildBot.cmd". It asks for your BuildBot folder: drag that folder into the window and press Enter. Or:
-        powershell -NoProfile -ExecutionPolicy Bypass -File update.ps1 "C:\PuffPAI\BuildBotv2"
-    From any copy of this file, -From names the new build's folder or .zip.
+    Online: double-click "Update BuildBot.cmd" in your BuildBot folder. With nothing named, scripts\update_bot.py gets
+    the latest build from GitHub (the zip of the main branch, LATEST there) into update-backups and goes the zip way.
+    Offline: drop the new build's .zip (or the folder you unpacked it in) on "Update BuildBot.cmd" in your BuildBot
+    folder, or:  powershell -NoProfile -ExecutionPolicy Bypass -File update.ps1 -From <the zip>
+    From a new build's own folder, its "Update BuildBot.cmd" asks for your BuildBot folder (or drop that folder on it).
 
-    The git way, in your git clone (test 16 has no updater, so it comes from the new branch first):
-        git fetch origin test17
-        git show FETCH_HEAD:update.ps1 > $env:TEMP\update-buildbot.ps1; powershell -NoProfile -ExecutionPolicy Bypass -File $env:TEMP\update-buildbot.ps1 -Branch test17
+    The git way, in your git clone:  powershell -NoProfile -ExecutionPolicy Bypass -File update.ps1 -Branch main
+    (test 16 has no updater, so the first time it comes from the branch:
+        git fetch origin main
+        git show FETCH_HEAD:update.ps1 > $env:TEMP\update-buildbot.ps1; powershell -NoProfile -ExecutionPolicy Bypass -File $env:TEMP\update-buildbot.ps1 -Branch main)
 
     Undo the last update:  powershell -NoProfile -ExecutionPolicy Bypass -File update.ps1 -Back   (in the updated folder)
 
     It asks one question before it changes anything. -DryRun shows every step and changes nothing.
     The steps themselves are in scripts\update_bot.py, run with your BuildBot's own .venv Python. This file only finds
     that Python and, for the git way, fetches the branch from your clone's own origin. Nothing else is downloaded,
-    unless the new build needs different Python parts (it says so before it asks).
+    except the latest build when nothing is named, and Python parts when the new build needs different ones (it says
+    so before it asks).
     ASCII only in what it prints.
 #>
 
@@ -46,13 +49,16 @@ function Fail ($m) { Say ""; Say $m; Pause-IfAlone; exit 1 }
 if ($Help) {
     Say "BuildBot updater for Windows."
     Say ""
+    Say "    update.ps1 [-DryRun] [-Start]                                   in your BuildBot folder: the latest from GitHub"
     Say "    update.ps1 [FOLDER] [-From ZIP-OR-FOLDER] [-DryRun] [-Start]    the zip way"
     Say "    update.ps1 -Branch NAME [-Folder FOLDER] [-DryRun]              the git way (FOLDER: here)"
     Say "    update.ps1 -Back [-Folder FOLDER]                               undo the last update"
     Say ""
-    Say "  FOLDER   your BuildBot folder, the one with Start BuildBot.cmd in it (asked when missing)"
-    Say "  -From    the new build: the folder you unpacked it in, or its .zip (default: this file's folder)"
-    Say "  -Branch  the git way: the branch on your clone's origin, for example test17"
+    Say "  FOLDER   your BuildBot folder, the one with Start BuildBot.cmd in it (default: this file's folder when it is"
+    Say "           one, else asked). A .zip or an unpacked build given here is taken as -From."
+    Say "  -From    the new build: the folder you unpacked it in, or its .zip (default: the latest from GitHub in your"
+    Say "           own BuildBot folder, else this file's folder)"
+    Say "  -Branch  the git way: the branch on your clone's origin, for example main"
     Say "  -Bot     a bot that uses the folder but has no launcher there (repeat it)"
     Say "  -Back    put back the build and bot files from before the last update"
     Say "  -DryRun  show every step and change nothing"
@@ -61,10 +67,19 @@ if ($Help) {
 }
 
 function Clean-Path ([string]$p) { return $p.Trim().Trim('"').Trim("'").Trim() }
+function Is-BuildBot ([string]$p) { return (Test-Path -LiteralPath (Join-Path $p ".venv\Scripts\python.exe")) }
 
+# A dropped .zip, or a dropped folder that is not an installed BuildBot (an unpacked build), is the new build.
+if ($Folder -and -not $From -and -not $Branch -and -not $Back) {
+    $f = Clean-Path $Folder
+    if ((Test-Path -LiteralPath $f -PathType Leaf) -or ((Test-Path -LiteralPath $f -PathType Container) -and -not (Is-BuildBot $f))) {
+        $From = $f; $Folder = ""
+    }
+}
 if (-not $Folder) {
     if ($Branch) { $Folder = (Get-Location).ProviderPath }
     elseif ($Back) { $Folder = $Here }
+    elseif (Is-BuildBot $Here) { $Folder = $Here }    # the updater in your own BuildBot folder updates that folder
     else {
         Say ""
         Say "BuildBot update"
@@ -116,6 +131,8 @@ if ($Branch) {
     $PyArgs += @("--git-branch", $Branch, "--git-commit", $sha)
 } elseif ($Back) {
     $PyArgs += @("--back")
+} elseif (-not $From -and $Folder -eq (Resolve-Path -LiteralPath $Here).ProviderPath.TrimEnd("\")) {
+    # Nothing named, in your own BuildBot folder: update_bot.py gets the latest from GitHub, then goes the zip way.
 } else {
     if (-not $From) { $From = $Here }
     $From = Clean-Path $From

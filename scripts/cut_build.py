@@ -1,6 +1,8 @@
 """Write BUILD.json, the build marker, and scripts/build-files/<name>.json, the list of the build's files (D247). Run
-by the lead when cutting a build, then commit both.
+by the publisher before every push to the public repo, then commit both.
 
+    python scripts/cut_build.py --next               the usual one: the next build, number = BUILD.json's + 1 and
+                                                     name = 2.0.<number> (D254)
     python scripts/cut_build.py <name> <number>      for example: python scripts/cut_build.py test18 18
     python scripts/cut_build.py --record <name> <commit or .zip> [<commit or .zip> ...]
                                                      the list of a build already shipped, from git or from the zip
@@ -126,6 +128,13 @@ def list_problems() -> list[str]:
 def main(argv: list[str]) -> int:
     if len(argv) >= 3 and argv[0] == "--record" and NAME.match(argv[1]):
         return record(argv[1], argv[2:])
+    if argv == ["--next"]:
+        try:
+            number = json.loads(MARKER.read_text(encoding="utf-8"))["number"] + 1
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            print(f"Not written: {MARKER} can't be read ({exc}), so there is no number to count on from.")
+            return 1
+        argv = [f"2.0.{number}", str(number)]
     if len(argv) != 2 or not NAME.match(argv[0]) or not argv[1].isdigit() or not 1 <= int(argv[1]) <= 1_000_000:
         print(__doc__)
         return 2
